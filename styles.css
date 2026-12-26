@@ -358,7 +358,7 @@ h1, h2, h3, h4 { font-family: 'Tajawal', 'Amiri', serif; font-weight: 700; }
 .hero-text h2 { font-size: 3.5rem; color: var(--text); margin-bottom: 20px; line-height: 1.2; }
 .hero-text p { font-size: 1.3rem; color: var(--text-light); margin-bottom: 40px; text-align: justify; }
 
-.hero-btns { display: flex; flex-wrap: wrap; gap: 20px; }
+.hero-btns { display: flex; nowrap: wrap; gap: 15px; }
 .btn {
     padding: 15px 35px;
     border-radius: 4px;
