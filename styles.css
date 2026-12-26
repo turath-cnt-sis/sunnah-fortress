@@ -360,11 +360,11 @@ h1, h2, h3, h4 { font-family: 'Tajawal', 'Amiri', serif; font-weight: 700; }
 
 .hero-btns { display: flex; nowrap: wrap; gap: 15px; }
 .btn {
-    padding: 15px 35px;
+    padding: 12px 30px;
     border-radius: 4px;
     text-decoration: none;
     font-weight: bold;
-    font-size: 1.1rem;
+    font-size: 1rem;
     transition: 0.3s;
     display: inline-block;
     text-align: center;
