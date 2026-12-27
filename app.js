@@ -133,7 +133,7 @@ const Renderer = {
         html += `
             <div class="axis-card scholarly-card" onclick="showPage('istishraq')" style="border-right-color: #f39c12; background-color: #fffaf0;">
                 <i class="fas fa-map-location-dot" style="color: #f39c12"></i>
-                <h3>اذهب بعيدا</h3>
+                <h3>خريطة شبهات الاستشراق</h3>
                 <p>خريطة مفاهيمية لشبهات الاستشراق وقواعد هدمها</p>
             </div>
             <div class="axis-card scholarly-card" onclick="showPage('hadatha')" style="border-right-color: #065f46; background-color: #f0fdf4;">
@@ -181,7 +181,7 @@ const Renderer = {
             <div class="side-item">
                 <i class="fas fa-file-pdf"></i>
                 <div class="side-text">
-                    <a href="${item.link}" target="_blank"><span>${item.title}</span></a>
+                    <a href="${item.link}" target="_blank" rel="noopener"><span>${item.title}</span></a>
                 </div>
             </div>
         `).join('');
@@ -195,7 +195,7 @@ const Renderer = {
                 <span class="tag">${item.type}</span>
                 <h3>${item.title}</h3>
                 <p>إعداد: ${item.author || 'نخبة من الباحثين'}</p>
-                <a href="${item.link}" target="_blank" class="read-btn" style="color: ${item.color || '#c5a059'}">تحميل / قراءة ←</a>
+                <a href="${item.link}" target="_blank" rel="noopener" class="read-btn">تحميل / قراءة ←</a>
             </div>
         `).join('');
     }

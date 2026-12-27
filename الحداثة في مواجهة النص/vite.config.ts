@@ -11,6 +11,7 @@ const __dirname = path.dirname(__filename);
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss(), viteSingleFile()],
+  base: '/modernity-vs-text/',  // GitHub Pages subpath deployment
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "src"),

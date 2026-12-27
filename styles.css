@@ -422,7 +422,62 @@ h1, h2, h3, h4 { font-family: 'Tajawal', 'Amiri', serif; font-weight: 700; }
 .doubt-card .cat { font-weight: bold; color: var(--primary); font-size: 0.85rem; margin-bottom: 10px; }
 .doubt-card h3 { font-size: 1.5rem; margin-bottom: 15px; color: #222; }
 .doubt-card p { color: var(--text-light); margin-bottom: 20px; }
-.doubt-card .read-btn { align-self: flex-start; color: var(--primary); font-weight: bold; }
+.doubt-card .read-btn,
+.doubt-card .read-more { align-self: flex-start; color: var(--primary); font-weight: bold; }
+
+/* Full Library Grid */
+.lib-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+.lib-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: box-shadow 0.3s ease;
+}
+.lib-card:hover { box-shadow: var(--shadow); }
+.lib-card .tag {
+    align-self: flex-start;
+    background: var(--gold-light);
+    color: #7a5a1f;
+    border: 1px solid #eadfca;
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+.lib-card h3 {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--text);
+}
+.lib-card p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: auto;
+}
+.lib-card .read-btn {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+.lib-card .read-btn:hover { background: var(--primary-dark); }
 
 /* Sidebar */
 .offer-card { background: #fffdf5; border: 2px solid #f1e4bc; padding: 30px; text-align: center; border-radius: 4px; margin-bottom: 30px; }
@@ -434,9 +489,13 @@ h1, h2, h3, h4 { font-family: 'Tajawal', 'Amiri', serif; font-weight: 700; }
 
 .side-title { font-size: 1.4rem; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
 .sidebar-block { margin-bottom: 40px; }
-.side-item { display: flex; gap: 15px; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px dashed var(--border); }
-.side-item i { color: var(--gold); font-size: 1.2rem; }
+.side-list { display: flex; flex-direction: column; }
+.side-item { display: flex; gap: 15px; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px dashed var(--border); align-items: flex-start; }
+.side-item i { color: var(--gold); font-size: 1.2rem; margin-top: 4px; flex-shrink: 0; }
 .side-item span { font-weight: 500; font-size: 0.95rem; }
+.side-text { min-width: 0; }
+.side-text a { color: var(--text); text-decoration: none; line-height: 1.6; transition: color 0.2s ease; }
+.side-text a:hover, .side-text a:focus-visible { color: var(--primary); }
 
 .supervisor-side .supervisor-info { display: flex; align-items: center; gap: 15px; }
 .supervisor-side img { width: 60px; height: 60px; border-radius: 50%; border: 2px solid var(--border); }
@@ -604,10 +663,18 @@ footer { background: #212b36; color: #fff; padding: 60px 0 0; }
     gap: 10px;
     font-weight: 600;
     transition: all 0.3s;
+    margin: 20px;
 }
 .back-btn:hover {
     background: var(--primary-dark);
     color: #fff;
+}
+
+/* Anchor targets clear the sticky navigation */
+#axes-content,
+#doubts,
+#concepts-content {
+    scroll-margin-top: 90px;
 }
 
 /* Main Tabs Section */
@@ -881,6 +948,11 @@ footer { background: #212b36; color: #fff; padding: 60px 0 0; }
     .doubts-list { gap: 15px; }
     .doubt-card { padding: 15px; }
     .doubt-card h3 { font-size: 1.2rem; }
+
+    /* Library */
+    .lib-grid { grid-template-columns: 1fr; gap: 15px; }
+    .lib-card { padding: 16px; }
+    .lib-card h3 { font-size: 1rem; }
     
     /* Tools Grid */
     .tools-grid { 
@@ -975,9 +1047,9 @@ footer { background: #212b36; color: #fff; padding: 60px 0 0; }
     
     /* Back Button */
     .back-btn {
-        width: 100%;
+        width: auto;
         justify-content: center;
-        margin-bottom: 20px;
+        margin: 12px 16px;
     }
 }
 
@@ -1582,12 +1654,12 @@ footer { background: #212b36; color: #fff; padding: 60px 0 0; }
 }
 .ssite-sidebar {
     position: sticky;
-    top: 10px;
+    top: 76px;
     background: #fff;
     border-radius: 12px;
     padding: 1.25rem;
     box-shadow: 0 4px 15px rgba(0,0,0,0.07);
-    max-height: 70vh;
+    max-height: calc(100vh - 96px);
     overflow-y: auto;
 }
 .ssite-sidebar h2 {

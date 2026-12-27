@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>حصن السنة - المنصة العلمية لرد الشبهات</title>
+    <meta name="theme-color" content="#08731f">
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&family=Scheherazade+New:wght@400;500;600;700&display=swap">
@@ -18,30 +21,12 @@
         gtag('js', new Date());
         gtag('config', 'G-NTLQMTFMJ5');
     </script>
-    
-    <!-- Vercel Speed Insights -->
-    <script>
-        window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
-    </script>
-    <script defer src="/_vercel/speed-insights/script.js"></script>
-    
-    <!-- Vercel Web Analytics -->
-    <script>
-        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    </script>
-    <script defer src="/_vercel/analytics/script.js"></script>
 </head>
 <body>
     <!-- Top Bar -->
     <div class="top-bar">
         <div class="container flex-between">
             <span>منصة حصن السنة العلمية - إشراف الأستاذ: رؤوف صاولة</span>
-            <div class="social-links">
-                <a href="#"><i class="fab fa-facebook-f"></i></a>
-                <a href="#"><i class="fab fa-twitter"></i></a>
-                <a href="#"><i class="fab fa-youtube"></i></a>
-                <a href="#"><i class="fab fa-telegram-plane"></i></a>
-            </div>
         </div>
     </div>
 
@@ -49,7 +34,7 @@
     <header class="main-header">
         <div class="container header-grid">
             <div class="logo-area">
-                <img src="logo.png" alt="ِحِصْنُ السُّنًّة" class="logo-placeholder">
+                <img src="logo-emblem.webp" alt="شعار منصة حصن السنة" class="logo-placeholder" width="100" height="100">
                 <div class="site-titles">
                     <h1 class="site-logo">حصن السنة</h1>
                     <p>الردود العلمية على شبهات المستشرقين والحداثيين</p>
@@ -93,7 +78,7 @@
             </div>
             <div class="hero-image">
                 <div class="image-box">
-                    <img src="hero.png" alt="حصن السنة - صورة تعبيرية">
+                    <img src="hero-1024.webp" srcset="hero-640.webp 640w, hero-1024.webp 1024w" sizes="(max-width: 768px) 90vw, 420px" width="1024" height="1024" alt="حصن السنة - صورة تعبيرية" fetchpriority="high">
                 </div>
             </div>
         </div>
@@ -104,7 +89,7 @@
         <div class="back-btn" onclick="showPage('home'); return false;">
             <i class="fas fa-arrow-right"></i> العودة للرئيسية
         </div>
-        <section id="concepts" class="concepts-section">
+        <section id="concepts-content" class="concepts-section">
             <div class="container">
                 <div class="section-header" style="text-align: center; margin-bottom: 40px;">
                     <h2 class="title-border" style="display: inline-block;">مفاهيم وتعريفات</h2>
@@ -274,12 +259,12 @@
 
     <!-- Axes Page (Hidden) -->
     <div id="axes-page" style="display: none;">
-        <div class="back-btn" onclick="showPage('home'); return false;" style="margin: 20px;">
+        <div class="back-btn" onclick="showPage('home'); return false;">
             <i class="fas fa-arrow-right"></i> العودة للرئيسية
         </div>
         <div class="container" style="padding-bottom: 60px;">
             <!-- Axes Section -->
-                <div id="axes" class="section-block">
+                <div id="axes-content" class="section-block">
                     <div class="section-header">
                         <h2 class="title-border">محاور الشبهات والردّ عليها</h2>
                     </div>
@@ -293,7 +278,7 @@
                 <div id="doubts" class="section-block">
                     <div class="section-header flex-between">
                         <h2 class="title-border">أحدث الردود الموثقة</h2>
-                        <a href="#axes" class="view-all">تصفح المحاور</a>
+                        <a href="#axes-content" class="view-all" onclick="document.getElementById('axes-content').scrollIntoView({behavior: 'smooth', block: 'start'}); return false;">تصفح المحاور</a>
                     </div>
                     <div class="doubts-list" id="doubts-container">
                         <!-- Doubts will be injected -->
@@ -304,7 +289,7 @@
 
     <!-- Istishraq Page (Hidden) -->
     <div id="istishraq-page" style="display: none;">
-        <div class="back-btn" onclick="showPage('home'); return false;" style="margin: 20px;">
+        <div class="back-btn" onclick="showPage('home'); return false;">
             <i class="fas fa-arrow-right"></i> العودة للرئيسية
         </div>
         <div class="container" style="padding-bottom: 60px;">
@@ -831,7 +816,7 @@
                 <div class="sidebar-block supervisor-side">
                     <h3 class="side-title">إشراف</h3>
                     <div class="supervisor-info">
-                        <img src="supervisor.jpg" alt="رؤوف صاولة">
+                        <img src="supervisor-240.webp" alt="الأستاذ رؤوف صاولة" width="60" height="60" loading="lazy">
                         <div class="text">
                             <strong>الأستاذ: رؤوف صاولة</strong>
                             <span>أستاذ الحديث وعلومه بجامعة الأمير عبد القادر للعلوم الإسلامية</span>
@@ -853,9 +838,10 @@
             <div class="footer-links">
                 <h3>روابط سريعة</h3>
                 <ul>
-                    <li><a href="#">عن المنصة</a></li>
-                    <li><a href="#">سياسة المحتوى</a></li>
-                    <li><a href="#">اتصل بنا</a></li>
+                    <li><a href="#hero" onclick="showPage('home'); return false;">الرئيسية</a></li>
+                    <li><a href="#axes" onclick="showPage('axes'); return false;">محاور الشبهات والردود</a></li>
+                    <li><a href="#library" onclick="showPage('library'); return false;">المكتبة العلمية</a></li>
+                    <li><a href="#bahith" onclick="showPage('bahith'); return false;">أدوات البحث</a></li>
                 </ul>
             </div>
             <div class="footer-newsletter">
@@ -873,7 +859,7 @@
 
     <!-- Hadatha Page (Hidden) -->
     <div id="hadatha-page" style="display:none;">
-        <div class="back-btn" onclick="showPage('home'); return false;" style="margin: 20px;">
+        <div class="back-btn" onclick="showPage('home'); return false;">
             <i class="fas fa-arrow-right"></i> العودة للرئيسية
         </div>
         <div class="container" style="padding-bottom: 60px;">
