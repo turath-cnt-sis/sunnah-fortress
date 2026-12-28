@@ -648,7 +648,46 @@ footer { background: #212b36; color: #fff; padding: 60px 0 0; }
 
 .newsletter-form { display: flex; gap: 10px; margin-top: 20px; }
 .newsletter-form input { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); padding: 12px; color: #fff; width: 100%; border-radius: 4px; }
-.newsletter-form button { background: var(--primary); color: #fff; border: none; padding: 12px 25px; border-radius: 4px; cursor: pointer; }
+.newsletter-form input::placeholder { color: rgba(255,255,255,0.65); }
+.newsletter-form input:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: transparent; }
+.newsletter-form button { background: var(--primary); color: #fff; border: none; padding: 12px 25px; border-radius: 4px; cursor: pointer; white-space: nowrap; transition: background .2s, opacity .2s; }
+.newsletter-form button:hover { background: #0a8a27; }
+.newsletter-form button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.newsletter-form button:disabled { opacity: .7; cursor: wait; }
+.newsletter-form .nl-honeypot { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+/* إشعارات النشرة العلمية */
+.newsletter-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10050;
+    max-width: min(420px, calc(100vw - 32px));
+    padding: 14px 18px;
+    border-radius: 10px;
+    border: 1px solid;
+    border-right-width: 4px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .14);
+    font-family: 'Tajawal', 'IBM Plex Sans Arabic', sans-serif;
+    font-size: .95rem;
+    font-weight: 600;
+    line-height: 1.7;
+    direction: rtl;
+    animation: nlSlideIn .3s ease;
+}
+.newsletter-notification--success { background: #eef6ef; border-color: #cfe3d3; border-right-color: var(--primary); color: var(--primary-dark); }
+.newsletter-notification--error { background: #fdf2f2; border-color: #e8c7c7; border-right-color: var(--claim, #a82b2b); color: #7a1f1f; }
+.newsletter-notification--info { background: #fbf5e6; border-color: #e6d7b5; border-right-color: var(--gold, #c5a059); color: #5a451a; }
+.newsletter-notification.is-hiding { animation: nlSlideOut .25s ease forwards; }
+@keyframes nlSlideIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes nlSlideOut { to { opacity: 0; transform: translateY(-8px); } }
+@media (max-width: 768px) {
+    .newsletter-notification { top: 10px; right: 10px; left: 10px; max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .newsletter-notification { animation: none; }
+}
 
 .copyright { text-align: center; padding: 25px; border-top: 1px solid rgba(255,255,255,0.05); color: rgba(255,255,255,0.5); font-size: 0.9rem; }
 

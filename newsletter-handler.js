@@ -1,183 +1,84 @@
-// Append to app.js - دالة معالجة نموذج النشرة البريدية
+// نموذج الاشتراك في النشرة العلمية — يرسل البريد إلى الخادم (/api/subscribe)
+(function () {
+    'use strict';
 
-// ============================================
-// 📧 معالج نموذج النشرة البريدية
-// ============================================
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const form = document.querySelector('.newsletter-form');
+    if (!form) return;
 
-/**
- * دالة معالجة الاشتراك في النشرة البريدية
- * تُضاف إلى app.js بعد DOMContentLoaded
- */
-function handleNewsletterSubmit(e) {
-    e.preventDefault();
+    let hideTimer = null;
 
-    // الحصول على عناصر النموذج
-    const form = e.target;
-    const emailInput = form.querySelector('input[type="email"]');
-    const submitBtn = form.querySelector('button[type="submit"]');
-    const email = emailInput.value.trim();
+    function showNotification(message, type) {
+        document.querySelectorAll('.newsletter-notification').forEach(function (n) { n.remove(); });
+        if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
 
-    // حفظ النص الأصلي للزر
-    const originalBtnText = submitBtn.textContent;
+        const kind = type === 'success' || type === 'error' ? type : 'info';
+        const el = document.createElement('div');
+        el.className = 'newsletter-notification newsletter-notification--' + kind;
+        el.setAttribute('role', kind === 'error' ? 'alert' : 'status');
+        el.setAttribute('aria-live', kind === 'error' ? 'assertive' : 'polite');
+        el.textContent = message;
+        document.body.appendChild(el);
 
-    // التحقق من وجود البريد
-    if (!email) {
-        showNotification('❌ الرجاء إدخال بريد إلكتروني', 'error');
-        return;
+        hideTimer = setTimeout(function () {
+            el.classList.add('is-hiding');
+            setTimeout(function () { el.remove(); }, 260);
+        }, 6000);
     }
 
-    // إظهار حالة التحميل
-    submitBtn.disabled = true;
-    submitBtn.textContent = '⏳ جاري الاشتراك...';
+    form.addEventListener('submit', async function (e) {
+        e.preventDefault();
 
-    // إضافة المشترك
-    if (newsletter) {
-        newsletter.addSubscriber(email).then(result => {
-            if (result.success) {
-                showNotification(result.message, 'success');
-                emailInput.value = ''; // مسح الحقل
+        const emailInput = form.querySelector('input[type="email"]');
+        const honeypot = form.querySelector('input[name="website"]');
+        const submitBtn = form.querySelector('button[type="submit"]');
+        if (!emailInput || !submitBtn) return;
+
+        const email = emailInput.value.trim();
+        if (!EMAIL_RE.test(email)) {
+            showNotification('يرجى إدخال بريد إلكتروني صحيح.', 'error');
+            emailInput.focus();
+            return;
+        }
+
+        const originalText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'جاري الاشتراك...';
+        form.setAttribute('aria-busy', 'true');
+
+        try {
+            const response = await fetch('/api/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    email: email,
+                    source: form.dataset.source || 'footer',
+                    website: honeypot ? honeypot.value : ''
+                })
+            });
+
+            let data = null;
+            try { data = await response.json(); } catch (err) { data = null; }
+
+            if (response.ok && data && data.success) {
+                if (data.alreadySubscribed) {
+                    showNotification(data.message || 'هذا البريد مشترك بالفعل في النشرة العلمية.', 'info');
+                } else {
+                    form.reset();
+                    showNotification(data.message || 'تم الاشتراك بنجاح.', 'success');
+                }
             } else {
-                showNotification(result.message, 'warning');
+                showNotification(
+                    (data && data.message) || 'تعذّر إكمال الاشتراك، يرجى المحاولة لاحقاً.',
+                    response.status === 503 ? 'error' : 'info'
+                );
             }
-        }).catch(error => {
-            console.error('خطأ في الاشتراك:', error);
-            showNotification('❌ حدث خطأ في الاشتراك', 'error');
-        }).finally(() => {
-            // إعادة حالة الزر
+        } catch (err) {
+            showNotification('تعذّر الاتصال بالخادم. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.', 'error');
+        } finally {
             submitBtn.disabled = false;
-            submitBtn.textContent = originalBtnText;
-        });
-    } else {
-        console.warn('نظام النشرة غير متوفر');
-        submitBtn.disabled = false;
-        submitBtn.textContent = originalBtnText;
-    }
-}
-
-/**
- * عرض إشعار للمستخدم
- */
-function showNotification(message, type = 'info') {
-    // إزالة الإشعارات السابقة
-    const existingNotifications = document.querySelectorAll('.newsletter-notification');
-    existingNotifications.forEach(n => n.remove());
-
-    // إنشاء عنصر الإشعار
-    const notification = document.createElement('div');
-    notification.className = `newsletter-notification notification-${type}`;
-    notification.textContent = message;
-
-    // تطبيق الأنماط
-    notification.style.cssText = `
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        padding: 15px 20px;
-        background: ${type === 'success' ? '#dcfce7' : type === 'error' ? '#fee2e2' : '#fef3c7'};
-        border-right: 4px solid ${type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : '#f59e0b'};
-        border-radius: 4px;
-        color: #333;
-        z-index: 10000;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        animation: slideIn 0.3s ease;
-        font-family: 'Tajawal', Arial, sans-serif;
-        direction: rtl;
-    `;
-
-    document.body.appendChild(notification);
-
-    // حذف الإشعار بعد 5 ثواني
-    setTimeout(() => {
-        notification.style.animation = 'slideOut 0.3s ease';
-        setTimeout(() => notification.remove(), 300);
-    }, 5000);
-}
-
-/**
- * إضافة أنيميشن للإشعارات
- */
-function addNotificationStyles() {
-    if (document.getElementById('newsletter-styles')) return;
-
-    const style = document.createElement('style');
-    style.id = 'newsletter-styles';
-    style.textContent = `
-        @keyframes slideIn {
-            from {
-                transform: translateX(400px);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
+            submitBtn.textContent = originalText;
+            form.removeAttribute('aria-busy');
         }
-
-        @keyframes slideOut {
-            from {
-                transform: translateX(0);
-                opacity: 1;
-            }
-            to {
-                transform: translateX(400px);
-                opacity: 0;
-            }
-        }
-
-        .newsletter-notification {
-            font-size: 0.95rem;
-            font-weight: 500;
-        }
-
-        @media (max-width: 768px) {
-            .newsletter-notification {
-                right: 10px !important;
-                left: 10px !important;
-                top: 10px !important;
-            }
-        }
-    `;
-    document.head.appendChild(style);
-}
-
-// ============================================
-// 🔗 ربط النموذج عند تحميل الصفحة
-// ============================================
-
-document.addEventListener('DOMContentLoaded', () => {
-    // إضافة الأنماط
-    addNotificationStyles();
-
-    // الانتظار قليلاً للتأكد من تحميل newsletter-config.js
-    setTimeout(() => {
-        const newsletterForm = document.querySelector('.newsletter-form');
-        if (newsletterForm && window.newsletter) {
-            newsletterForm.addEventListener('submit', handleNewsletterSubmit);
-            console.log('✅ تم تفعيل نظام النشرة البريدية');
-        } else if (!window.newsletter) {
-            console.warn('⚠️ تنبيه: تأكد من تحميل newsletter-config.js قبل app.js');
-        }
-    }, 100);
-});
-
-// ============================================
-// 📱 دعم إلغاء الاشتراك من الرابط
-// ============================================
-
-window.addEventListener('load', () => {
-    // البحث عن معامل unsub في الرابط
-    const params = new URLSearchParams(window.location.search);
-    const unsubToken = params.get('unsub');
-
-    if (unsubToken && window.newsletter) {
-        // البحث عن المشترك برمز إلغاء الاشتراك
-        const subscriber = window.newsletter.subscribers.find(
-            s => s.confirmationToken === unsubToken
-        );
-
-        if (subscriber) {
-            window.newsletter.unsubscribe(subscriber.email);
-            showNotification('✅ تم إلغاء اشتراكك بنجاح', 'success');
-        }
-    }
-});
+    });
+})();

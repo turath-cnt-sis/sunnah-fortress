@@ -3,125 +3,520 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>لوحة تحكم النشرة البريدية</title>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <meta name="robots" content="noindex, nofollow">
+    <title>لوحة متابعة النشرة العلمية | حصن السنة</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Tajawal', sans-serif; background: #f0f2f5; padding: 20px; }
-        .container { max-width: 1200px; margin: 0 auto; }
-        
-        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 15px; margin-bottom: 20px; }
-        .header h1 { font-size: 1.8rem; }
-        .header p { opacity: 0.9; margin-top: 5px; }
-        
-        .nav { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
-        .nav a { padding: 12px 20px; background: white; color: #667eea; text-decoration: none; border-radius: 8px; font-weight: 600; transition: all 0.3s; }
-        .nav a:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-        
-        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px; }
-        .stat-card { background: white; padding: 25px; border-radius: 12px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-        .stat-card .value { font-size: 2.5rem; font-weight: bold; color: #667eea; }
-        .stat-card .label { color: #666; margin-top: 5px; }
-        
-        .card { background: white; padding: 25px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-        .card h2 { color: #333; margin-bottom: 20px; font-size: 1.3rem; }
-        
-        table { width: 100%; border-collapse: collapse; }
-        th, td { padding: 15px; text-align: right; border-bottom: 1px solid #eee; }
-        th { background: #f8f9fa; color: #667eea; font-weight: 600; }
-        tr:hover { background: #f8f9fa; }
-        
-        .btn { padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer; font-family: 'Tajawal', sans-serif; font-weight: 600; }
-        .btn-primary { background: #667eea; color: white; }
-        .btn-danger { background: #ef4444; color: white; }
-        .btn-success { background: #10b981; color: white; }
-        
-        .status { padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; }
-        .status.confirmed { background: #dcfce7; color: #10b981; }
-        .status.pending { background: #fef3c7; color: #d97706; }
-        
-        .empty { text-align: center; padding: 40px; color: #999; }
-        
-        @media (max-width: 768px) {
-            .stats { grid-template-columns: 1fr 1fr; }
-            table { font-size: 0.85rem; }
-            th, td { padding: 10px 5px; }
+        :root {
+            --primary: #08731f;
+            --primary-dark: #055015;
+            --primary-soft: #eef6ef;
+            --primary-border: #cfe3d3;
+            --gold: #c5a059;
+            --gold-dark: #8a6a2b;
+            --gold-light: #fbf5e6;
+            --gold-border: #e6d7b5;
+            --claim: #a82b2b;
+            --claim-soft: #fdf2f2;
+            --claim-border: #e8c7c7;
+            --ink: #1f2a24;
+            --ink-soft: #5c6a62;
+            --line: #e6e3da;
+            --paper: #f5f6f3;
+            --shadow: 0 4px 18px rgba(0, 0, 0, .05);
+        }
+        * { box-sizing: border-box; }
+        [hidden] { display: none !important; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            font-family: 'Tajawal', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Top bar */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: #fff;
+            border-bottom: 3px solid var(--primary);
+            box-shadow: var(--shadow);
+        }
+        .topbar-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+        .brand img { width: 44px; height: 44px; object-fit: contain; flex: 0 0 auto; }
+        .brand h1 {
+            margin: 0;
+            font-family: 'Amiri', serif;
+            font-size: 1.3rem;
+            line-height: 1.4;
+            color: var(--primary-dark);
+        }
+        .brand p { margin: 0; font-size: .78rem; color: var(--ink-soft); line-height: 1.4; }
+        .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .45rem;
+            padding: .55rem 1rem;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            font-family: inherit;
+            font-size: .9rem;
+            font-weight: 700;
+            line-height: 1.5;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background .2s, color .2s, border-color .2s, opacity .2s;
+            white-space: nowrap;
+        }
+        .btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+        .btn:disabled { opacity: .6; cursor: not-allowed; }
+        .btn-sm { padding: .4rem .7rem; font-size: .82rem; }
+        .btn-block { width: 100%; }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+        .btn-outline { background: #fff; border-color: var(--line); color: var(--ink); }
+        .btn-outline:hover:not(:disabled) { border-color: var(--primary-border); color: var(--primary-dark); background: var(--primary-soft); }
+        .btn-ghost { background: transparent; border-color: var(--line); color: var(--ink-soft); }
+        .btn-ghost:hover:not(:disabled) { background: #f6f7f5; color: var(--ink); }
+
+        .wrap { max-width: 1140px; margin: 0 auto; padding: 28px 20px 48px; }
+
+        /* Boot state */
+        .boot {
+            text-align: center;
+            padding: 70px 16px;
+            color: var(--ink-soft);
+            font-size: .95rem;
+        }
+        .boot i { margin-left: .5rem; color: var(--primary); }
+
+        /* Login */
+        .login-card {
+            max-width: 440px;
+            margin: 36px auto 0;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-top: 4px solid var(--gold);
+            border-radius: 16px;
+            padding: 2rem 2rem 2.1rem;
+            box-shadow: 0 12px 34px rgba(0, 0, 0, .07);
+            text-align: center;
+        }
+        .login-icon {
+            width: 62px;
+            height: 62px;
+            margin: 0 auto .9rem;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--primary-soft);
+            border: 1px solid var(--primary-border);
+            color: var(--primary);
+            font-size: 1.45rem;
+        }
+        .login-card h2 {
+            margin: 0 0 .35rem;
+            font-family: 'Amiri', serif;
+            font-size: 1.65rem;
+            color: var(--primary-dark);
+        }
+        .login-card > .muted { margin: 0 0 1.25rem; font-size: .9rem; color: var(--ink-soft); }
+        .login-card form { text-align: right; }
+        .login-card label { display: block; font-weight: 700; font-size: .88rem; color: var(--ink); margin-bottom: .4rem; }
+        .login-card input {
+            width: 100%;
+            padding: .7rem .85rem;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: .95rem;
+            color: var(--ink);
+            background: #fff;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .login-card input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+        .form-error { margin: .55rem 0 0; font-size: .86rem; font-weight: 600; color: var(--claim); }
+        .login-card .btn { margin-top: 1rem; }
+
+        /* Alerts */
+        .alert {
+            display: flex;
+            align-items: flex-start;
+            gap: .55rem;
+            padding: .75rem .95rem;
+            margin-bottom: 1rem;
+            border: 1px solid;
+            border-radius: 10px;
+            font-size: .9rem;
+            font-weight: 500;
+            line-height: 1.75;
+            text-align: right;
+        }
+        .alert i { margin-top: .28rem; flex: 0 0 auto; }
+        .alert-success { background: var(--primary-soft); border-color: var(--primary-border); color: var(--primary-dark); }
+        .alert-error { background: var(--claim-soft); border-color: var(--claim-border); color: #7a1f1f; }
+        .alert-warning { background: var(--gold-light); border-color: var(--gold-border); color: #5a451a; }
+        .alert code { background: rgba(0, 0, 0, .06); padding: .05rem .35rem; border-radius: 4px; font-size: .85em; direction: ltr; display: inline-block; }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .stat-card {
+            display: flex;
+            align-items: center;
+            gap: .85rem;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 1rem 1.05rem;
+            box-shadow: var(--shadow);
+            min-width: 0;
+        }
+        .stat-icon {
+            flex: 0 0 44px;
+            width: 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            background: var(--primary-soft);
+            color: var(--primary);
+            border: 1px solid var(--primary-border);
+        }
+        .stat-icon.gold { background: var(--gold-light); color: var(--gold-dark); border-color: var(--gold-border); }
+        .stat-icon.red { background: var(--claim-soft); color: var(--claim); border-color: var(--claim-border); }
+        .stat-value { font-size: 1.6rem; font-weight: 800; line-height: 1.25; color: var(--ink); }
+        .stat-label { font-size: .86rem; font-weight: 700; color: var(--ink-soft); line-height: 1.4; }
+        .stat-sub { font-size: .74rem; color: var(--ink-soft); margin-top: .15rem; line-height: 1.4; }
+
+        /* Panel & table */
+        .panel {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 1.3rem 1.35rem;
+            box-shadow: var(--shadow);
+            scroll-margin-top: 84px;
+        }
+        .panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: .75rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+        .panel-head h2 {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            margin: 0;
+            font-family: 'Amiri', serif;
+            font-size: 1.35rem;
+            color: var(--primary-dark);
+        }
+        .panel-head h2 i { color: var(--gold-dark); font-size: .9em; }
+
+        .toolbar { display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 1rem; }
+        .search-box { position: relative; flex: 1 1 240px; min-width: 0; }
+        .search-box > i {
+            position: absolute;
+            right: .85rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ink-soft);
+            font-size: .85rem;
+            pointer-events: none;
+        }
+        .search-box input {
+            width: 100%;
+            padding: .58rem 2.3rem .58rem .85rem;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: .9rem;
+            color: var(--ink);
+            background: #fff;
+        }
+        .search-box input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+        .toolbar select {
+            padding: .58rem 2rem .58rem .8rem;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: .9rem;
+            color: var(--ink);
+            background-color: #fff;
+            cursor: pointer;
+        }
+        .toolbar select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            -webkit-overflow-scrolling: touch;
+        }
+        table { width: 100%; min-width: 720px; border-collapse: collapse; font-size: .9rem; }
+        thead th {
+            background: #f6f8f5;
+            color: var(--primary-dark);
+            font-weight: 700;
+            font-size: .82rem;
+            text-align: right;
+            padding: .75rem .85rem;
+            border-bottom: 1px solid var(--line);
+            white-space: nowrap;
+        }
+        tbody td {
+            padding: .75rem .85rem;
+            border-bottom: 1px solid #f0eee8;
+            vertical-align: middle;
+        }
+        tbody tr:last-child td { border-bottom: none; }
+        tbody tr:hover td { background: #fafbf8; }
+        .cell-index { color: var(--ink-soft); font-size: .82rem; width: 48px; }
+        .email-text {
+            display: inline-block;
+            font-weight: 700;
+            color: var(--ink);
+            direction: ltr;
+            unicode-bidi: plaintext;
+            word-break: break-all;
+        }
+        .cell-date { color: var(--ink-soft); font-size: .82rem; white-space: nowrap; }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .3rem;
+            padding: .15rem .65rem;
+            border-radius: 999px;
+            font-size: .76rem;
+            font-weight: 700;
+            border: 1px solid;
+            white-space: nowrap;
+        }
+        .badge-active { background: var(--primary-soft); color: var(--primary-dark); border-color: var(--primary-border); }
+        .badge-inactive { background: var(--claim-soft); color: var(--claim); border-color: var(--claim-border); }
+        .cell-action { width: 64px; }
+        .btn-icon {
+            width: 34px;
+            height: 34px;
+            display: inline-grid;
+            place-items: center;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--ink-soft);
+            font-size: .88rem;
+            cursor: pointer;
+            transition: background .2s, color .2s, border-color .2s;
+        }
+        .btn-icon:hover:not(:disabled) { background: var(--claim-soft); color: var(--claim); border-color: var(--claim-border); }
+        .btn-icon:focus-visible { outline: 2px solid var(--claim); outline-offset: 2px; }
+        .btn-icon:disabled { opacity: .5; cursor: not-allowed; }
+        .table-msg { text-align: center; padding: 2.3rem 1rem !important; color: var(--ink-soft); font-size: .9rem; }
+        .table-msg i { margin-left: .4rem; color: var(--gold-dark); }
+        .table-msg.is-error { color: var(--claim); }
+        .table-msg.is-error i { color: var(--claim); }
+
+        .table-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: .75rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        .muted { color: var(--ink-soft); font-size: .84rem; }
+        .pager { display: flex; align-items: center; gap: .6rem; }
+        .pager span { font-size: .84rem; font-weight: 600; color: var(--ink-soft); }
+
+        .foot { text-align: center; padding: 0 20px 28px; color: var(--ink-soft); font-size: .8rem; }
+
+        @media (max-width: 960px) {
+            .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 640px) {
+            .wrap { padding: 18px 12px 36px; }
+            .topbar-inner { padding: 10px 12px; }
+            .brand h1 { font-size: 1.08rem; }
+            .brand p { display: none; }
+            .brand img { width: 38px; height: 38px; }
+            .login-card { padding: 1.5rem 1.2rem 1.6rem; margin-top: 20px; }
+            .panel { padding: 1rem .85rem; }
+            .panel-head h2 { font-size: 1.15rem; }
+            .stat-card { padding: .8rem .75rem; gap: .6rem; }
+            .stat-icon { flex-basis: 38px; width: 38px; height: 38px; font-size: .95rem; }
+            .stat-value { font-size: 1.35rem; }
+            .stat-label { font-size: .78rem; }
+            .toolbar > * { flex: 1 1 100%; }
+            .toolbar select { width: 100%; }
+            .toolbar .btn { width: 100%; }
+        }
+        @media (max-width: 420px) {
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            * { transition: none !important; }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>📧 لوحة تحكم النشرة البريدية</h1>
-            <p>إدارة مشتركي النشرة العلمية</p>
-        </div>
-        
-        <div class="nav">
-            <a href="admin-newsletter.html">🏠 الرئيسية</a>
-            <a href="#" onclick="refreshData()">🔄 تحديث</a>
-            <a href="#" onclick="exportCSV()">📥 تصدير CSV</a>
-            <a href="#" onclick="createBackup()">💾 نسخة احتياطية</a>
-            <a href="index.html">🌐 العودة للموقع</a>
-            <a href="#" onclick="exportStats()">📊 تصدير الإحصائيات</a>
-        </div>
-        
-        <div class="stats">
-            <div class="stat-card">
-                <div class="value" id="total">0</div>
-                <div class="label">إجمالي المشتركين</div>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">
+                <img src="logo-emblem.webp" alt="" width="44" height="44">
+                <div>
+                    <h1>لوحة متابعة النشرة العلمية</h1>
+                    <p>منصة حصن السنة</p>
+                </div>
             </div>
-            <div class="stat-card">
-                <div class="value" id="views">0</div>
-                <div class="label">مشاهدات</div>
-            </div>
-            <div class="stat-card">
-                <div class="value" id="confirmed">0</div>
-                <div class="label">المؤكدون</div>
-            </div>
-            <div class="stat-card">
-                <div class="value" id="percentage">0%</div>
-                <div class="label">نسبة التأكيد</div>
+            <div class="top-actions">
+                <a class="btn btn-outline btn-sm" href="index.html"><i class="fas fa-globe"></i> الموقع الرئيسي</a>
+                <button type="button" id="logout-btn" class="btn btn-ghost btn-sm" hidden><i class="fas fa-right-from-bracket"></i> تسجيل الخروج</button>
             </div>
         </div>
-        
-        <div class="card">
-            <h2>📈 إحصائيات المتصفحين</h2>
-            <div id="stats-display" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;">
-            </div>
-        </div>
-        
-        <div class="card">
-            <h2>👥 قائمة المشتركين</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>البريد الإلكتروني</th>
-                        <th>تاريخ الاشتراك</th>
-                        <th>الحالة</th>
-                        <th>إجراءات</th>
-                    </tr>
-                </thead>
-                <tbody id="subscribers-list">
-                    <tr><td colspan="5" class="empty">جاري تحميل البيانات...</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
+    </header>
 
-<script src="newsletter-config.js"></script>
-    <script>
-        // وصول سري عبر الرابط المباشر فقط
-        const params = new URLSearchParams(window.location.search);
-        const secretKey = params.get('admin');
-        
-        if (secretKey !== 'turath') {
-            document.body.innerHTML = '<div style="padding:50px;text-align:center;background:#f0f2f5;min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;"><h2 style="color:#666;">الصفحة غير موجودة</h2><a href="index.html" style="margin-top:20px;color:#667eea;">العودة للموقع</a></div>';
-} else {
-            window.addEventListener('load', () => {
-            setTimeout(() => { refreshData(); renderSiteStats(); }, 500);
-        });
-        }
-    </script>
+    <main class="wrap">
+        <div id="boot" class="boot" role="status"><i class="fas fa-spinner fa-spin"></i> جاري التحقق من الجلسة...</div>
+
+        <!-- تسجيل الدخول -->
+        <section id="login-view" class="login-card" aria-labelledby="login-title" hidden>
+            <div class="login-icon" aria-hidden="true"><i class="fas fa-lock"></i></div>
+            <h2 id="login-title">دخول المشرف</h2>
+            <p class="muted">هذه اللوحة مخصّصة لمتابعة مشتركي النشرة العلمية وإدارتهم.</p>
+
+            <div id="setup-warning" class="alert alert-warning" role="alert" hidden>
+                <i class="fas fa-triangle-exclamation" aria-hidden="true"></i>
+                <span>لوحة المتابعة غير مهيأة على الخادم بعد. أضف متغيرات البيئة المطلوبة في Vercel ثم أعد النشر (راجع ملف <code>NEWSLETTER-SETUP.md</code>).</span>
+            </div>
+
+            <form id="login-form" novalidate>
+                <label for="admin-password">كلمة مرور المشرف</label>
+                <input type="password" id="admin-password" name="password" autocomplete="current-password" required>
+                <p id="login-error" class="form-error" role="alert" hidden></p>
+                <button type="submit" id="login-btn" class="btn btn-primary btn-block"><i class="fas fa-right-to-bracket" aria-hidden="true"></i> دخول</button>
+            </form>
+        </section>
+
+        <!-- لوحة المتابعة -->
+        <section id="dashboard-view" aria-label="لوحة متابعة المشتركين" hidden>
+            <div id="dash-notice" class="alert" role="status" aria-live="polite" hidden></div>
+
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <span class="stat-icon" aria-hidden="true"><i class="fas fa-users"></i></span>
+                    <div>
+                        <div class="stat-value" id="stat-total">0</div>
+                        <div class="stat-label">إجمالي المشتركين</div>
+                        <div class="stat-sub" id="stat-last7">آخر 7 أيام: 0</div>
+                    </div>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-icon" aria-hidden="true"><i class="fas fa-user-check"></i></span>
+                    <div>
+                        <div class="stat-value" id="stat-confirmed">0</div>
+                        <div class="stat-label">المشتركون النشطون</div>
+                        <div class="stat-sub">مشتركون حالياً في القائمة</div>
+                    </div>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-icon red" aria-hidden="true"><i class="fas fa-user-slash"></i></span>
+                    <div>
+                        <div class="stat-value" id="stat-unsubscribed">0</div>
+                        <div class="stat-label">ألغوا الاشتراك</div>
+                        <div class="stat-sub">خارج القائمة البريدية</div>
+                    </div>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-icon gold" aria-hidden="true"><i class="fas fa-calendar-plus"></i></span>
+                    <div>
+                        <div class="stat-value" id="stat-last30">0</div>
+                        <div class="stat-label">اشتراكات آخر 30 يوماً</div>
+                        <div class="stat-sub">الاشتراكات الحديثة</div>
+                    </div>
+                </article>
+            </div>
+
+            <section class="panel" aria-labelledby="list-title">
+                <div class="panel-head">
+                    <h2 id="list-title"><i class="fas fa-address-book" aria-hidden="true"></i> قائمة المشتركين</h2>
+                    <button type="button" id="refresh-btn" class="btn btn-outline btn-sm"><i class="fas fa-arrows-rotate" aria-hidden="true"></i> تحديث</button>
+                </div>
+
+                <div class="toolbar">
+                    <div class="search-box">
+                        <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+                        <input type="search" id="search-input" placeholder="ابحث بالبريد الإلكتروني..." aria-label="البحث بالبريد الإلكتروني" autocomplete="off">
+                    </div>
+                    <select id="status-filter" aria-label="تصفية حسب الحالة">
+                        <option value="">كل الحالات</option>
+                        <option value="confirmed">نشط</option>
+                        <option value="unsubscribed">ملغى الاشتراك</option>
+                    </select>
+                    <button type="button" id="export-btn" class="btn btn-outline"><i class="fas fa-file-csv" aria-hidden="true"></i> تصدير CSV</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table aria-label="قائمة مشتركي النشرة العلمية">
+                        <thead>
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">البريد الإلكتروني</th>
+                                <th scope="col">تاريخ الاشتراك</th>
+                                <th scope="col">المصدر</th>
+                                <th scope="col">الحالة</th>
+                                <th scope="col">إجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody id="subs-body">
+                            <tr><td colspan="6" class="table-msg">جاري التحميل...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-foot">
+                    <span id="range-info" class="muted">عرض 0–0 من 0</span>
+                    <div class="pager">
+                        <button type="button" id="prev-page" class="btn btn-outline btn-sm" disabled><i class="fas fa-chevron-right" aria-hidden="true"></i> السابق</button>
+                        <span id="page-info">صفحة 1 من 1</span>
+                        <button type="button" id="next-page" class="btn btn-outline btn-sm" disabled>التالي <i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <footer class="foot">منصة حصن السنة — لوحة النشرة العلمية</footer>
+
+    <script src="admin-newsletter.js"></script>
 </body>
 </html>
