@@ -1,6 +1,14 @@
 // صفحة إلغاء الاشتراك — تقرأ الرمز من الرابط وتستدعي /api/unsubscribe
+// على GitHub Pages تُوجَّه الطلبات إلى خدمة Vercel عبر newsletter-config.js
 (function () {
     'use strict';
+
+    function apiUrl(path) {
+        if (window.SunnahNewsletter && typeof window.SunnahNewsletter.apiUrl === 'function') {
+            return window.SunnahNewsletter.apiUrl(path);
+        }
+        return path;
+    }
 
     const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
     const iconEl = document.getElementById('status-icon');
@@ -30,8 +38,10 @@
         return;
     }
 
-    fetch('/api/unsubscribe', {
+    fetch(apiUrl('/api/unsubscribe'), {
         method: 'POST',
+        mode: 'cors',
+        credentials: 'omit',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token: token })
     })

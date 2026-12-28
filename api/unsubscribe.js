@@ -1,13 +1,14 @@
 'use strict';
 
 const { isUuid } = require('./_lib/config');
-const { allowMethods, readJson, assertSameOrigin, HttpError, sendJson, withHandler } = require('./_lib/http');
+const { allowMethods, readJson, assertSameOrigin, handlePreflight, HttpError, sendJson, withHandler } = require('./_lib/http');
 const store = require('./_lib/store');
 
 // POST /api/unsubscribe — إلغاء الاشتراك عبر الرمز
 module.exports = withHandler(async (req, res) => {
+    if (handlePreflight(req, res)) return;
     allowMethods(req, res, ['POST']);
-    assertSameOrigin(req);
+    assertSameOrigin(req, res, true);
 
     const body = await readJson(req, 4 * 1024);
     const token = typeof body.token === 'string' ? body.token.trim() : '';

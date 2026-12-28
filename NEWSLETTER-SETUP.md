@@ -17,9 +17,23 @@
 | `api/admin/login.js` / `logout.js` / `session.js` | إدارة جلسة المشرف |
 | `api/admin/subscribers.js` | عرض القائمة والإحصائيات، تصدير CSV، حذف مشترك |
 | `api/_lib/` | الإعدادات والمصادقة والاتصال بـ Supabase (لا يُستدعى مباشرة من المتصفح) |
+| `newsletter-config.js` | عنوان خدمة النشرة على Vercel (تستخدمه الصفحات عند فتح الموقع من GitHub Pages) |
 | `newsletter-handler.js` | معالج نموذج الاشتراك في الموقع |
 | `admin-newsletter.html` + `admin-newsletter.js` | لوحة متابعة المشتركين |
 | `unsubscribe.html` + `unsubscribe.js` | صفحة إلغاء الاشتراك |
+
+## الموقعان: GitHub Pages وVercel
+
+الموقع منشور على عنوانين:
+
+- **GitHub Pages** (استضافة ثابتة لا تشغّل الخادم): <https://turath-cnt-sis.github.io/sunnah-fortress/>
+- **Vercel** (الملفات + الخادم): <https://sunnah-fortress.vercel.app>
+
+نموذج الاشتراك وصفحة إلغاء الاشتراك في كلا العنوانين يرسلان الطلبات إلى خدمة النشرة على Vercel (`https://sunnah-fortress.vercel.app/api/...`) حيث تُخزَّن البيانات في Supabase:
+
+- في `newsletter-config.js` يُحدَّد عنوان الخدمة `SERVICE_ORIGIN`. عند فتح الموقع من نطاق `*.github.io` يُستخدم هذا العنوان الكامل، وعند فتحه من Vercel تُستخدم مسارات نسبية من نفس الأصل.
+- الخادم يسمح بهذه الطلبات العابرة للأصل عبر ترويسات CORS للأصلين `https://turath-cnt-sis.github.io` و`https://sunnah-fortress.vercel.app` فقط (إضافة أصول أخرى ممكنة عبر متغير البيئة `ALLOWED_ORIGINS`).
+- **لوحة المتابعة** `/admin-newsletter` تعمل من نطاق Vercel فقط (`https://sunnah-fortress.vercel.app/admin-newsletter`) لأنها تعتمد على جلسة وكوكي من نفس الأصل.
 
 ## الخطوة 1: إنشاء قاعدة البيانات في Supabase
 
@@ -74,7 +88,8 @@ vercel dev
   - تصدير CSV بترميز UTF-8 (يفتح مباشرة في Excel).
   - حذف مشترك نهائياً (مع تأكيد).
 - **إلغاء الاشتراك**: أرسل للمشترك رابطاً بالشكل:
-  `https://<نطاق-الموقع>/unsubscribe?token=<unsubscribe_token>`
+  `https://sunnah-fortress.vercel.app/unsubscribe?token=<unsubscribe_token>`
+  (أو `https://turath-cnt-sis.github.io/sunnah-fortress/unsubscribe.html?token=<unsubscribe_token>` — كلاهما يستدعي الخدمة نفسها)
   حيث تجد `unsubscribe_token` في عمود المشترك داخل جدول `subscribers` في Supabase.
 
 ## إرسال النشرات البريدية (خطوة لاحقة)

@@ -97,20 +97,70 @@ function parseJson(text) {
     }
 }
 
-// حماية بسيطة من CSRF: إن وُجد ترويسة Origin يجب أن تطابق نفس المضيف
-function assertSameOrigin(req) {
-    const origin = req.headers && req.headers.origin;
-    if (!origin) return;
-    const host = (req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim();
+// أصول إضافية مسموح لها بالاتصال بخدمة النشرة (مثل الموقع المنشور على GitHub Pages)
+// يمكن إضافة المزيد عبر متغير البيئة ALLOWED_ORIGINS مفصولاً بفواصل.
+const DEFAULT_ALLOWED_ORIGINS = [
+    'https://turath-cnt-sis.github.io',
+    'https://www.turath-cnt-sis.github.io',
+    'https://sunnah-fortress.vercel.app'
+];
+
+function normalizeOrigin(value) {
+    try {
+        const parsed = new URL(String(value || '').trim());
+        if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return '';
+        return parsed.origin;
+    } catch (e) {
+        return '';
+    }
+}
+
+function getAllowedOrigins() {
+    const list = DEFAULT_ALLOWED_ORIGINS.slice();
+    String(process.env.ALLOWED_ORIGINS || '').split(',').forEach((item) => {
+        const origin = normalizeOrigin(item);
+        if (origin) list.push(origin);
+    });
+    return new Set(list.map((item) => item.toLowerCase()));
+}
+
+// حماية من CSRF: يجب أن يطابق Origin نفس المضيف دائماً.
+// للواجهات العامة (subscribe/unsubscribe) فقط يُسمح أيضاً بأصل مسموح به صراحةً
+// (مثل GitHub Pages) عند تمرير allowCrossOrigin=true، مع إضافة ترويسات CORS.
+function assertSameOrigin(req, res, allowCrossOrigin) {
+    const rawOrigin = req.headers && req.headers.origin;
+    if (!rawOrigin) return;
+    const host = (req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim().toLowerCase();
     let originHost = '';
     try {
-        originHost = new URL(origin).host;
+        originHost = new URL(rawOrigin).host.toLowerCase();
     } catch (e) {
         originHost = '';
     }
-    if (!host || originHost !== host) {
-        throw new HttpError(403, 'غير مسموح بهذا الطلب.');
+    if (host && originHost === host) return;
+
+    const origin = normalizeOrigin(rawOrigin);
+    if (allowCrossOrigin === true && origin && getAllowedOrigins().has(origin.toLowerCase())) {
+        if (res) {
+            res.setHeader('Access-Control-Allow-Origin', origin);
+            res.setHeader('Vary', 'Origin');
+        }
+        return;
     }
+    throw new HttpError(403, 'غير مسموح بهذا الطلب.');
+}
+
+// ردّ طلب الفحص المسبق (CORS preflight) للطلبات العابرة للأصل المسموح بها فقط
+function handlePreflight(req, res) {
+    if (req.method !== 'OPTIONS') return false;
+    assertSameOrigin(req, res, true);
+    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    res.setHeader('Access-Control-Max-Age', '86400');
+    res.setHeader('Cache-Control', 'no-store, max-age=0');
+    res.statusCode = 204;
+    res.end();
+    return true;
 }
 
 // غلاف موحّد لمعالجة الأخطاء
@@ -138,5 +188,7 @@ module.exports = {
     getSearchParams,
     readJson,
     assertSameOrigin,
+    handlePreflight,
+    getAllowedOrigins,
     withHandler
 };

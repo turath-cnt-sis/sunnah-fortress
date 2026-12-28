@@ -1,13 +1,14 @@
 'use strict';
 
 const { isValidEmail, normalizeEmail, sanitizeSource } = require('./_lib/config');
-const { allowMethods, readJson, assertSameOrigin, HttpError, sendJson, withHandler } = require('./_lib/http');
+const { allowMethods, readJson, assertSameOrigin, handlePreflight, HttpError, sendJson, withHandler } = require('./_lib/http');
 const store = require('./_lib/store');
 
 // POST /api/subscribe — اشتراك زائر في النشرة العلمية
 module.exports = withHandler(async (req, res) => {
+    if (handlePreflight(req, res)) return;
     allowMethods(req, res, ['POST']);
-    assertSameOrigin(req);
+    assertSameOrigin(req, res, true);
 
     const body = await readJson(req, 8 * 1024);
 

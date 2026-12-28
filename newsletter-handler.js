@@ -1,10 +1,18 @@
 // نموذج الاشتراك في النشرة العلمية — يرسل البريد إلى الخادم (/api/subscribe)
+// على GitHub Pages تُوجَّه الطلبات إلى خدمة Vercel عبر newsletter-config.js
 (function () {
     'use strict';
 
     const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     const form = document.querySelector('.newsletter-form');
     if (!form) return;
+
+    function apiUrl(path) {
+        if (window.SunnahNewsletter && typeof window.SunnahNewsletter.apiUrl === 'function') {
+            return window.SunnahNewsletter.apiUrl(path);
+        }
+        return path;
+    }
 
     let hideTimer = null;
 
@@ -47,8 +55,10 @@
         form.setAttribute('aria-busy', 'true');
 
         try {
-            const response = await fetch('/api/subscribe', {
+            const response = await fetch(apiUrl('/api/subscribe'), {
                 method: 'POST',
+                mode: 'cors',
+                credentials: 'omit',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     email: email,
