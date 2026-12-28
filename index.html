@@ -288,131 +288,217 @@
     </div> <!-- Close axes-page -->
 
     <!-- Istishraq Page (Hidden) -->
-    <div id="istishraq-page" style="display: none;">
-        <div class="back-btn" onclick="showPage('home'); return false;">
-            <i class="fas fa-arrow-right"></i> العودة للرئيسية
+    <div id="istishraq-page" class="study-page" style="display: none;">
+        <div class="container study-topbar">
+            <div class="back-btn" onclick="showPage('home'); return false;">
+                <i class="fas fa-arrow-right"></i> العودة للرئيسية
+            </div>
         </div>
         <div class="container" style="padding-bottom: 60px;">
-            <div class="section-header" style="text-align: center; margin-bottom: 40px;">
-                <h2 class="title-border" style="display: inline-block;">نقد الاستشراق والرد على الشبهات</h2>
-            </div>
+
+            <header class="study-hero">
+                <span class="study-kicker"><i class="fas fa-map-location-dot"></i> محور الاستشراق</span>
+                <h1>نقد الاستشراق والرد على الشبهات</h1>
+                <p class="study-lead">خريطة مفاهيمية جامعة لشبهات المستشرقين حول السنة النبوية، مع قواعد منهجية للرد ومكتبة علمية معتمدة.</p>
+                <ul class="study-meta">
+                    <li><i class="fas fa-diagram-project"></i> 6 محاور رئيسية</li>
+                    <li><i class="fas fa-scale-balanced"></i> 10 قواعد للرد</li>
+                    <li><i class="fas fa-book"></i> 13 مصدراً ومرجعاً</li>
+                </ul>
+                <div class="reading-controls" data-reading-controls role="group" aria-label="حجم خط القراءة">
+                    <span class="rc-label"><i class="fas fa-text-height"></i> حجم القراءة</span>
+                    <button type="button" class="rc-btn" data-size="sm" aria-label="خط صغير" title="خط صغير" aria-pressed="false">ص</button>
+                    <button type="button" class="rc-btn is-active" data-size="md" aria-label="خط متوسط" title="خط متوسط" aria-pressed="true">م</button>
+                    <button type="button" class="rc-btn" data-size="lg" aria-label="خط كبير" title="خط كبير" aria-pressed="false">ك</button>
+                </div>
+            </header>
+
+            <details class="study-toc-mobile">
+                <summary><i class="fas fa-list-ul"></i> فهرس المحتويات</summary>
+                <ul>
+                    <li><a href="#ist-map">أولاً: الخريطة المفاهيمية الجامعة</a></li>
+                    <li><a href="#ist-abu-hurayra">ثانياً: التحليل المعمق لشبهات أبي هريرة</a></li>
+                    <li><a href="#ist-bukhari">ثالثاً: موقف المستشرقين من صحيح البخاري</a></li>
+                    <li><a href="#ist-rules">رابعاً: القواعد العشر للرد على الاستشراق</a></li>
+                    <li><a href="#ist-library">خامساً: المكتبة والمصادر</a></li>
+                </ul>
+            </details>
+
+            <div class="study-layout">
+                <aside class="study-sidebar">
+                    <nav class="study-toc" aria-label="فهرس الدراسة">
+                        <h2>فهرس المحتويات</h2>
+                        <ul>
+                            <li><a href="#ist-map">أولاً: الخريطة المفاهيمية</a></li>
+                            <li><a href="#ist-abu-hurayra">ثانياً: شبهات أبي هريرة</a></li>
+                            <li><a href="#ist-bukhari">ثالثاً: صحيح البخاري ومنهجه</a></li>
+                            <li><a href="#ist-rules">رابعاً: القواعد العشر للرد</a></li>
+                            <li><a href="#ist-library">خامساً: المكتبة والمصادر</a></li>
+                        </ul>
+                    </nav>
+                </aside>
+                <main class="study-content">
 
     <!--  1. الخريطة المفاهيمية الجامعة                            -->
     <!-- ======================================================== -->
-    <div class="section">
-        <h2 class="ist-h2">🗺️ أولاً: الخريطة المفاهيمية الجامعة للموسوعة</h2>
+    <div class="section" id="ist-map">
+        <h2 class="ist-h2"><i class="fas fa-diagram-project"></i> أولاً: الخريطة المفاهيمية الجامعة للموسوعة</h2>
 
         <div class="concept-map">
             <!-- العقدة المركزية -->
             <div class="map-center">
-                <span class="node-main">⚡ نقد الاستشراق في السنة النبوية</span>
+                <span class="node-main"><i class="fas fa-shield-halved"></i> نقد الاستشراق في السنة النبوية</span>
             </div>
-            <div class="connector">▼</div>
+            <div class="connector" aria-hidden="true"><i class="fas fa-angles-down"></i></div>
 
             <!-- الفروع الستة -->
             <div class="map-branches">
                 <!-- الفرع 1 -->
-                <div class="branch branch-1">
-                    <h4>🔴 الفرع الأول: شبهات حول الرواة</h4>
-                    <ul>
-                        <li><strong>أبو هريرة رضي الله عنه:</strong></li>
-                        <li>
+                <article class="branch">
+                    <header class="branch-head">
+                        <span class="branch-num">01</span>
+                        <h4>شبهات حول الرواة</h4>
+                    </header>
+                    <div class="branch-block branch-claim">
+                        <span class="pill pill-claim">الشبهة</span>
+                        <strong>أبو هريرة رضي الله عنه</strong>
+                        <div class="chips">
                             <span class="sub-node">قصر الصحبة</span>
                             <span class="sub-node">كثرة المرويات</span>
                             <span class="sub-node">موقف عمر</span>
-                        </li>
-                        <li><strong>الرد:</strong> مرسل الصحابة حجة — دعاء النبي له — ملازمة أهل الصفة — توثيق عمر العملي</li>
-                    </ul>
-                </div>
+                        </div>
+                    </div>
+                    <div class="branch-block branch-refute">
+                        <span class="pill pill-refute">الرد</span>
+                        <span>مرسل الصحابة حجة — دعاء النبي له — ملازمة أهل الصفة — توثيق عمر العملي</span>
+                    </div>
+                </article>
 
                 <!-- الفرع 2 -->
-                <div class="branch branch-2">
-                    <h4>🔵 الفرع الثاني: نقد صحيح البخاري</h4>
-                    <ul>
-                        <li><strong>شاخت:</strong> الأسانيد مختلقة</li>
-                        <li><strong>جولدتسيهر:</strong> السنة انعكاس سياسي</li>
-                        <li>
+                <article class="branch">
+                    <header class="branch-head">
+                        <span class="branch-num">02</span>
+                        <h4>نقد صحيح البخاري</h4>
+                    </header>
+                    <div class="branch-block branch-claim">
+                        <span class="pill pill-claim">الشبهة</span>
+                        <ul>
+                            <li><strong>شاخت:</strong> الأسانيد مختلقة</li>
+                            <li><strong>جولدتسيهر:</strong> السنة انعكاس سياسي</li>
+                        </ul>
+                        <div class="chips">
                             <span class="sub-node">نظرية الإسقاط الخلفي</span>
                             <span class="sub-node">نفي التدوين المبكر</span>
-                        </li>
-                        <li><strong>الرد:</strong> البرديات المبكرة — استحالة التواطؤ — أبحاث موتسكي المنصفة</li>
-                    </ul>
-                </div>
+                        </div>
+                    </div>
+                    <div class="branch-block branch-refute">
+                        <span class="pill pill-refute">الرد</span>
+                        <span>البرديات المبكرة — استحالة التواطؤ — أبحاث موتسكي المنصفة</span>
+                    </div>
+                </article>
 
                 <!-- الفرع 3 -->
-                <div class="branch branch-3">
-                    <h4>🟢 الفرع الثالث: نقد منهج الإسناد</h4>
-                    <ul>
-                        <li><strong>الزعم:</strong> الإسناد اختُرع متأخراً (بعد الفتنة)</li>
-                        <li><strong>الرد:</strong></li>
-                        <li>- آيات قرآنية تأمر بالتثبت: ﴿إن جاءكم فاسق بنبأ﴾</li>
-                        <li>- ممارسة الصحابة للنقد (عمر يطلب البينة)</li>
-                        <li>- صحف مكتوبة قبل الفتنة (صحيفة همام بن منبه)</li>
-                    </ul>
-                </div>
+                <article class="branch">
+                    <header class="branch-head">
+                        <span class="branch-num">03</span>
+                        <h4>نقد منهج الإسناد</h4>
+                    </header>
+                    <div class="branch-block branch-claim">
+                        <span class="pill pill-claim">الشبهة</span>
+                        <span>الإسناد اختُرع متأخراً (بعد الفتنة)</span>
+                    </div>
+                    <div class="branch-block branch-refute">
+                        <span class="pill pill-refute">الرد</span>
+                        <ul>
+                            <li>آيات قرآنية تأمر بالتثبت: ﴿إن جاءكم فاسق بنبأ﴾</li>
+                            <li>ممارسة الصحابة للنقد (عمر يطلب البينة)</li>
+                            <li>صحف مكتوبة قبل الفتنة (صحيفة همام بن منبه)</li>
+                        </ul>
+                    </div>
+                </article>
 
                 <!-- الفرع 4 -->
-                <div class="branch branch-4">
-                    <h4>🟡 الفرع الرابع: نقد التدوين</h4>
-                    <ul>
-                        <li><strong>الشبهة:</strong> لم تُكتب السنة إلا بعد 200 سنة</li>
-                        <li><strong>الرد:</strong></li>
-                        <li>- صحيفة عبد الله بن عمرو (الصادقة)</li>
-                        <li>- كتاب علي بن أبي طالب</li>
-                        <li>- رسائل النبي ﷺ للملوك (وثائق مادية)</li>
-                        <li>- تدوين عمر بن عبد العزيز الرسمي (سنة 100هـ)</li>
-                    </ul>
-                </div>
+                <article class="branch">
+                    <header class="branch-head">
+                        <span class="branch-num">04</span>
+                        <h4>نقد التدوين</h4>
+                    </header>
+                    <div class="branch-block branch-claim">
+                        <span class="pill pill-claim">الشبهة</span>
+                        <span>لم تُكتب السنة إلا بعد 200 سنة</span>
+                    </div>
+                    <div class="branch-block branch-refute">
+                        <span class="pill pill-refute">الرد</span>
+                        <ul>
+                            <li>صحيفة عبد الله بن عمرو (الصادقة)</li>
+                            <li>كتاب علي بن أبي طالب</li>
+                            <li>رسائل النبي ﷺ للملوك (وثائق مادية)</li>
+                            <li>تدوين عمر بن عبد العزيز الرسمي (سنة 100هـ)</li>
+                        </ul>
+                    </div>
+                </article>
 
                 <!-- الفرع 5 -->
-                <div class="branch branch-5">
-                    <h4>🟣 الفرع الخامس: الدوافع والأهداف</h4>
-                    <ul>
-                        <li><strong>الدوافع الاستشراقية:</strong></li>
-                        <li>- خدمة الاستعمار وتفكيك المرجعية</li>
-                        <li>- إسقاط منهج النقد الكتابي على الإسلام</li>
-                        <li>- التحيز الأيديولوجي المسبق</li>
-                        <li><strong>النتيجة:</strong> استنتاجات مبنية على مقدمات خاطئة</li>
-                    </ul>
-                </div>
+                <article class="branch">
+                    <header class="branch-head">
+                        <span class="branch-num">05</span>
+                        <h4>الدوافع والأهداف</h4>
+                    </header>
+                    <div class="branch-block branch-claim">
+                        <span class="pill pill-claim">الدوافع الاستشراقية</span>
+                        <ul>
+                            <li>خدمة الاستعمار وتفكيك المرجعية</li>
+                            <li>إسقاط منهج النقد الكتابي على الإسلام</li>
+                            <li>التحيز الأيديولوجي المسبق</li>
+                        </ul>
+                    </div>
+                    <div class="branch-block branch-note">
+                        <span class="pill pill-note">النتيجة</span>
+                        <span>استنتاجات مبنية على مقدمات خاطئة</span>
+                    </div>
+                </article>
 
                 <!-- الفرع 6 -->
-                <div class="branch branch-6">
-                    <h4>🔵 الفرع السادس: أدوات الرد والحماية</h4>
-                    <ul>
-                        <li><strong>الأدوات العلمية:</strong></li>
-                        <li>
+                <article class="branch">
+                    <header class="branch-head">
+                        <span class="branch-num">06</span>
+                        <h4>أدوات الرد والحماية</h4>
+                    </header>
+                    <div class="branch-block branch-note">
+                        <span class="pill pill-note">الأدوات العلمية</span>
+                        <div class="chips">
                             <span class="sub-node">القواعد العشر للرد</span>
                             <span class="sub-node">المصادر الأكاديمية</span>
-                        </li>
-                        <li>
                             <span class="sub-node">أبحاث المنصفين الغربيين</span>
                             <span class="sub-node">علم الجرح والتعديل</span>
-                        </li>
-                        <li><strong>المراجع المحورية:</strong> الأعظمي — المعلمي — أبو شهبة — موتسكي</li>
-                    </ul>
-                </div>
+                        </div>
+                    </div>
+                    <div class="branch-block branch-refute">
+                        <span class="pill pill-refute">المراجع المحورية</span>
+                        <span>الأعظمي — المعلمي — أبو شهبة — موتسكي</span>
+                    </div>
+                </article>
             </div>
         </div>
 
         <!-- الخريطة الذهنية التفصيلية -->
         <div class="mindmap-box">
-            <h3>📌 خريطة تفصيلية: مسار الشبهة والرد</h3>
+            <h3><i class="fas fa-lightbulb"></i> خريطة تفصيلية: مسار الشبهة والرد</h3>
             <ul>
                 <li><strong>المرحلة 1 — التشكيك:</strong> يطرح المستشرق شبهة (مثال: أبو هريرة لم يصحب النبي طويلاً)</li>
                 <li><strong>المرحلة 2 — التعميم:</strong> يبني عليها نتيجة عامة (إذن كل مروياته مشكوك فيها)</li>
                 <li><strong>المرحلة 3 — الهدم:</strong> يصل لنتيجة كبرى (إذن السنة كلها غير موثوقة)</li>
-                <li style="color:#27ae60;"><strong>المرحلة 4 — الرد:</strong> تفنيد الجذر → سقوط البناء كاملاً</li>
+                <li class="stage-refute"><strong>المرحلة 4 — الرد:</strong> تفنيد الجذر → سقوط البناء كاملاً</li>
             </ul>
 
-            <h3 style="margin-top:20px;">📌 خريطة نقد "أبي هريرة":</h3>
+            <h3 style="margin-top:20px;"><i class="fas fa-lightbulb"></i> خريطة نقد "أبي هريرة":</h3>
             <ul>
                 <li><strong>جذر الشبهة:</strong> تفتيت الثقة في "المكثرين" لتقويض 60% من الأحكام الفقهية.</li>
                 <li><strong>الأدوات المستخدمة:</strong> (الشك في الذاكرة) + (دعوى الصراع السياسي) + (الطعن في العدالة).</li>
                 <li><strong>خط الدفاع:</strong> القرآن يعدّل الصحابة + دعاء نبوي موثق + شهادة كبار الصحابة له.</li>
             </ul>
 
-            <h3 style="margin-top:20px;">📌 خريطة نقد "صحيح البخاري":</h3>
+            <h3 style="margin-top:20px;"><i class="fas fa-lightbulb"></i> خريطة نقد "صحيح البخاري":</h3>
             <ul>
                 <li><strong>المنهج الاستشراقي:</strong> نقد الأسانيد كـ "ستار" لإخفاء المتون الموضوعة (حسب زعمهم).</li>
                 <li><strong>الهدف النهائي:</strong> جعل السنة "تطوراً تاريخياً بشرياً" لا "وحياً إلهياً منقولاً".</li>
@@ -424,8 +510,8 @@
     <!-- ======================================================== -->
     <!--  2. التحليل التفصيلي لشبهات أبي هريرة                    -->
     <!-- ======================================================== -->
-    <div class="section">
-        <h2 class="ist-h2">📖 ثانياً: التحليل المعمق لشبهات المستشرقين حول أبي هريرة رضي الله عنه</h2>
+    <div class="section" id="ist-abu-hurayra">
+        <h2 class="ist-h2"><i class="fas fa-book-open"></i> ثانياً: التحليل المعمق لشبهات المستشرقين حول أبي هريرة رضي الله عنه</h2>
 
         <button class="accordion">1. شبهة "الرواية الشاملة" وقصر مدة الصحبة</button>
         <div class="panel">
@@ -435,7 +521,7 @@
             <p><strong>ثانياً — بركة الحفظ:</strong> حديث "بسط الثوب" المشهور في صحيح البخاري (حديث رقم 119)، حيث دعا له النبي ﷺ ألا ينسى شيئاً سمعه، وهو أمر معجز أثبته الواقع التاريخي، إذ لم يُعرف عنه نسيان حديث قط.</p>
             <p><strong>ثالثاً — الملازمة التامة:</strong> كان أبو هريرة من "أهل الصفة" الذين لا شغل لهم إلا ملازمة النبي ﷺ وسماع حديثه ليل نهار، بينما انشغل كبار الصحابة كأبي بكر وعمر بالتجارة والإدارة. قال أبو هريرة نفسه: "إن إخواني من المهاجرين كان يشغلهم الصفق بالأسواق".</p>
             <p><strong>رابعاً — التوثيق الكمي:</strong> أثبت الدكتور الأعظمي أن مرويات أبي هريرة بعد حذف المكرر لا تتجاوز 1500 حديث، موزعة على 3 سنوات صحبة = حديث ونصف يومياً تقريباً، وهذا يحفظه أي طالب عادي!</p>
-            <span class="source">📚 المصادر: "الأنوار الكاشفة" للمعلمي اليماني (ص 154-160) | "سير أعلام النبلاء" للذهبي (ج2، ص 594) | "دراسات في الحديث النبوي" للأعظمي (ج1).</span>
+            <span class="source"><i class="fas fa-book"></i> المصادر: "الأنوار الكاشفة" للمعلمي اليماني (ص 154-160) | "سير أعلام النبلاء" للذهبي (ج2، ص 594) | "دراسات في الحديث النبوي" للأعظمي (ج1).</span>
         </div>
 
         <button class="accordion">2. شبهة "تأديب عمر" لأبي هريرة</button>
@@ -446,7 +532,7 @@
             <p><strong>ثانياً — التوثيق العملي الحاسم:</strong> عمر نفسه وَلَّى أبا هريرة على البحرين! ولو كان يتهمه بالكذب على رسول الله ﷺ لما أمّنه على أموال المسلمين وأعراضهم ودمائهم. هذا دليل قاطع على الثقة.</p>
             <p><strong>ثالثاً — سياق الرواية:</strong> عمر قال: "لتتركن الحديث أو لألحقنك بأرض دوس"، وهذا من باب السياسة الشرعية للحفاظ على أولوية القرآن، وليس من باب التكذيب. وقد أذن عمر لاحقاً بالرواية بعد استقرار الأمور.</p>
             <p><strong>رابعاً — شهادة الصحابة له:</strong> وثّقه طلحة والزبير وعائشة وابن عمر رضي الله عنهم أجمعين، ولم يُنقل عن صحابي واحد تكذيبه البتة.</p>
-            <span class="source">📚 المصادر: "دفاع عن السنة" لأبي شهبة (ص 182) | "الإصابة" لابن حجر (ج7، ص 348) | "فتح الباري" لابن حجر (ج1، المقدمة).</span>
+            <span class="source"><i class="fas fa-book"></i> المصادر: "دفاع عن السنة" لأبي شهبة (ص 182) | "الإصابة" لابن حجر (ج7، ص 348) | "فتح الباري" لابن حجر (ج1، المقدمة).</span>
         </div>
 
         <button class="accordion">3. شبهة "التأثر بالإسرائيليات" (كعب الأحبار)</button>
@@ -456,15 +542,15 @@
             <p><strong>أولاً:</strong> أبو هريرة نفسه كان يميز بوضوح بين ما يرويه عن النبي ﷺ وما يرويه عن كعب، بل ثبت أنه أنكر على كعب في مواضع عديدة.</p>
             <p><strong>ثانياً:</strong> علماء الجرح والتعديل فحصوا كل رواية ونسبوها لمصدرها الصحيح، فما كان مرفوعاً فهو مرفوع وما كان موقوفاً فهو موقوف.</p>
             <p><strong>ثالثاً:</strong> المنهج الاستشراقي هنا يخلط بين "اللقاء" و"التأثر"، وهذا مغالطة منطقية واضحة. فلقاء العالم بعالم آخر لا يعني ذوبانه فيه.</p>
-            <span class="source">📚 المصادر: "الأنوار الكاشفة" للمعلمي (ص 200-215) | "أبو هريرة راوية الإسلام" لعجاج الخطيب.</span>
+            <span class="source"><i class="fas fa-book"></i> المصادر: "الأنوار الكاشفة" للمعلمي (ص 200-215) | "أبو هريرة راوية الإسلام" لعجاج الخطيب.</span>
         </div>
     </div>
 
     <!-- ======================================================== -->
     <!--  3. صحيح البخاري                                          -->
     <!-- ======================================================== -->
-    <div class="section">
-        <h2 class="ist-h2">📖 ثالثاً: موقف المستشرقين من صحيح البخاري ومنهجه</h2>
+    <div class="section" id="ist-bukhari">
+        <h2 class="ist-h2"><i class="fas fa-book-open"></i> ثالثاً: موقف المستشرقين من صحيح البخاري ومنهجه</h2>
 
         <button class="accordion">1. نظرية شاخت: الأسانيد مختلقة (الإسقاط الخلفي)</button>
         <div class="panel">
@@ -473,7 +559,7 @@
             <p><strong>أولاً — الاكتشافات البردية:</strong> أثبتت الباحثة نبيا أبوت (Nabia Abbott) في كتابها "Studies in Arabic Literary Papyri" وجود وثائق حديثية مكتوبة تعود للقرن الأول الهجري، تتطابق نصوصها مع مرويات البخاري، مما يهدم نظرية الاختلاق المتأخر من جذورها.</p>
             <p><strong>ثانياً — استحالة التواطؤ:</strong> البخاري يروي الحديث الواحد بأسانيد متعددة عن شيوخ في بلدان مختلفة (بخارى، مكة، بغداد، مصر، الشام). فكيف اتفق هؤلاء جميعاً على "تأليف" نفس السند والمتن بحرفيته دون وسائل اتصال سريعة؟ هذا محال عقلاً وعادة.</p>
             <p><strong>ثالثاً — رد موتسكي:</strong> المستشرق المنصف هارالد موتسكي أثبت في أبحاثه أن نظرية شاخت بها خلل منهجي جسيم، وأن الأسانيد تعكس واقعاً تاريخياً حقيقياً وليست اختراعاً.</p>
-            <span class="source">📚 المصادر: "دراسات في الحديث النبوي" للأعظمي (ج1، ص 250) | Motzki, "The Origins of Islamic Jurisprudence" (2002).</span>
+            <span class="source"><i class="fas fa-book"></i> المصادر: "دراسات في الحديث النبوي" للأعظمي (ج1، ص 250) | Motzki, "The Origins of Islamic Jurisprudence" (2002).</span>
         </div>
 
         <button class="accordion">2. شبهة "تسييس" البخاري لاختياراته</button>
@@ -483,95 +569,115 @@
             <p><strong>أولاً:</strong> البخاري رفض طلب الأمراء وذوي السلطان، واشتُهر باستقلاليته حتى أُخرج من نيسابور بسبب خلافه مع أميرها في مسألة علمية (مسألة خلق أفعال العباد).</p>
             <p><strong>ثانياً:</strong> في صحيحه أحاديث تنتقد الظلم والجور وتأمر بالعدل ومحاسبة الحاكم، مثل: "ما من عبد يسترعيه الله رعية يموت يوم يموت وهو غاش لرعيته إلا حرم الله عليه الجنة". فأين التسييس؟</p>
             <p><strong>ثالثاً:</strong> منهج البخاري في الاختيار كان قائماً على شروط علمية دقيقة (اتصال السند، العدالة، الضبط، عدم الشذوذ، عدم العلة) لا على اعتبارات سياسية.</p>
-            <span class="source">📚 المصادر: "المحدثون والسياسة" إبراهيم بن صالح العجلان | "الإمام البخاري والسلطة السياسية" نبيل بن أحمد بلهي.</span>
+            <span class="source"><i class="fas fa-book"></i> المصادر: "المحدثون والسياسة" إبراهيم بن صالح العجلان | "الإمام البخاري والسلطة السياسية" نبيل بن أحمد بلهي.</span>
         </div>
     </div>
 
     <!-- ======================================================== -->
     <!--  4. القواعد العشر الكاملة                                  -->
     <!-- ======================================================== -->
-    <div class="section">
-        <h2 class="ist-h2">⚖️ رابعاً: القواعد العشر التفصيلية للرد على الاستشراق</h2>
+    <div class="section" id="ist-rules">
+        <h2 class="ist-h2"><i class="fas fa-scale-balanced"></i> رابعاً: القواعد العشر التفصيلية للرد على الاستشراق</h2>
 
         <div class="rules-grid">
             <!-- القاعدة 1 -->
             <div class="rule-card">
-                <span class="rule-num">1</span>
-                <span class="rule-title">قاعدة النقد الداخلي للمنهج</span>
+                <div class="rule-head">
+                    <span class="rule-num">1</span>
+                    <span class="rule-title">قاعدة النقد الداخلي للمنهج</span>
+                </div>
                 <div class="rule-desc">مواجهة المستشرق بتناقضاته الداخلية: يعترف بدقة المسلمين في الأنساب والتواريخ، لكنه ينفي دقتهم في نقل أحاديث نبيهم! وهذا تناقض صريح.</div>
-                <div class="rule-example">📌 مثال: جولدتسيهر يعترف بتطور علم الرجال ثم يتجاهل نتائجه.</div>
+                <div class="rule-example"><i class="fas fa-lightbulb"></i> مثال: جولدتسيهر يعترف بتطور علم الرجال ثم يتجاهل نتائجه.</div>
             </div>
 
             <!-- القاعدة 2 -->
             <div class="rule-card">
-                <span class="rule-num">2</span>
-                <span class="rule-title">قاعدة تتبع التحول التاريخي</span>
+                <div class="rule-head">
+                    <span class="rule-num">2</span>
+                    <span class="rule-title">قاعدة تتبع التحول التاريخي</span>
+                </div>
                 <div class="rule-desc">إثبات أن السنة انتقلت في تسلسل طبيعي ومنطقي: من الحفظ الشفهي → إلى الصحف الفردية → إلى التدوين الرسمي المنظم. وكل مرحلة موثقة بأدلة مادية ونصية.</div>
-                <div class="rule-example">📌 مثال: صحيفة همام بن منبه (تلميذ أبي هريرة) تتطابق مع ما في البخاري ومسلم.</div>
+                <div class="rule-example"><i class="fas fa-lightbulb"></i> مثال: صحيفة همام بن منبه (تلميذ أبي هريرة) تتطابق مع ما في البخاري ومسلم.</div>
             </div>
 
             <!-- القاعدة 3 -->
             <div class="rule-card">
-                <span class="rule-num">3</span>
-                <span class="rule-title">قاعدة بيان عوار الحلقات المفقودة</span>
+                <div class="rule-head">
+                    <span class="rule-num">3</span>
+                    <span class="rule-title">قاعدة بيان عوار الحلقات المفقودة</span>
+                </div>
                 <div class="rule-desc">الرد على دعوى انقطاع السند من خلال "المتابعات والشواهد" التي يجهلها المستشرق، فالحديث الذي يظنه منقطعاً قد يأتي من طرق أخرى متصلة تعضده وتقويه.</div>
-                <div class="rule-example">📌 مثال: أحاديث كثيرة لها 5-10 طرق مستقلة يستحيل تواطؤها.</div>
+                <div class="rule-example"><i class="fas fa-lightbulb"></i> مثال: أحاديث كثيرة لها 5-10 طرق مستقلة يستحيل تواطؤها.</div>
             </div>
 
             <!-- القاعدة 4 -->
             <div class="rule-card">
-                <span class="rule-num">4</span>
-                <span class="rule-title">قاعدة المقايسة العقلية</span>
+                <div class="rule-head">
+                    <span class="rule-num">4</span>
+                    <span class="rule-title">قاعدة المقايسة العقلية</span>
+                </div>
                 <div class="rule-desc">هل يُعقل أن أمة أسست حضارة امتدت من الأندلس إلى الصين، بنت تشريعاتها ونظامها الاجتماعي على "أكاذيب مكشوفة" لم يتنبه لها أحد من علمائها على مدى 1400 سنة، ثم يأتي باحث أوروبي ليكتشفها؟!</div>
-                <div class="rule-example">📌 مثال: الحضارة الإسلامية أنتجت آلاف العلماء النقاد — أليسوا أدرى بتراثهم؟</div>
+                <div class="rule-example"><i class="fas fa-lightbulb"></i> مثال: الحضارة الإسلامية أنتجت آلاف العلماء النقاد — أليسوا أدرى بتراثهم؟</div>
             </div>
 
             <!-- القاعدة 5 -->
             <div class="rule-card">
-                <span class="rule-num">5</span>
-                <span class="rule-title">قاعدة اللغة والسياق الاصطلاحي</span>
+                <div class="rule-head">
+                    <span class="rule-num">5</span>
+                    <span class="rule-title">قاعدة اللغة والسياق الاصطلاحي</span>
+                </div>
                 <div class="rule-desc">تفسير المصطلحات الحديثية (التدليس، الإرسال، الانقطاع) بمعناها الاصطلاحي الدقيق عند المحدثين، لا بمعناها اللغوي العام الذي يوهم بالكذب والخداع. فـ"المدلس" ليس "الكذاب"!</div>
-                <div class="rule-example">📌 مثال: "التدليس" عند المحدثين = إخفاء عيب في السند، وليس = الكذب. وله أنواع ودرجات.</div>
+                <div class="rule-example"><i class="fas fa-lightbulb"></i> مثال: "التدليس" عند المحدثين = إخفاء عيب في السند، وليس = الكذب. وله أنواع ودرجات.</div>
             </div>
 
             <!-- القاعدة 6 -->
             <div class="rule-card">
-                <span class="rule-num">6</span>
-                <span class="rule-title">قاعدة فضح الإسقاط المنهجي</span>
+                <div class="rule-head">
+                    <span class="rule-num">6</span>
+                    <span class="rule-title">قاعدة فضح الإسقاط المنهجي</span>
+                </div>
                 <div class="rule-desc">كشف قيام المستشرقين بإسقاط مناهج "النقد الكتابي" (Biblical Criticism) المستخدمة في دراسة العهدين القديم والجديد على الحديث النبوي، رغم الاختلاف الجذري بين طبيعة النصين ومنهج نقلهما.</div>
-                <div class="rule-example">📌 مثال: الأناجيل كُتبت مجهولة المؤلف، بينما كل حديث له سلسلة رواة معروفين بأسمائهم وتواريخهم.</div>
+                <div class="rule-example"><i class="fas fa-lightbulb"></i> مثال: الأناجيل كُتبت مجهولة المؤلف، بينما كل حديث له سلسلة رواة معروفين بأسمائهم وتواريخهم.</div>
             </div>
 
             <!-- القاعدة 7 -->
             <div class="rule-card">
-                <span class="rule-num">7</span>
-                <span class="rule-title">قاعدة الاستشهاد بالمنصفين منهم</span>
+                <div class="rule-head">
+                    <span class="rule-num">7</span>
+                    <span class="rule-title">قاعدة الاستشهاد بالمنصفين منهم</span>
+                </div>
                 <div class="rule-desc">الاحتجاج بأقوال المستشرقين المنصفين أنفسهم الذين اعترفوا بدقة المنهج الإسلامي في نقل الحديث، مما يُضعف موقف المتحاملين ويُثبت أن الإنصاف ممكن لمن أراده.</div>
-                <div class="rule-example">📌 مثال: قال المستشرق مارجليوث: "ليس لدى أي أمة من الأمم شيء يضاهي علم الإسناد عند المسلمين". وقال موتسكي: "نظرية شاخت بها خلل جوهري".</div>
+                <div class="rule-example"><i class="fas fa-lightbulb"></i> مثال: قال المستشرق مارجليوث: "ليس لدى أي أمة من الأمم شيء يضاهي علم الإسناد عند المسلمين". وقال موتسكي: "نظرية شاخت بها خلل جوهري".</div>
             </div>
 
             <!-- القاعدة 8 -->
             <div class="rule-card">
-                <span class="rule-num">8</span>
-                <span class="rule-title">قاعدة فحص الدوافع الخلفية</span>
+                <div class="rule-head">
+                    <span class="rule-num">8</span>
+                    <span class="rule-title">قاعدة فحص الدوافع الخلفية</span>
+                </div>
                 <div class="rule-desc">دراسة السياق التاريخي والسياسي الذي كتب فيه المستشرق: هل كان مرتبطاً بمؤسسة استعمارية؟ هل كان يخدم أجندة تنصيرية؟ هل كان يعمل تحت ضغط أكاديمي يتطلب نتائج "مثيرة"؟</div>
-                <div class="rule-example">📌 مثال: كثير من الدراسات الاستشراقية المبكرة مولتها حكومات استعمارية لفهم "نقاط ضعف" المجتمعات المسلمة.</div>
+                <div class="rule-example"><i class="fas fa-lightbulb"></i> مثال: كثير من الدراسات الاستشراقية المبكرة مولتها حكومات استعمارية لفهم "نقاط ضعف" المجتمعات المسلمة.</div>
             </div>
 
             <!-- القاعدة 9 -->
             <div class="rule-card">
-                <span class="rule-num">9</span>
-                <span class="rule-title">قاعدة الإلزام بالمعيار الموحد</span>
+                <div class="rule-head">
+                    <span class="rule-num">9</span>
+                    <span class="rule-title">قاعدة الإلزام بالمعيار الموحد</span>
+                </div>
                 <div class="rule-desc">إلزام المستشرق بتطبيق نفس معايير الشك التي يطبقها على السنة على مصادره هو: التاريخ الروماني، الأناجيل، التراث اليوناني. فإن فعل ذلك لم يبقَ له تاريخ يعتمد عليه أصلاً!</div>
-                <div class="rule-example">📌 مثال: أقدم مخطوطة كاملة للإنجيل تعود للقرن الرابع الميلادي (بعد المسيح بـ300 سنة)، فهل يشكك في ذلك بنفس الطريقة؟</div>
+                <div class="rule-example"><i class="fas fa-lightbulb"></i> مثال: أقدم مخطوطة كاملة للإنجيل تعود للقرن الرابع الميلادي (بعد المسيح بـ300 سنة)، فهل يشكك في ذلك بنفس الطريقة؟</div>
             </div>
 
             <!-- القاعدة 10 -->
             <div class="rule-card">
-                <span class="rule-num">10</span>
-                <span class="rule-title">قاعدة البناء الإيجابي (لا الدفاع فقط)</span>
+                <div class="rule-head">
+                    <span class="rule-num">10</span>
+                    <span class="rule-title">قاعدة البناء الإيجابي (لا الدفاع فقط)</span>
+                </div>
                 <div class="rule-desc">عدم الاكتفاء بالرد الدفاعي، بل تقديم عرض إيجابي شامل لمنهج المحدثين يُبرز عظمته وتفرده: نظام الجرح والتعديل، الرحلة في طلب الحديث، التصنيف المعجمي، الاستقصاء التام — وهو منهج لم تعرفه أي حضارة أخرى بهذا المستوى.</div>
-                <div class="rule-example">📌 مثال: ابن معين رحل آلاف الأميال للتحقق من حديث واحد! هل فعل أي ناقد كتابي شيئاً مماثلاً؟</div>
+                <div class="rule-example"><i class="fas fa-lightbulb"></i> مثال: ابن معين رحل آلاف الأميال للتحقق من حديث واحد! هل فعل أي ناقد كتابي شيئاً مماثلاً؟</div>
             </div>
         </div>
     </div>
@@ -579,124 +685,144 @@
     <!-- ======================================================== -->
     <!--  5. المكتبة والمصادر (روابط حقيقية)                       -->
     <!-- ======================================================== -->
-    <div class="section">
-        <h2 class="ist-h2">📚 خامساً: المكتبة التفصيلية — روابط مباشرة للكتب والأبحاث</h2>
+    <div class="section" id="ist-library">
+        <h2 class="ist-h2"><i class="fas fa-book"></i> خامساً: المكتبة التفصيلية — روابط مباشرة للكتب والأبحاث</h2>
 
-        <h3 style="color:#2c3e50; margin-top:20px;">📗 كتب عربية أساسية:</h3>
+        <h3 class="ist-subh"><i class="fas fa-book-open"></i> كتب عربية أساسية:</h3>
         <div class="books-grid">
 
             <div class="ist-book-card">
-                <span class="badge badge-ar">عربي</span>
-                <span class="badge badge-free">مجاني</span>
+                <div class="badges">
+                    <span class="badge badge-ar">عربي</span>
+                    <span class="badge badge-free">مجاني</span>
+                </div>
                 <h4>الأنوار الكاشفة</h4>
                 <p class="author">عبد الرحمن المعلمي اليماني</p>
                 <p class="desc">أقوى رد على كتاب "أضواء على السنة" لأبي رية الذي استقى شبهاته من المستشرقين. كتاب محوري لا غنى عنه.</p>
-                <a href="https://app.turath.io/book/339" target="_blank" rel="noopener">📖 اقرأ الكتاب — موقع تراث</a>
+                <a href="https://app.turath.io/book/339" target="_blank" rel="noopener"><i class="fas fa-book-open"></i> اقرأ الكتاب — موقع تراث</a>
             </div>
 
             <div class="ist-book-card">
-                <span class="badge badge-ar">عربي</span>
-                <span class="badge badge-free">مجاني</span>
+                <div class="badges">
+                    <span class="badge badge-ar">عربي</span>
+                    <span class="badge badge-free">مجاني</span>
+                </div>
                 <h4>دفاع عن السنة ورد شبه المستشرقين</h4>
                 <p class="author">محمد محمد أبو شهبة</p>
                 <p class="desc">دراسة أكاديمية شاملة تفند شبهات المستشرقين حول السنة والرواة بمنهج علمي رصين.</p>
-                <a href="https://app.turath.io/book/37972" target="_blank" rel="noopener">📖 اقرأ الكتاب — موقع تراث</a>
+                <a href="https://app.turath.io/book/37972" target="_blank" rel="noopener"><i class="fas fa-book-open"></i> اقرأ الكتاب — موقع تراث</a>
             </div>
 
             <div class="ist-book-card">
-                <span class="badge badge-ar">عربي</span>
-                <span class="badge badge-free">مجاني</span>
+                <div class="badges">
+                    <span class="badge badge-ar">عربي</span>
+                    <span class="badge badge-free">مجاني</span>
+                </div>
                 <h4>السنة ومكانتها في التشريع الإسلامي</h4>
                 <p class="author">مصطفى السباعي</p>
                 <p class="desc">أطروحة دكتوراه رائدة في الرد على شبهات المستشرقين حول حجية السنة وتدوينها.</p>
-                <a href="https://app.turath.io/book/37638" target="_blank" rel="noopener">📖 اقرأ الكتاب — موقع تراث</a>
+                <a href="https://app.turath.io/book/37638" target="_blank" rel="noopener"><i class="fas fa-book-open"></i> اقرأ الكتاب — موقع تراث</a>
             </div>
 
             <div class="ist-book-card">
-                <span class="badge badge-ar">عربي</span>
-                <span class="badge badge-free">مجاني</span>
+                <div class="badges">
+                    <span class="badge badge-ar">عربي</span>
+                    <span class="badge badge-free">مجاني</span>
+                </div>
                 <h4>دراسات في الحديث النبوي وتاريخ تدوينه</h4>
                 <p class="author">محمد مصطفى الأعظمي</p>
                 <p class="desc">أهم رد أكاديمي على نظرية شاخت، بالأدلة المادية والمخطوطات. حائز على جائزة الملك فيصل العالمية.</p>
-                <a href="https://aljam3.com/ar/19726/42135/1" target="_blank" rel="noopener">📖 موقع الجامع للكتب الإسلامية</a>
+                <a href="https://aljam3.com/ar/19726/42135/1" target="_blank" rel="noopener"><i class="fas fa-book-open"></i> موقع الجامع للكتب الإسلامية</a>
             </div>
 
             <div class="ist-book-card">
-                <span class="badge badge-ar">عربي</span>
-                <span class="badge badge-free">مجاني</span>
+                <div class="badges">
+                    <span class="badge badge-ar">عربي</span>
+                    <span class="badge badge-free">مجاني</span>
+                </div>
                 <h4>أبو هريرة راوية الإسلام</h4>
                 <p class="author">محمد عجاج الخطيب</p>
                 <p class="desc">دراسة علمية متخصصة في الدفاع عن أبي هريرة والرد على كل الشبهات المثارة حوله.</p>
-                <a href="https://app.turath.io/book/96178" target="_blank" rel="noopener">📖 اقرأ الكتاب — موقع تراث</a>
+                <a href="https://app.turath.io/book/96178" target="_blank" rel="noopener"><i class="fas fa-book-open"></i> اقرأ الكتاب — موقع تراث</a>
             </div>
 
             <div class="ist-book-card">
-                <span class="badge badge-ar">عربي</span>
-                <span class="badge badge-free">مجاني</span>
+                <div class="badges">
+                    <span class="badge badge-ar">عربي</span>
+                    <span class="badge badge-free">مجاني</span>
+                </div>
                 <h4>منهج النقد عند المحدثين مقارناً بالمنهج النقدي الغربي</h4>
                 <p class="author">أكرم ضياء العمري</p>
                 <p class="desc">مرجع مفيد لفهم قواعد النقد عند المحدثين، يكشف تفرد المنهج الإسلامي.</p>
-                <a href="http://www.archive.org/download/waq32365/32365.pdf" target="_blank" rel="noopener">📖 اقرأ الكتاب — تحميل من موقع أرشيف</a>
+                <a href="http://www.archive.org/download/waq32365/32365.pdf" target="_blank" rel="noopener"><i class="fas fa-book-open"></i> اقرأ الكتاب — تحميل من موقع أرشيف</a>
             </div>
 
         </div>
 
-        <h3 style="color:#2c3e50; margin-top:30px;">📘 كتب وأبحاث أجنبية (بعضها مترجم):</h3>
+        <h3 class="ist-subh"><i class="fas fa-book-open"></i> كتب وأبحاث أجنبية (بعضها مترجم):</h3>
         <div class="books-grid">
 
             <div class="ist-book-card">
-                <span class="badge badge-en">English</span>
+                <div class="badges">
+                    <span class="badge badge-en">English</span>
+                </div>
                 <h4>Studies in Early Hadith Literature</h4>
                 <p class="author">M. M. Azami (الأعظمي)</p>
                 <p class="desc">النسخة الإنجليزية لأهم رد أكاديمي على شاخت، نُشر في الجامعات الغربية وأحدث أثراً كبيراً.</p>
-                <a href="https://archive.org/details/StudiesInEarlyHadithLiterature" target="_blank" rel="noopener">📖 Archive.org</a>
+                <a href="https://archive.org/details/StudiesInEarlyHadithLiterature" target="_blank" rel="noopener"><i class="fas fa-book-open"></i> Archive.org</a>
             </div>
 
             <div class="ist-book-card">
-                <span class="badge badge-en">English</span>
+                <div class="badges">
+                    <span class="badge badge-en">English</span>
+                </div>
                 <h4>The Origins of Islamic Jurisprudence: Meccan Fiqh</h4>
                 <p class="author">Harald Motzki (موتسكي)</p>
                 <p class="desc">مستشرق ألماني منصف أثبت أن نظرية شاخت بها خلل منهجي، وأن الأسانيد تعكس واقعاً تاريخياً حقيقياً.</p>
-                <a href="https://t.me/almaktaba7adeeth/1322"; target="_blank" rel="noopener">📖 Telegram Link</a>
+                <a href="https://t.me/almaktaba7adeeth/1322" target="_blank" rel="noopener"><i class="fas fa-book-open"></i> Telegram Link</a>
             </div>
 
             <div class="ist-book-card">
-                <span class="badge badge-en">English</span>
+                <div class="badges">
+                    <span class="badge badge-en">English</span>
+                </div>
                 <h4>Studies in Arabic Literary Papyri</h4>
                 <p class="author">Nabia Abbott (نبيا أبوت)</p>
                 <p class="desc">دراسة بردية أثبتت وجود نصوص حديثية مكتوبة تعود للقرن الأول الهجري، وهدمت نظرية التدوين المتأخر.</p>
-                <a href="https://archive.org/details/oip76" target="_blank" rel="noopener">📖 Archive.org</a>
+                <a href="https://archive.org/details/oip76" target="_blank" rel="noopener"><i class="fas fa-book-open"></i> Archive.org</a>
             </div>
 
             <div class="ist-book-card">
-                <span class="badge badge-ar">مترجم للعربية</span>
+                <div class="badges">
+                    <span class="badge badge-ar">مترجم للعربية</span>
+                </div>
                 <h4>الاستشراق — المعرفة، السلطة، الإنشاء</h4>
                 <p class="author">إدوارد سعيد</p>
                 <p class="desc">كتاب محوري في نقد الاستشراق من الداخل، يكشف التحيزات الأيديولوجية والاستعمارية في الدراسات الاستشراقية.</p>
-                <a href="https://archive.org/details/keyland_tutanota_20181024_0533" target="_blank" rel="noopener">📖 Archive.org</a>
+                <a href="https://archive.org/details/keyland_tutanota_20181024_0533" target="_blank" rel="noopener"><i class="fas fa-book-open"></i> Archive.org</a>
             </div>
 
         </div>
 
-        <h3 style="color:#2c3e50; margin-top:30px;">🌐 مواقع ومراكز بحثية متخصصة:</h3>
+        <h3 class="ist-subh"><i class="fas fa-globe"></i> مواقع ومراكز بحثية متخصصة:</h3>
         <div class="books-grid">
 
             <div class="ist-book-card">
                 <h4>مركز نماء للبحوث والدراسات</h4>
                 <p class="desc">مركز بحثي متخصص في ترجمة ونقد الدراسات الاستشراقية، يضم ترجمات لأبحاث موتسكي وغيره.</p>
-                <a href="https://nama-center.com" target="_blank" rel="noopener">🌐 زيارة الموقع</a>
+                <a href="https://nama-center.com" target="_blank" rel="noopener"><i class="fas fa-globe"></i> زيارة الموقع</a>
             </div>
             
             <div class="ist-book-card">
                 <h4>موقع أرشيف الإنترنت (Archive.org)</h4>
                 <p class="desc">مكتبة رقمية عالمية تضم ملايين الكتب المجانية، بما فيها كتب الحديث والاستشراق بالعربية والإنجليزية.</p>
-                <a href="https://archive.org" target="_blank" rel="noopener">🌐 زيارة الموقع</a>
+                <a href="https://archive.org" target="_blank" rel="noopener"><i class="fas fa-globe"></i> زيارة الموقع</a>
             </div>
 
             <div class="ist-book-card">
                 <h4>موسوعة الحديث — الدرر السنية</h4>
                 <p class="desc">أكبر موسوعة حديثية رقمية للبحث في الأحاديث ودرجاتها وتخريجها، مرجع أساسي للباحثين.</p>
-                <a href="https://dorar.net/hadith" target="_blank" rel="noopener">🌐 زيارة الموقع</a>
+                <a href="https://dorar.net/hadith" target="_blank" rel="noopener"><i class="fas fa-globe"></i> زيارة الموقع</a>
             </div>
 
         </div>
@@ -706,10 +832,12 @@
     <!--  تذييل الصفحة                                              -->
     <!-- ======================================================== -->
     <div class="footer">
-        <p>📚 هذه المادة لأغراض علمية بحثية — يُرجى التحقق من المصادر والرجوع للمتخصصين</p>
+        <p><i class="fas fa-book"></i> هذه المادة لأغراض علمية بحثية — يُرجى التحقق من المصادر والرجوع للمتخصصين</p>
         <p>تم الإعداد بعناية لخدمة الباحثين وطلبة العلم | جميع الروابط تم التحقق منها</p>
     </div>
 
+                </main>
+            </div> <!-- /study-layout -->
         </div> <!-- Close container -->
     </div> <!-- Close istishraq-page -->
 
@@ -858,69 +986,105 @@
     </footer>
 
     <!-- Hadatha Page (Hidden) -->
-    <div id="hadatha-page" style="display:none;">
-        <div class="back-btn" onclick="showPage('home'); return false;">
-            <i class="fas fa-arrow-right"></i> العودة للرئيسية
+    <div id="hadatha-page" class="study-page" style="display:none;">
+        <div class="container study-topbar">
+            <div class="back-btn" onclick="showPage('home'); return false;">
+                <i class="fas fa-arrow-right"></i> العودة للرئيسية
+            </div>
         </div>
         <div class="container" style="padding-bottom: 60px;">
-        <div class="ssite-modal">
-            <div class="section-header" style="text-align: center; margin-bottom: 40px; padding-top: 20px;">
-                <h2 class="title-border" style="display: inline-block;">نافذة على الحداثة</h2>
-            </div>
-            <div class="ssite-layout">
-                <aside class="ssite-sidebar">
-                    <h2>فهرس المحتويات</h2>
-                    <ul>
-                        <li><a href="#hd-intro">مقدمة الدراسة</a></li>
-                        <li><a href="#hd-1">الفلسفة البنيوية للحداثة</a></li>
-                        <li><a href="#hd-2">الجذور الفلسفية الغربية</a></li>
-                        <li><a href="#hd-3">السنة النبوية كمركز للاشتباك</a></li>
-                        <li><a href="#hd-4">نقد المنهج الألسني والتاريخي</a></li>
-                        <li><a href="#hd-5">نماذج من أقطاب الحداثة</a></li>
-                        <li><a href="#hd-6">المنهج الأكاديمي في الرد</a></li>
-                        <li><a href="#hd-7">التحديات المعاصرة وآثارها</a></li>
-                        <li><a href="#hd-8">استشراف جسور الفهم</a></li>
-                        <li><a href="#hd-9">الخلاصات والنتائج</a></li>
-                        <li><a href="#hd-refs">المصادر والمراجع</a></li>
-                    </ul>
+
+            <header class="study-hero">
+                <span class="study-kicker"><i class="fas fa-book-open-reader"></i> محور الحداثة</span>
+                <h1>نافذة على الحداثة</h1>
+                <p class="study-lead">قراءة نقدية في موقف الفكر الحداثي من السنة النبوية، تعرض أطروحات أقطابه وتفكك أدواته المنهجية.</p>
+                <ul class="study-meta">
+                    <li><i class="fas fa-user-graduate"></i> د. الحارث فخري عيسى عبد الله</li>
+                    <li><i class="fas fa-graduation-cap"></i> رسالة دكتوراه</li>
+                    <li><i class="fas fa-building-columns"></i> دار السلام للطباعة والنشر</li>
+                    <li><i class="fas fa-list-ol"></i> 11 مبحثاً</li>
+                </ul>
+                <div class="reading-controls" data-reading-controls role="group" aria-label="حجم خط القراءة">
+                    <span class="rc-label"><i class="fas fa-text-height"></i> حجم القراءة</span>
+                    <button type="button" class="rc-btn" data-size="sm" aria-label="خط صغير" title="خط صغير" aria-pressed="false">ص</button>
+                    <button type="button" class="rc-btn is-active" data-size="md" aria-label="خط متوسط" title="خط متوسط" aria-pressed="true">م</button>
+                    <button type="button" class="rc-btn" data-size="lg" aria-label="خط كبير" title="خط كبير" aria-pressed="false">ك</button>
+                </div>
+            </header>
+
+            <details class="study-toc-mobile">
+                <summary><i class="fas fa-list-ul"></i> فهرس المحتويات</summary>
+                <ul>
+                            <li><a href="#hd-intro">مقدمة الدراسة</a></li>
+                            <li><a href="#hd-1">الفلسفة البنيوية للحداثة</a></li>
+                            <li><a href="#hd-2">الجذور الفلسفية الغربية</a></li>
+                            <li><a href="#hd-3">السنة النبوية كمركز للاشتباك</a></li>
+                            <li><a href="#hd-4">نقد المنهج الألسني والتاريخي</a></li>
+                            <li><a href="#hd-5">نماذج من أقطاب الحداثة</a></li>
+                            <li><a href="#hd-6">المنهج الأكاديمي في الرد</a></li>
+                            <li><a href="#hd-7">التحديات المعاصرة وآثارها</a></li>
+                            <li><a href="#hd-8">استشراف جسور الفهم</a></li>
+                            <li><a href="#hd-9">الخلاصات والنتائج</a></li>
+                            <li><a href="#hd-refs">المصادر والمراجع</a></li>
+                </ul>
+            </details>
+
+            <div class="study-layout">
+                <aside class="study-sidebar">
+                    <nav class="study-toc" aria-label="فهرس الدراسة">
+                        <h2>فهرس المحتويات</h2>
+                        <ul>
+                            <li><a href="#hd-intro">مقدمة الدراسة</a></li>
+                            <li><a href="#hd-1">الفلسفة البنيوية للحداثة</a></li>
+                            <li><a href="#hd-2">الجذور الفلسفية الغربية</a></li>
+                            <li><a href="#hd-3">السنة النبوية كمركز للاشتباك</a></li>
+                            <li><a href="#hd-4">نقد المنهج الألسني والتاريخي</a></li>
+                            <li><a href="#hd-5">نماذج من أقطاب الحداثة</a></li>
+                            <li><a href="#hd-6">المنهج الأكاديمي في الرد</a></li>
+                            <li><a href="#hd-7">التحديات المعاصرة وآثارها</a></li>
+                            <li><a href="#hd-8">استشراف جسور الفهم</a></li>
+                            <li><a href="#hd-9">الخلاصات والنتائج</a></li>
+                            <li><a href="#hd-refs">المصادر والمراجع</a></li>
+                        </ul>
+                    </nav>
                 </aside>
-                <main class="ssite-content">
+                <main class="study-content ssite-content">
                     <section id="hd-intro">
-                        <div class="ssite-section-title"><h3>📖 مقدمة الدراسة</h3></div>
+                        <div class="ssite-section-title"><h3><i class="fas fa-book-open"></i> مقدمة الدراسة</h3></div>
                         <p>تمثل العلاقة بين العقل الحداثي والنص الشرعي، وبخاصة السنة النبوية، واحدة من أكثر القضايا إشكالية في الفكر الإسلامي المعاصر، حيث يتجاوز هذا الاشتباك المعرفي حدود الجدل الأكاديمي التقليدي ليلامس جوهر الصراع بين المرجعية الوحيانية والمرجعية المادية.</p>
                         <p>تبرز في هذا السياق الأطروحة العلمية التي قدمها الباحث الدكتور الحارث فخري عيسى عبد الله تحت عنوان <strong>"الحداثة وموقفها من السنة"</strong>، والصادرة عن دار السلام للطباعة والنشر، كدراسة مرجعية تفكك بنية الخطاب الحداثي العربي.</p>
                         <p class="ssite-quote">إن هذه الدراسة لا تنظر إلى الحداثة بوصفها مجرد حقبة زمنية، بل تعتبرها <strong>"موقفاً"</strong> فكرياً ومنهجياً شاملاً تجاه الوجود والمقدس.</p>
                         <div class="ssite-card"><strong>بيانات الدراسة الأساسية</strong><ul><li>عنوان الدراسة: الحداثة وموقفها من السنة</li><li>الباحث: د. الحارث فخري عيسى عبد الله</li><li>الدرجة العلمية: رسالة دكتوراه</li><li>الناشر: دار السلام للطباعة والنشر</li></ul></div>
                     </section>
                     <section id="hd-1">
-                        <div class="ssite-section-title"><h3>🏛️ الفلسفة البنيوية للحداثة بوصفها موقفاً معرفياً</h3></div>
+                        <div class="ssite-section-title"><h3><i class="fas fa-landmark"></i> الفلسفة البنيوية للحداثة بوصفها موقفاً معرفياً</h3></div>
                         <p>ينطلق التحليل المعمق لمفهوم الحداثة من كونه يتجاوز الإطار الزمني ليشكل بنية نقدية شاملة. <strong>العقل البشري</strong> يزعم أنه المحرّك الأساسي للقراءة والإنشاء في مقابل المصادر الأصيلة، مما يجعل التعامل مع النص الشرعي ينتقل من دائرة <strong>"الاستنباط"</strong> إلى دائرة <strong>"المساءلة"</strong> و<strong>"النقد"</strong>.</p>
                         <div class="ssite-card">
                             <h4>جدول المقارنة: المنظور التراثي مقابل المنظور الحداثي</h4>
-                            <table class="ssite-table">
+                            <div class="table-wrap"><table class="ssite-table">
                                 <thead><tr><th>المكون المعرفي</th><th>المرجعية التراثية</th><th>المرجعية الحداثية</th></tr></thead>
                                 <tbody>
                                     <tr><td>المرجعية العليا</td><td>الوحي الإلهي (المتعالي)</td><td>العقل البشري (المحايث)</td></tr>
                                     <tr><td>دور الإنسان</td><td>التلقي، الفهم، والامتثال</td><td>النقد، التفكيك، والأنسنة</td></tr>
                                 </tbody>
-                            </table>
+                            </table></div>
                         </div>
                     </section>
                     <section id="hd-2">
-                        <div class="ssite-section-title"><h3>🌍 الجذور الفلسفية الغربية للحداثة وأثرها في الفكر العربي</h3></div>
+                        <div class="ssite-section-title"><h3><i class="fas fa-globe"></i> الجذور الفلسفية الغربية للحداثة وأثرها في الفكر العربي</h3></div>
                         <p>لا يمكن فهم منطلقات الحداثيين العرب تجاه السنة دون ربطها بالمحطات الفلسفية الأساسية في الفكر الغربي الحديث. الحداثة العربية هي امتداد فكري وثقافي لما وقع في الغرب منذ عصر النهضة والتنوير. لقد تأثر الحداثيون بمناهج الشك الديكارتي، والوضعية المنطقية، والديالكتيك المادي.</p>
                         <p>يرى أركون وأبو زيد وشحرور وغيرهم أن النقد التاريخي واللسانيات قد يفسر النصوص بشكل مختلف، وهو ما فتح باباً للنقد والتأويل.</p>
                     </section>
                     <section id="hd-3">
-                        <div class="ssite-section-title"><h3>⚡ السنة النبوية كمركز للاشتباك الفكري والمنهجي</h3></div>
+                        <div class="ssite-section-title"><h3><i class="fas fa-bolt"></i> السنة النبوية كمركز للاشتباك الفكري والمنهجي</h3></div>
                         <p>لماذا اختار الباحث <strong>"السنة النبوية"</strong> لتكون ميدان المواجهة؟ الحقيقة أن السنة تمثل التطبيق العملي للقرآن، وهي النقطة التي يلتقي فيها الوحي بالواقع البشري. <strong>هذه السنة هدفاً سهلاً للمناهج الحداثية</strong> التي تركز على التاريخية والأنسنة.</p>
                     </section>
                     <section id="hd-4">
-                        <div class="ssite-section-title"><h3>🔬 نقد المنهج الألسني والتاريخي في قراءة السنة</h3></div>
+                        <div class="ssite-section-title"><h3><i class="fas fa-flask"></i> نقد المنهج الألسني والتاريخي في قراءة السنة</h3></div>
                         <p>يُنتقد المنهج الألسني والتاريخي في قراءة النص النبوي لكونه يحاول تفكيك المعنى وربطه بسياق ثقافي تاريخي. <em>موت المؤلف</em> وفكرة أن المعنى سيّال يضعان الضوابط المعرفية موضع تساؤل.</p>
                     </section>
                     <section id="hd-5">
-                        <div class="ssite-section-title"><h3>👥 نماذج من أقطاب الحداثة ومواقفهم التفصيلية</h3></div>
+                        <div class="ssite-section-title"><h3><i class="fas fa-users"></i> نماذج من أقطاب الحداثة ومواقفهم التفصيلية</h3></div>
                         <ul>
                             <li><strong>محمد شحرور:</strong> قراءة معاصرة وتفكيك السنة، مع تمييز بين النبي محمد الرسول والنبي محمد النبي.</li>
                             <li><strong>محمد أركون:</strong> تفكيك العقل الإسلامي وتاريخية العقل.</li>
@@ -928,7 +1092,7 @@
                         </ul>
                     </section>
                     <section id="hd-6">
-                        <div class="ssite-section-title"><h3>🎓 المنهج الأكاديمي في الرد على الحداثة</h3></div>
+                        <div class="ssite-section-title"><h3><i class="fas fa-graduation-cap"></i> المنهج الأكاديمي في الرد على الحداثة</h3></div>
                         <p>ثلاث ركائز أساسية في معارضة الحداثة بنهج علمي:</p>
                         <ul>
                             <li>التفكيك الجذري وإرجاع المقولات الحداثية إلى أصولها الفلسفية الغربية.</li>
@@ -937,17 +1101,17 @@
                         </ul>
                     </section>
                     <section id="hd-7">
-                        <div class="ssite-section-title"><h3>⚠️ التحديات المعاصرة وآثارها</h3></div>
+                        <div class="ssite-section-title"><h3><i class="fas fa-triangle-exclamation"></i> التحديات المعاصرة وآثارها</h3></div>
                         <p>من أبرز الآثار السلبية التي رصدتها الدراسة:</p>
                         <div class="ssite-card-grid">
-                            <div class="ssite-card"><h4>🏛️ فصل الدين عن الدولة والسياسة</h4><p>عبر حصر ولاية النبي ﷺ في الجانب الروحي فقط.</p></div>
-                            <div class="ssite-card"><h4>⚖️ نفي وجوب الحكم بالسنة</h4><p>والادعاء بأنها ليست كالقرآن في الإلزام.</p></div>
-                            <div class="ssite-card"><h4>🔄 تحويل الشريعة إلى مقاصد هلامية</h4><p>استخدام "علم المقاصد" كذريعة لضرب "علم الأصول".</p></div>
-                            <div class="ssite-card"><h4>🌀 زعزعة الإيمان بالغيبيات</h4><p>عبر محاولة "عقلنة" كل شيء وتكذيب ما لا يدركه العقل المادي.</p></div>
+                            <div class="ssite-card"><h4><i class="fas fa-landmark"></i> فصل الدين عن الدولة والسياسة</h4><p>عبر حصر ولاية النبي ﷺ في الجانب الروحي فقط.</p></div>
+                            <div class="ssite-card"><h4><i class="fas fa-scale-balanced"></i> نفي وجوب الحكم بالسنة</h4><p>والادعاء بأنها ليست كالقرآن في الإلزام.</p></div>
+                            <div class="ssite-card"><h4><i class="fas fa-arrows-rotate"></i> تحويل الشريعة إلى مقاصد هلامية</h4><p>استخدام "علم المقاصد" كذريعة لضرب "علم الأصول".</p></div>
+                            <div class="ssite-card"><h4><i class="fas fa-circle-question"></i> زعزعة الإيمان بالغيبيات</h4><p>عبر محاولة "عقلنة" كل شيء وتكذيب ما لا يدركه العقل المادي.</p></div>
                         </div>
                         <div class="ssite-card">
                             <h4>جدول الآثار المعرفية والنتائج العملية</h4>
-                            <table class="ssite-table">
+                            <div class="table-wrap"><table class="ssite-table">
                                 <thead><tr><th>الأثر المعرفي</th><th>النتيجة العملية</th></tr></thead>
                                 <tbody>
                                     <tr><td>أنسنة النص</td><td>تحويل الشريعة إلى قوانين وضعية قابلة للتغيير المطلق</td></tr>
@@ -955,17 +1119,17 @@
                                     <tr><td>هيمنة العقل المادي</td><td>إنكار المعجزات والغيبيات</td></tr>
                                     <tr><td>القول بالتاريخية</td><td>حصر الإسلام في القرن السابع الميلادي فقط</td></tr>
                                 </tbody>
-                            </table>
+                            </table></div>
                         </div>
                     </section>
                     <section id="hd-8">
-                        <div class="ssite-section-title"><h3>🌉 استشراف جسور الفهم وحماية الهوية</h3></div>
+                        <div class="ssite-section-title"><h3><i class="fas fa-compass"></i> استشراف جسور الفهم وحماية الهوية</h3></div>
                         <p>1) حماية الهوية عبر تحصين الوعي الديني من الذوبان في الأنماط الفكرية الوافدة.</p>
                         <p>2) استيعاب المتغيرات عبر تقديم فهم للسنة يتسم بالمرونة والوعي بالواقع.</p>
                         <blockquote class="ssite-quote">تؤكد الدراسة في خاتمتها أن <strong>"الصواب في التربية لا يكون إلا مع التصفية"</strong>، أي أن تصفية العقول من الشبهات الحداثية الباطلة يجب أن تسبق تحليتها بالعلوم الشرعية الصحيحة.</blockquote>
                     </section>
                     <section id="hd-9">
-                        <div class="ssite-section-title"><h3>✅ الخلاصات والنتائج</h3></div>
+                        <div class="ssite-section-title"><h3><i class="fas fa-circle-check"></i> الخلاصات والنتائج</h3></div>
                         <div class="ssite-card-grid">
                             <div class="ssite-card"><h4>1) الحداثة العربية: تبعية لا أصالة</h4><p>الحداثة العربية هي نتاج تبعية فكرية للغرب وتفتقر للأصالة في أدواتها النقدية.</p></div>
                             <div class="ssite-card"><h4>2) السنة: المستهدف الأول</h4><p>هدمها يعني تحويل الإسلام إلى مجرد أفكار نظرية هلامية.</p></div>
@@ -975,7 +1139,7 @@
                         </div>
                     </section>
                     <section id="hd-refs">
-                        <div class="ssite-section-title"><h3>📚 المصادر والمراجع</h3></div>
+                        <div class="ssite-section-title"><h3><i class="fas fa-book"></i> المصادر والمراجع</h3></div>
                         <div class="ssite-refs-grid">
                             <div class="ssite-refs-cat">
                                 <h4>مصادر رئيسية</h4>
@@ -1018,9 +1182,8 @@
                         </div>
                     </section>
                 </main>
-            </div>
-        </div>
-        </div>
+            </div> <!-- /study-layout -->
+        </div> <!-- /container -->
     </div>
 
     <!-- Modal for Doubt Details (Shopify/Modern Style) -->

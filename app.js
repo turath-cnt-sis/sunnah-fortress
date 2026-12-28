@@ -63,6 +63,7 @@ window.showPage = function(pageId) {
             window.scrollTo(0, 0);
         }
         window.location.hash = pageId;
+        if (window.__updateStudyTOC) setTimeout(window.__updateStudyTOC, 60);
     } 
     else {
         // Section within Home (Library, Bahith, Offer, etc.)
@@ -282,8 +283,17 @@ document.addEventListener("DOMContentLoaded", () => {
     // 4. Check initial hash
     const initialHash = window.location.hash.substring(1);
     if (initialHash) {
-        showPage(initialHash);
+        const studySection = document.getElementById(initialHash);
+        const studyWrap = studySection ? studySection.closest('.study-page') : null;
+        if (studyWrap) {
+            showPage(studyWrap.id.replace(/-page$/, ''));
+            try { history.replaceState(null, '', '#' + initialHash); } catch (e) {}
+            setTimeout(() => studySection.scrollIntoView(), 60);
+        } else {
+            showPage(initialHash);
+        }
     }
+    if (window.__updateStudyTOC) window.__updateStudyTOC();
 });
 
 // Accordion Support
@@ -296,3 +306,82 @@ document.addEventListener('click', (e) => {
         }
     }
 });
+
+// 6. Unified Study Pages: reading size control, active TOC & mobile TOC
+(function initStudyPages() {
+    const SIZES = ['sm', 'md', 'lg'];
+
+    // --- Reading size preference ---
+    const applyReadingSize = (size) => {
+        if (!SIZES.includes(size)) size = 'md';
+        document.documentElement.setAttribute('data-reading-size', size);
+        document.querySelectorAll('[data-reading-controls] .rc-btn').forEach(btn => {
+            const active = btn.dataset.size === size;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+    };
+    let savedSize = 'md';
+    try { savedSize = localStorage.getItem('studyReadingSize') || 'md'; } catch (e) {}
+    applyReadingSize(savedSize);
+
+    document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-reading-controls] .rc-btn');
+        if (!btn) return;
+        const size = btn.dataset.size;
+        try { localStorage.setItem('studyReadingSize', size); } catch (err) {}
+        applyReadingSize(size);
+    });
+
+    // --- Active TOC (scrollspy) for study pages ---
+    const updateTOC = () => {
+        const visiblePages = [...document.querySelectorAll('.study-page')].filter(p => p.offsetParent !== null);
+        if (!visiblePages.length) return;
+        const page = visiblePages[0];
+        const links = [...page.querySelectorAll('.study-toc a, .study-toc-mobile a')];
+        if (!links.length) return;
+
+        const ids = [...new Set(links.map(a => (a.getAttribute('href') || '').replace('#', '')).filter(Boolean))];
+        const sections = ids.map(id => document.getElementById(id)).filter(Boolean);
+        if (!sections.length) return;
+
+        const nav = document.querySelector('.sticky-nav');
+        const navBottom = nav ? nav.getBoundingClientRect().height : 0;
+        const threshold = navBottom + 110;
+        let current = sections[0];
+
+        sections.forEach(sec => {
+            if (sec.getBoundingClientRect().top <= threshold) current = sec;
+        });
+        if ((window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 4)) {
+            current = sections[sections.length - 1];
+        }
+
+        links.forEach(a => {
+            const isActive = a.getAttribute('href') === '#' + current.id;
+            a.classList.toggle('is-active', isActive);
+            if (isActive) a.setAttribute('aria-current', 'true');
+            else a.removeAttribute('aria-current');
+        });
+    };
+    window.__updateStudyTOC = updateTOC;
+
+    let ticking = false;
+    const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => { ticking = false; updateTOC(); });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    // Close mobile TOC after choosing a section
+    document.addEventListener('click', (e) => {
+        const link = e.target.closest('.study-toc-mobile a');
+        if (!link) return;
+        const details = link.closest('details');
+        if (details) setTimeout(() => { details.open = false; }, 120);
+    });
+
+    updateTOC();
+})();
