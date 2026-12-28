@@ -646,7 +646,7 @@ footer { background: #212b36; color: #fff; padding: 60px 0 0; }
 .footer-links a { color: #ccc; text-decoration: none; }
 .footer-links a:hover { color: #fff; }
 
-.newsletter-form { display: flex; gap: 10px; margin-top: 20px; }
+.newsletter-form { display: flex; gap: 10px; margin-top: 20px; position: relative; }
 .newsletter-form input { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); padding: 12px; color: #fff; width: 100%; border-radius: 4px; }
 .newsletter-form input::placeholder { color: rgba(255,255,255,0.65); }
 .newsletter-form input:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: transparent; }
@@ -654,7 +654,7 @@ footer { background: #212b36; color: #fff; padding: 60px 0 0; }
 .newsletter-form button:hover { background: #0a8a27; }
 .newsletter-form button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .newsletter-form button:disabled { opacity: .7; cursor: wait; }
-.newsletter-form .nl-honeypot { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.newsletter-form .nl-honeypot { position: absolute !important; inset-inline-start: 0; top: 0; width: 1px; height: 1px; padding: 0; margin: -1px; border: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none; }
 
 /* إشعارات النشرة العلمية */
 .newsletter-notification {
