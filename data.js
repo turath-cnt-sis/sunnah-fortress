@@ -48,15 +48,15 @@ const appData = {
             url: "https://www.youtube.com/watch?v=W63uZpoh_Ws"
         },
         {
-            id: "mTVnZUUI5tI",
-            title: "10 أسئلة لمنكري السنة والقرآنيين ومهاجمي كتب التراث",
-            speaker: "د. هيثم طلعت",
-            channel: "د. هيثم طلعت Dr. Haitham Talaat",
+            id: "GK4EfMBzlkI",
+            title: "كيف نثق بأحاديث عمرها 1400 سنة؟",
+            speaker: "د. أنس أرميني",
+            channel: "بسط بودكاست @BastPodcast",
             topic: "منكرو السنة",
-            duration: "17:10",
-            views: 134374,
-            likes: 8485,
-            url: "https://www.youtube.com/watch?v=mTVnZUUI5tI"
+            duration: "1:53:16",
+            views: 81861,
+            likes: 1500,
+            url: "https://www.youtube.com/watch?v=GK4EfMBzlkI"
         },
         {
             id: "XbLgNUW_62E",
