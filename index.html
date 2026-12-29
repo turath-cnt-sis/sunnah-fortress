@@ -878,6 +878,55 @@
                 <!-- Scholarly Tools Section -->
                 <div id="bahith" class="section-block">
                     <div class="section-header">
+                        <h3 class="title-border">أدوات البحث العلمي والخدمات اليومية</h3>
+                        <p class="section-desc">مواقيت الصلاة حسب مدينتك، والاستماع إلى القرآن الكريم، إلى جانب أدوات البحث العلمي المتخصصة.</p>
+                    </div>
+
+                    <div class="worship-grid">
+                        <!-- Prayer Times -->
+                        <section class="worship-card" id="prayer-card" aria-labelledby="prayer-card-title">
+                            <header class="worship-head">
+                                <span class="worship-icon" aria-hidden="true"><i class="fas fa-mosque"></i></span>
+                                <div class="worship-head-text">
+                                    <h4 id="prayer-card-title">مواقيت الصلاة</h4>
+                                    <p class="worship-sub" id="prayer-place">قسنطينة — الجزائر</p>
+                                </div>
+                            </header>
+                            <div class="worship-body">
+                                <div class="prayer-controls">
+                                    <div class="prayer-select-wrap">
+                                        <select id="prayer-city" class="worship-select" aria-label="اختر المدينة"></select>
+                                    </div>
+                                    <button type="button" class="worship-btn worship-btn-soft prayer-geo-btn" id="prayer-geo">
+                                        <i class="fas fa-location-crosshairs" aria-hidden="true"></i> موقعي الحالي
+                                    </button>
+                                </div>
+                                <div class="prayer-output" id="prayer-output" aria-busy="true">
+                                    <div class="prayer-state"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>جارٍ جلب مواقيت الصلاة…</span></div>
+                                </div>
+                                <p class="worship-inline-msg" id="prayer-msg" role="alert" hidden></p>
+                                <span class="sr-only" id="prayer-announce" aria-live="polite"></span>
+                            </div>
+                        </section>
+
+                        <!-- Quran Player -->
+                        <section class="worship-card" id="quran-card" aria-labelledby="quran-card-title">
+                            <header class="worship-head">
+                                <span class="worship-icon" aria-hidden="true"><i class="fas fa-quran"></i></span>
+                                <div class="worship-head-text">
+                                    <h4 id="quran-card-title">الاستماع للقرآن الكريم</h4>
+                                    <p class="worship-sub">تلاوات مختارة من موقع mp3quran.net</p>
+                                </div>
+                            </header>
+                            <div class="worship-body">
+                                <div class="quran-output" id="quran-output" aria-busy="true">
+                                    <div class="quran-state"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>جارٍ تحميل قائمة القرّاء…</span></div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <div class="library-subhead worship-subhead">
                         <h3 class="title-border">أدوات البحث العلمي المتخصصة</h3>
                     </div>
                     <div class="tools-grid">

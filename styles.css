@@ -1190,6 +1190,388 @@ mark {
     display: inline-block;
 }
 
+/* ============================================
+   Worship Tools — مواقيت الصلاة والاستماع للقرآن
+   ============================================ */
+.sr-only {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+.worship-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 34px;
+}
+.worship-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid var(--line, var(--border));
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .03);
+}
+.worship-head { display: flex; align-items: center; gap: 12px; }
+.worship-head-text { min-width: 0; }
+.worship-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-border);
+    color: var(--primary-dark);
+    font-size: 1.15rem;
+}
+.worship-head h4 {
+    font-family: var(--font-ui);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--ink, var(--text));
+}
+.worship-sub {
+    margin-top: 2px;
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+}
+.worship-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+}
+
+/* Shared worship controls */
+.worship-select {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #d6dbd7;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink, var(--text));
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-overflow: ellipsis;
+}
+.worship-select:hover { border-color: var(--primary-border); }
+.worship-select:focus-visible { border-color: var(--primary); }
+.worship-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border: 1px solid var(--primary);
+    border-radius: 9px;
+    background: var(--primary);
+    color: #fff;
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.5;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+.worship-btn:hover { background: var(--primary-dark); border-color: var(--primary-dark); color: #fff; }
+.worship-btn:visited { color: #fff; }
+.worship-btn-soft { background: #fff; color: var(--primary-dark); border-color: var(--primary-border); }
+.worship-btn-soft:visited { color: var(--primary-dark); }
+.worship-btn-soft:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+.worship-btn[disabled] { opacity: .65; cursor: wait; }
+.worship-inline-msg {
+    margin: 0;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: var(--claim-soft, #fdf2f2);
+    border: 1px solid var(--claim-border, #e8c7c7);
+    color: #7a1f1f;
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    line-height: 1.65;
+}
+.worship-inline-msg.is-info {
+    background: #f7faf8;
+    border-color: #e2ece5;
+    color: var(--ink-soft);
+}
+
+/* Prayer times card */
+.prayer-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+.prayer-select-wrap { flex: 1 1 150px; min-width: 0; }
+.prayer-geo-btn { flex: 0 0 auto; white-space: nowrap; padding: 8px 12px; font-size: 0.8rem; }
+.prayer-geo-btn i { font-size: .9em; }
+.prayer-output, .quran-output { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.prayer-state, .quran-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 22px 10px;
+    font-family: var(--font-ui);
+    font-size: 0.86rem;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    text-align: center;
+}
+.prayer-state i, .quran-state i { color: var(--primary); }
+.prayer-error, .quran-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 14px;
+    border: 1px solid var(--claim-border, #e8c7c7);
+    border-radius: 12px;
+    background: var(--claim-soft, #fdf2f2);
+    color: #7a1f1f;
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    line-height: 1.7;
+    text-align: center;
+}
+.prayer-next {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    padding: 14px 16px;
+    border-radius: 13px;
+    background: var(--primary);
+    color: #fff;
+}
+.prayer-next-main { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.prayer-next-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.6;
+    color: #fff;
+}
+.prayer-next-name {
+    font-family: 'Tajawal', 'Amiri', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #fff;
+}
+.prayer-next-time {
+    align-self: flex-start;
+    font-family: var(--font-ui);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #fff;
+    direction: ltr;
+    font-variant-numeric: tabular-nums;
+}
+.prayer-next-side { display: flex; flex-direction: column; gap: 1px; }
+.prayer-countdown-label {
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.6;
+    color: #fff;
+}
+.prayer-countdown {
+    font-family: var(--font-ui);
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #fff;
+    direction: ltr;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .5px;
+}
+.prayer-date {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 14px;
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+}
+.prayer-date span { display: inline-flex; align-items: center; gap: 5px; }
+.prayer-date i { color: #7a5a1f; font-size: .95em; }
+.prayer-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; }
+.prayer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 12px;
+    border: 1px solid #e8ece8;
+    border-radius: 10px;
+    background: #fbfcfb;
+    font-family: var(--font-ui);
+}
+.prayer-row-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--ink, var(--text));
+}
+.prayer-row-name i { width: 16px; text-align: center; color: var(--primary); font-size: 0.85rem; }
+.prayer-row-time {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--ink, var(--text));
+    direction: ltr;
+    font-variant-numeric: tabular-nums;
+}
+.prayer-row.is-next { border-color: var(--primary); background: var(--primary-soft); }
+.prayer-row.is-next .prayer-row-name,
+.prayer-row.is-next .prayer-row-time { color: var(--primary-dark); }
+.prayer-row.is-next .prayer-row-name i { color: var(--primary-dark); }
+.prayer-row-pill {
+    display: inline-block;
+    margin-inline-start: 2px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+.prayer-row.is-sunrise { background: #fffdf7; border-color: #f0e6cf; }
+.prayer-row.is-sunrise .prayer-row-name { color: #6b5520; font-weight: 600; }
+.prayer-row.is-sunrise .prayer-row-name i { color: #9a7a36; }
+.prayer-note {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 10px;
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+}
+.prayer-note a {
+    color: var(--primary-dark);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(5, 80, 21, .28);
+}
+.prayer-note a:hover { border-color: var(--primary); }
+.prayer-cached {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    border: 1px solid #eadfca;
+    border-radius: 10px;
+    background: #fffbf1;
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+    line-height: 1.6;
+    color: #6b5520;
+}
+.prayer-cached i { color: #9a7a36; }
+.prayer-retry-link {
+    margin-inline-start: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--primary-dark);
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* Quran player card */
+.quran-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 10px;
+}
+.quran-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.quran-label {
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--ink-soft);
+}
+.quran-now {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 9px 12px;
+    border: 1px solid var(--primary-border);
+    border-radius: 10px;
+    background: var(--primary-soft);
+    font-family: var(--font-ui);
+    font-size: 0.84rem;
+    line-height: 1.65;
+    color: var(--ink, var(--text));
+}
+.quran-now i { margin-top: 4px; color: var(--primary-dark); font-size: .9em; }
+.quran-now strong { color: var(--primary-dark); font-weight: 700; }
+.quran-audio { display: block; width: 100%; min-width: 0; direction: ltr; }
+.quran-status {
+    min-height: 1.2em;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+}
+.quran-status.is-ok { color: var(--primary-dark); font-weight: 600; }
+.quran-status.is-error { color: #8a1f1f; }
+.quran-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.quran-links .worship-btn { flex: 1 1 140px; padding: 8px 10px; font-size: 0.78rem; }
+.worship-subhead { margin-top: 4px; }
+.worship-subhead .title-border { font-size: 1.3rem; }
+
+@media (max-width: 1024px) {
+    .worship-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+    .worship-card { padding: 14px; border-radius: 14px; }
+    .worship-head h4 { font-size: 1rem; }
+    .worship-icon { width: 42px; height: 42px; font-size: 1.05rem; }
+    .prayer-next { padding: 13px 14px; }
+    .prayer-next-name { font-size: 1.25rem; }
+    .prayer-countdown { font-size: 1.3rem; }
+    .worship-subhead { margin-top: 2px; }
+    .worship-subhead .title-border { font-size: 1.15rem; }
+}
+@media (max-width: 420px) {
+    .quran-controls { grid-template-columns: 1fr; }
+}
+
 /* Tools Grid */
 .tools-grid {
     display: grid;

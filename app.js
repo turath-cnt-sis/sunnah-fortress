@@ -396,6 +396,737 @@ const MediaHub = {
     }
 };
 
+// 2.c Worship helpers + Prayer Times (مواقيت الصلاة) + Quran Player (الاستماع للقرآن)
+const AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+function readStoredJson(key, fallback) {
+    try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+    } catch (e) { return fallback; }
+}
+
+function writeStoredJson(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+}
+
+function tzDateParts(date, timeZone) {
+    try {
+        const fmt = new Intl.DateTimeFormat('en-GB', {
+            timeZone, year: 'numeric', month: '2-digit', day: '2-digit',
+            hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+        });
+        const parts = {};
+        fmt.formatToParts(date).forEach(p => { if (p.type !== 'literal') parts[p.type] = p.value; });
+        return parts;
+    } catch (e) { return null; }
+}
+
+function tzOffsetMs(date, timeZone) {
+    const p = tzDateParts(date, timeZone);
+    if (!p) return 0;
+    const asUTC = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second);
+    return asUTC - Math.floor(date.getTime() / 1000) * 1000;
+}
+
+function zonedTimeToUtc(isoDate, hhmm, timeZone) {
+    const [y, m, d] = isoDate.split('-').map(Number);
+    const [hh, mm] = hhmm.split(':').map(Number);
+    const utcGuess = Date.UTC(y, m - 1, d, hh, mm, 0);
+    const off1 = tzOffsetMs(new Date(utcGuess), timeZone);
+    let ts = utcGuess - off1;
+    const off2 = tzOffsetMs(new Date(ts), timeZone);
+    if (off2 !== off1) ts = utcGuess - off2;
+    return ts;
+}
+
+function dateInfoInTz(timeZone, date) {
+    const p = tzDateParts(date || new Date(), timeZone) || tzDateParts(date || new Date(), 'UTC');
+    return { iso: `${p.year}-${p.month}-${p.day}`, api: `${p.day}-${p.month}-${p.year}` };
+}
+
+function addDaysIso(isoDate, days) {
+    const [y, m, d] = isoDate.split('-').map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d + days));
+    const pad = n => String(n).padStart(2, '0');
+    return `${dt.getUTCFullYear()}-${pad(dt.getUTCMonth() + 1)}-${pad(dt.getUTCDate())}`;
+}
+
+function isoToApiDate(isoDate) {
+    const [y, m, d] = isoDate.split('-');
+    return `${d}-${m}-${y}`;
+}
+
+function apiDateToIso(apiDate) {
+    const m = String(apiDate || '').match(/^(\d{2})-(\d{2})-(\d{4})$/);
+    return m ? `${m[3]}-${m[2]}-${m[1]}` : '';
+}
+
+function formatCountdown(ms) {
+    const total = Math.max(0, Math.floor(ms / 1000));
+    const h = Math.floor(total / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const s = total % 60;
+    const p = n => String(n).padStart(2, '0');
+    return `${p(h)}:${p(m)}:${p(s)}`;
+}
+
+const PrayerTimes = {
+    SOURCE_KEY: 'sf_prayer_source_v1',
+    CACHE_KEY: 'sf_prayer_cache_v1',
+    DEFAULT_TZ: 'Africa/Algiers',
+    PRAYER_DEFS: [
+        { key: 'Fajr', name: 'الفجر', icon: 'fa-cloud-moon', prayer: true },
+        { key: 'Sunrise', name: 'الشروق', icon: 'fa-sun', prayer: false },
+        { key: 'Dhuhr', name: 'الظهر', icon: 'fa-sun', prayer: true },
+        { key: 'Asr', name: 'العصر', icon: 'fa-cloud-sun', prayer: true },
+        { key: 'Maghrib', name: 'المغرب', icon: 'fa-cloud-sun', prayer: true },
+        { key: 'Isha', name: 'العشاء', icon: 'fa-moon', prayer: true }
+    ],
+    source: null,
+    state: null,
+    timer: null,
+    seq: 0,
+    busy: false,
+    cached: false,
+    cacheError: '',
+    countdownTarget: null,
+    expireAt: null,
+    lastExpiryReload: 0,
+
+    $(id) { return document.getElementById(id); },
+
+    init() {
+        const card = this.$('prayer-card');
+        if (!card) return;
+        const cities = Array.isArray(appData.prayerCities) ? appData.prayerCities : [];
+        const select = this.$('prayer-city');
+        if (select) {
+            select.innerHTML = '<option value="">موقعي الحالي (تحديد تلقائي)</option>' +
+                cities.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.ar)} — الجزائر</option>`).join('');
+            select.addEventListener('change', () => {
+                if (!select.value) { this.useGeolocation(); return; }
+                this.state = null;
+                this.setSource({ type: 'city', id: select.value });
+                this.syncControls();
+                this.load();
+            });
+        }
+        const geoBtn = this.$('prayer-geo');
+        if (geoBtn) geoBtn.addEventListener('click', () => this.useGeolocation());
+        const output = this.$('prayer-output');
+        if (output) output.addEventListener('click', (e) => {
+            if (e.target.closest('[data-prayer-retry]')) this.load();
+        });
+
+        const saved = readStoredJson(this.SOURCE_KEY, null);
+        let source = null;
+        if (saved && saved.type === 'geo' && Number.isFinite(saved.lat) && Number.isFinite(saved.lng)) {
+            source = { type: 'geo', lat: saved.lat, lng: saved.lng };
+        } else if (saved && saved.type === 'city' && cities.some(c => c.id === saved.id)) {
+            source = { type: 'city', id: saved.id };
+        }
+        if (!source) {
+            const def = appData.prayerDefaultCity && cities.some(c => c.id === appData.prayerDefaultCity)
+                ? appData.prayerDefaultCity
+                : (cities[0] ? cities[0].id : 'constantine');
+            source = { type: 'city', id: def };
+        }
+        this.setSource(source);
+        this.syncControls();
+        this.load();
+        document.addEventListener('visibilitychange', () => { if (!document.hidden && this.state) this.tick(); });
+    },
+
+    setSource(source) {
+        this.source = source;
+        writeStoredJson(this.SOURCE_KEY, source);
+    },
+
+    cityFor(source) {
+        const cities = Array.isArray(appData.prayerCities) ? appData.prayerCities : [];
+        return cities.find(c => c.id === source.id)
+            || cities.find(c => c.id === appData.prayerDefaultCity)
+            || cities[0]
+            || { id: 'constantine', ar: 'قسنطينة', api: 'Constantine' };
+    },
+
+    sourceKey(source) {
+        if (source.type === 'geo') return `geo:${Number(source.lat).toFixed(2)},${Number(source.lng).toFixed(2)}`;
+        return `city:${source.id}`;
+    },
+
+    sourceLabel(source) {
+        if (source.type === 'geo') return 'موقعك الحالي';
+        return `${this.cityFor(source).ar} — الجزائر`;
+    },
+
+    syncControls() {
+        const select = this.$('prayer-city');
+        const place = this.$('prayer-place');
+        if (select) select.value = this.source && this.source.type === 'city' ? this.source.id : '';
+        if (place && this.source) place.textContent = this.sourceLabel(this.source);
+    },
+
+    apiUrl(source, apiDate) {
+        if (source.type === 'geo') {
+            const base = 'https://api.aladhan.com/v1/timings' + (apiDate ? `/${apiDate}` : '');
+            return `${base}?latitude=${encodeURIComponent(source.lat)}&longitude=${encodeURIComponent(source.lng)}&method=3`;
+        }
+        const c = this.cityFor(source);
+        return `https://api.aladhan.com/v1/timingsByCity/${apiDate}?city=${encodeURIComponent(c.api)}&country=Algeria&method=19`;
+    },
+
+    async fetchJson(url) {
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timeout = controller ? setTimeout(() => controller.abort(), 12000) : null;
+        try {
+            const res = await fetch(url, { signal: controller ? controller.signal : undefined, headers: { Accept: 'application/json' } });
+            let json = null;
+            try { json = await res.json(); } catch (e) {}
+            if (!res.ok) {
+                const msg = (json && (json.message || (json.data && json.data.message))) || '';
+                const err = new Error(msg || ('HTTP ' + res.status));
+                err.status = res.status;
+                throw err;
+            }
+            if (!json || json.code !== 200 || !json.data) throw new Error('invalid response');
+            return json.data;
+        } finally {
+            if (timeout) clearTimeout(timeout);
+        }
+    },
+
+    errorMessage(err) {
+        if (err && err.name === 'AbortError') return 'انتهت مهلة الاتصال بخدمة المواقيت. تحقّق من اتصالك ثم أعد المحاولة.';
+        if (err && err.status === 429) return 'خدمة المواقيت مزدحمة حاليًا. أعد المحاولة بعد قليل.';
+        if (err && typeof err.status === 'number') return `تعذّر جلب المواقيت من الخدمة (رمز ${err.status}). أعد المحاولة بعد قليل.`;
+        return 'تعذّر الاتصال بخدمة المواقيت. تحقّق من اتصالك بالإنترنت ثم أعد المحاولة.';
+    },
+
+    cleanTime(v) {
+        if (!v) return '';
+        const m = String(v).trim().match(/^(\d{1,2}):(\d{2})/);
+        if (!m) return '';
+        return `${m[1].padStart(2, '0')}:${m[2]}`;
+    },
+
+    hijriText(data) {
+        const h = data && data.date && data.date.hijri;
+        if (!h) return '';
+        const wd = h.weekday && h.weekday.ar ? h.weekday.ar : '';
+        const month = h.month && h.month.ar ? h.month.ar : '';
+        return [wd, h.day, month, h.year ? `${h.year} هـ` : ''].filter(Boolean).join(' ');
+    },
+
+    gregorianText(iso) {
+        const [y, m, d] = iso.split('-').map(Number);
+        return `${d} ${AR_MONTHS[m - 1] || ''} ${y} م`;
+    },
+
+    buildState(data, source, tz, today) {
+        const timings = data.timings || {};
+        const schedule = this.PRAYER_DEFS.map(def => {
+            const time = this.cleanTime(timings[def.key]);
+            return {
+                key: def.key, name: def.name, icon: def.icon, isPrayer: def.prayer, time,
+                ts: time ? zonedTimeToUtc(today.iso, time, tz) : null
+            };
+        });
+        return {
+            source, tz, dateIso: today.iso, schedule,
+            hijri: this.hijriText(data),
+            gregorian: this.gregorianText(today.iso),
+            tomorrowFajr: null
+        };
+    },
+
+    pickNext(schedule, nowMs) {
+        return schedule.find(row => row.isPrayer && row.ts && row.ts > nowMs) || null;
+    },
+
+    async load() {
+        const source = this.source;
+        if (!source) return;
+        const seq = ++this.seq;
+        this.hideMsg();
+        this.setBusy(true);
+        this.renderLoading();
+        try {
+            let tz = source.type === 'city' ? this.DEFAULT_TZ : ((this.state && this.state.tz) || this.DEFAULT_TZ);
+            let today = dateInfoInTz(tz);
+            let data;
+            if (source.type === 'geo' && !(this.state && this.state.tz)) {
+                // الموقع الجغرافي: نجلب أولًا دون تاريخ لمعرفة المنطقة الزمنية ثم نصحّح التاريخ إن اختلف
+                data = await this.fetchJson(this.apiUrl(source, null));
+                tz = (data.meta && data.meta.timezone) || this.DEFAULT_TZ;
+                const tzInfo = dateInfoInTz(tz);
+                const respIso = apiDateToIso(data.date && data.date.gregorian && data.date.gregorian.date);
+                if (respIso !== tzInfo.iso) data = await this.fetchJson(this.apiUrl(source, tzInfo.api));
+                today = tzInfo;
+            } else {
+                data = await this.fetchJson(this.apiUrl(source, today.api));
+                if (data.meta && data.meta.timezone) tz = data.meta.timezone;
+            }
+            if (seq !== this.seq) return;
+
+            const state = this.buildState(data, source, tz, today);
+            if (!this.pickNext(state.schedule, Date.now())) {
+                try {
+                    const tmrIso = addDaysIso(today.iso, 1);
+                    const tmrData = await this.fetchJson(this.apiUrl(source, isoToApiDate(tmrIso)));
+                    if (seq !== this.seq) return;
+                    const fajr = this.cleanTime(tmrData.timings && tmrData.timings.Fajr);
+                    if (fajr) state.tomorrowFajr = { time: fajr, ts: zonedTimeToUtc(tmrIso, fajr, tz) };
+                } catch (e) { /* يُعرض تنبيه وتحديث يدوي في البطاقة */ }
+            }
+            if (seq !== this.seq) return;
+
+            this.state = state;
+            this.cached = false;
+            this.cacheError = '';
+            writeStoredJson(this.CACHE_KEY, {
+                key: this.sourceKey(source), source, tz, data,
+                tomorrowFajr: state.tomorrowFajr || null, savedAt: Date.now()
+            });
+            this.render();
+        } catch (err) {
+            if (seq !== this.seq) return;
+            const cache = readStoredJson(this.CACHE_KEY, null);
+            const tzGuess = source.type === 'city' ? this.DEFAULT_TZ : ((cache && cache.tz) || this.DEFAULT_TZ);
+            const today = dateInfoInTz(tzGuess);
+            const cacheIso = cache && cache.data && cache.data.date ? apiDateToIso(cache.data.date.gregorian && cache.data.date.gregorian.date) : '';
+            if (cache && cache.key === this.sourceKey(source) && cacheIso && cacheIso === today.iso) {
+                const state = this.buildState(cache.data, source, cache.tz || tzGuess, today);
+                if (cache.tomorrowFajr && cache.tomorrowFajr.time) {
+                    state.tomorrowFajr = cache.tomorrowFajr.ts
+                        ? cache.tomorrowFajr
+                        : { time: cache.tomorrowFajr.time, ts: zonedTimeToUtc(addDaysIso(today.iso, 1), cache.tomorrowFajr.time, tzGuess) };
+                }
+                this.state = state;
+                this.cached = true;
+                this.cacheError = this.errorMessage(err);
+                this.render();
+            } else {
+                this.state = null;
+                this.countdownTarget = null;
+                this.expireAt = null;
+                this.renderError(this.errorMessage(err));
+            }
+        } finally {
+            if (seq === this.seq) {
+                this.setBusy(false);
+                this.startTimer();
+            }
+        }
+    },
+
+    startTimer() {
+        if (this.timer) clearInterval(this.timer);
+        this.timer = setInterval(() => this.tick(), 1000);
+    },
+
+    tick() {
+        const state = this.state;
+        if (!state) return;
+        const now = Date.now();
+        if (this.expireAt && now >= this.expireAt + 500) {
+            if (!this.busy && now - this.lastExpiryReload > 60000) {
+                this.lastExpiryReload = now;
+                this.expireAt = null;
+                this.load();
+            }
+            return;
+        }
+        const el = this.$('prayer-countdown');
+        if (el && this.countdownTarget) el.textContent = formatCountdown(this.countdownTarget - now);
+    },
+
+    announce(text) {
+        const el = this.$('prayer-announce');
+        if (el) el.textContent = text;
+    },
+
+    renderLoading() {
+        const output = this.$('prayer-output');
+        if (!output) return;
+        output.innerHTML = '<div class="prayer-state"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>جارٍ جلب مواقيت الصلاة…</span></div>';
+    },
+
+    renderError(message) {
+        const output = this.$('prayer-output');
+        if (!output) return;
+        output.innerHTML = `<div class="prayer-error">
+            <span><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> ${escapeHtml(message)}</span>
+            <button type="button" class="worship-btn" data-prayer-retry><i class="fas fa-rotate-right" aria-hidden="true"></i> إعادة المحاولة</button>
+        </div>`;
+        this.announce(message);
+    },
+
+    render() {
+        const state = this.state;
+        const output = this.$('prayer-output');
+        if (!state || !output) return;
+        const place = this.$('prayer-place');
+        if (place) place.textContent = this.sourceLabel(state.source);
+
+        const now = Date.now();
+        const next = this.pickNext(state.schedule, now);
+        let nextRow = next;
+        let isTomorrow = false;
+        if (!next && state.tomorrowFajr && state.tomorrowFajr.ts > now) {
+            nextRow = { key: 'Fajr', name: 'الفجر', time: state.tomorrowFajr.time, ts: state.tomorrowFajr.ts, isPrayer: true };
+            isTomorrow = true;
+        }
+        this.countdownTarget = nextRow ? nextRow.ts : null;
+        this.expireAt = nextRow ? nextRow.ts : null;
+
+        const nextHtml = nextRow ? `
+            <div class="prayer-next">
+                <div class="prayer-next-main">
+                    <span class="prayer-next-kicker"><i class="far fa-clock" aria-hidden="true"></i> الصلاة القادمة${isTomorrow ? ' — غدًا' : ''}</span>
+                    <span class="prayer-next-name">${escapeHtml(nextRow.name)}</span>
+                    <span class="prayer-next-time">${escapeHtml(nextRow.time)}</span>
+                </div>
+                <div class="prayer-next-side">
+                    <span class="prayer-countdown-label">الوقت المتبقي</span>
+                    <span class="prayer-countdown" id="prayer-countdown" dir="ltr">${formatCountdown(nextRow.ts - now)}</span>
+                </div>
+            </div>` : `
+            <div class="prayer-next prayer-next-empty">
+                <div class="prayer-next-main">
+                    <span class="prayer-next-kicker"><i class="far fa-clock" aria-hidden="true"></i> الصلاة القادمة</span>
+                    <span class="prayer-next-name">انتهت مواقيت اليوم</span>
+                </div>
+            </div>`;
+
+        const rows = state.schedule.map(row => {
+            if (!row.ts) return '';
+            const isNext = !!next && next.key === row.key && next.ts === row.ts;
+            const cls = ['prayer-row'];
+            if (isNext) cls.push('is-next');
+            if (!row.isPrayer) cls.push('is-sunrise');
+            return `<li class="${cls.join(' ')}">
+                <span class="prayer-row-name"><i class="fas ${row.icon}" aria-hidden="true"></i> ${escapeHtml(row.name)}${isNext ? ' <span class="prayer-row-pill">القادمة</span>' : ''}</span>
+                <span class="prayer-row-time">${escapeHtml(row.time)}</span>
+            </li>`;
+        }).join('');
+
+        const methodNote = state.source.type === 'geo'
+            ? 'طريقة الحساب: رابطة العالم الإسلامي'
+            : 'طريقة الحساب: وزارة الشؤون الدينية والأوقاف (الجزائر)';
+        const cachedNote = this.cached
+            ? `<p class="prayer-cached"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> <span>تعذّر التحديث${this.cacheError ? ' (' + escapeHtml(this.cacheError) + ')' : ''} — تُعرض بيانات اليوم المحفوظة.</span> <button type="button" class="prayer-retry-link" data-prayer-retry>إعادة المحاولة</button></p>`
+            : '';
+        const expiredNote = !nextRow
+            ? `<p class="prayer-cached"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> <span>لم يتسنَّ جلب موعد فجر الغد.</span> <button type="button" class="prayer-retry-link" data-prayer-retry>تحديث</button></p>`
+            : '';
+
+        output.innerHTML = `
+            ${cachedNote}
+            ${nextHtml}
+            <p class="prayer-date">
+                <span><i class="far fa-calendar-days" aria-hidden="true"></i> ${escapeHtml(state.hijri || '')}</span>
+                <span><i class="far fa-calendar" aria-hidden="true"></i> ${escapeHtml(state.gregorian || '')}</span>
+            </p>
+            <ul class="prayer-list" aria-label="مواقيت الصلاة اليومية">${rows}</ul>
+            ${expiredNote}
+            <p class="prayer-note">
+                <span>${escapeHtml(methodNote)}</span>
+                <span>المصدر: <a href="https://aladhan.com" target="_blank" rel="noopener">Aladhan</a></span>
+            </p>
+        `;
+        this.announce(nextRow
+            ? `الصلاة القادمة ${nextRow.name} في ${nextRow.time}${isTomorrow ? ' غدًا' : ''}`
+            : 'انتهت مواقيت اليوم');
+        this.tick();
+    },
+
+    useGeolocation() {
+        if (!navigator.geolocation) {
+            this.showMsg('المتصفح لا يدعم تحديد الموقع. اختر مدينتك من القائمة.');
+            this.syncControls();
+            return;
+        }
+        const geoBtn = this.$('prayer-geo');
+        if (geoBtn) { geoBtn.disabled = true; geoBtn.classList.add('is-loading'); }
+        this.showMsg('جارٍ تحديد موقعك…', 'info');
+        navigator.geolocation.getCurrentPosition(
+            (pos) => {
+                if (geoBtn) { geoBtn.disabled = false; geoBtn.classList.remove('is-loading'); }
+                this.hideMsg();
+                this.state = null;
+                this.setSource({ type: 'geo', lat: Number(pos.coords.latitude.toFixed(4)), lng: Number(pos.coords.longitude.toFixed(4)) });
+                this.syncControls();
+                this.load();
+            },
+            (err) => {
+                if (geoBtn) { geoBtn.disabled = false; geoBtn.classList.remove('is-loading'); }
+                let msg = 'تعذّر تحديد موقعك. اختر مدينتك من القائمة.';
+                if (err && err.code === 1) msg = 'لم يُسمح بالوصول إلى الموقع. اختر مدينتك من القائمة أو اسمح بالوصول من إعدادات المتصفح.';
+                else if (err && err.code === 3) msg = 'انتهت مهلة تحديد الموقع. أعد المحاولة أو اختر مدينتك من القائمة.';
+                this.showMsg(msg);
+                this.syncControls();
+            },
+            { enableHighAccuracy: false, timeout: 12000, maximumAge: 600000 }
+        );
+    },
+
+    showMsg(text, kind) {
+        const el = this.$('prayer-msg');
+        if (!el) return;
+        el.textContent = text;
+        el.hidden = false;
+        el.classList.toggle('is-info', kind === 'info');
+    },
+
+    hideMsg() {
+        const el = this.$('prayer-msg');
+        if (el) { el.hidden = true; el.textContent = ''; }
+    },
+
+    setBusy(flag) {
+        this.busy = !!flag;
+        const output = this.$('prayer-output');
+        if (output) output.setAttribute('aria-busy', flag ? 'true' : 'false');
+    }
+};
+
+const QuranPlayer = {
+    PREF_KEY: 'sf_quran_pref_v1',
+    API_URL: 'https://mp3quran.net/api/v3/reciters?language=ar',
+    options: [],
+    current: null,
+    surah: 1,
+    initialized: false,
+    loading: false,
+    observer: null,
+
+    $(id) { return document.getElementById(id); },
+
+    init() {
+        const card = this.$('quran-card');
+        if (!card) return;
+        const output = this.$('quran-output');
+        if (output) output.addEventListener('click', (e) => {
+            if (e.target.closest('[data-quran-retry]')) this.loadReciters();
+        });
+        // تحميل قائمة القرّاء عند اقتراب البطاقة من مجال الرؤية (تخفيفًا لحجم الصفحة)
+        if (typeof IntersectionObserver === 'function') {
+            this.observer = new IntersectionObserver((entries) => {
+                if (entries.some(en => en.isIntersecting)) this.loadReciters();
+            }, { rootMargin: '400px 0px' });
+            this.observer.observe(card);
+        } else {
+            this.loadReciters();
+        }
+    },
+
+    async loadReciters() {
+        if (this.initialized || this.loading) return;
+        this.loading = true;
+        this.renderLoading();
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timeout = controller ? setTimeout(() => controller.abort(), 15000) : null;
+        try {
+            const res = await fetch(this.API_URL, { signal: controller ? controller.signal : undefined, headers: { Accept: 'application/json' } });
+            if (!res.ok) { const err = new Error('HTTP ' + res.status); err.status = res.status; throw err; }
+            const json = await res.json();
+            const reciters = Array.isArray(json && json.reciters) ? json.reciters : [];
+            if (!reciters.length) throw new Error('empty');
+            this.prepare(reciters);
+            if (!this.options.length) throw new Error('empty');
+            if (this.observer) { this.observer.disconnect(); this.observer = null; }
+            this.initialized = true;
+            this.render();
+        } catch (err) {
+            this.renderError(err);
+        } finally {
+            if (timeout) clearTimeout(timeout);
+            this.loading = false;
+        }
+    },
+
+    prepare(reciters) {
+        const options = [];
+        reciters.forEach(r => {
+            const moshafs = Array.isArray(r.moshaf) ? r.moshaf : [];
+            const multi = moshafs.length > 1;
+            moshafs.forEach(m => {
+                const surahs = String(m.surah_list || '').split(',')
+                    .map(n => parseInt(n, 10))
+                    .filter(n => n >= 1 && n <= 114);
+                if (!m.server || !surahs.length) return;
+                options.push({
+                    key: `${r.id}:${m.id}`,
+                    reciterName: r.name,
+                    moshafName: m.name || '',
+                    server: String(m.server).replace(/\/?$/, '/'),
+                    surahs,
+                    label: multi && m.name ? `${r.name} — ${m.name}` : r.name
+                });
+            });
+        });
+        options.sort((a, b) => a.label.localeCompare(b.label, 'ar'));
+        this.options = options;
+    },
+
+    defaultOption() {
+        return this.options.find(o => /مشاري/.test(o.reciterName) && o.surahs.length >= 100)
+            || this.options.find(o => o.surahs.length >= 114)
+            || this.options[0];
+    },
+
+    resolvePref() {
+        const pref = readStoredJson(this.PREF_KEY, null);
+        let option = null;
+        if (pref && pref.key) option = this.options.find(o => o.key === pref.key) || null;
+        if (!option && pref && pref.server) option = this.options.find(o => o.server === pref.server) || null;
+        if (!option) option = this.defaultOption();
+        let surah = pref && pref.surah ? parseInt(pref.surah, 10) : 1;
+        if (!option.surahs.includes(surah)) surah = option.surahs.includes(1) ? 1 : option.surahs[0];
+        return { option, surah };
+    },
+
+    savePref() {
+        if (!this.current) return;
+        writeStoredJson(this.PREF_KEY, { key: this.current.key, server: this.current.server, surah: this.surah });
+    },
+
+    surahName(n) {
+        return (appData.quranSurahs || [])[n - 1] || `سورة ${n}`;
+    },
+
+    renderLoading() {
+        const out = this.$('quran-output');
+        if (!out) return;
+        out.setAttribute('aria-busy', 'true');
+        out.innerHTML = '<div class="quran-state"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>جارٍ تحميل قائمة القرّاء…</span></div>';
+    },
+
+    renderError() {
+        const out = this.$('quran-output');
+        if (!out) return;
+        out.setAttribute('aria-busy', 'false');
+        out.innerHTML = `<div class="quran-error">
+            <span><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> تعذّر تحميل قائمة القرّاء من mp3quran.net. تحقّق من اتصالك بالإنترنت ثم أعد المحاولة.</span>
+            <button type="button" class="worship-btn" data-quran-retry><i class="fas fa-rotate-right" aria-hidden="true"></i> إعادة المحاولة</button>
+        </div>`;
+    },
+
+    render() {
+        const out = this.$('quran-output');
+        if (!out) return;
+        const { option, surah } = this.resolvePref();
+        this.current = option;
+        this.surah = surah;
+        const reciterOptions = this.options.map(o =>
+            `<option value="${escapeHtml(o.key)}"${o.key === option.key ? ' selected' : ''}>${escapeHtml(o.label)}</option>`
+        ).join('');
+        const surahOptions = option.surahs.map(n =>
+            `<option value="${n}"${n === surah ? ' selected' : ''}>${n}. ${escapeHtml(this.surahName(n))}</option>`
+        ).join('');
+        out.setAttribute('aria-busy', 'false');
+        out.innerHTML = `
+            <div class="quran-controls">
+                <div class="quran-field">
+                    <label class="quran-label" for="quran-reciter">القارئ والرواية</label>
+                    <select id="quran-reciter" class="worship-select" aria-label="اختر القارئ والرواية">${reciterOptions}</select>
+                </div>
+                <div class="quran-field">
+                    <label class="quran-label" for="quran-surah">السورة</label>
+                    <select id="quran-surah" class="worship-select" aria-label="اختر السورة">${surahOptions}</select>
+                </div>
+            </div>
+            <div class="quran-now">
+                <i class="fas fa-volume-high" aria-hidden="true"></i>
+                <span>الآن: <strong id="quran-now-title">${escapeHtml(this.surahName(surah))}</strong> — بصوت <span id="quran-now-reciter">${escapeHtml(option.reciterName)}</span></span>
+            </div>
+            <audio id="quran-audio" class="quran-audio" controls preload="none" aria-label="مشغّل تلاوة القرآن الكريم"></audio>
+            <p class="quran-status" id="quran-status" aria-live="polite"></p>
+            <div class="quran-links">
+                <a class="worship-btn worship-btn-soft" id="quran-download" href="#" download><i class="fas fa-download" aria-hidden="true"></i> تحميل التلاوة (MP3)</a>
+                <a class="worship-btn worship-btn-soft" href="https://mp3quran.net/" target="_blank" rel="noopener">موقع mp3quran.net <i class="fas fa-up-right-from-square" aria-hidden="true"></i></a>
+            </div>
+        `;
+
+        const reciterSelect = this.$('quran-reciter');
+        const surahSelect = this.$('quran-surah');
+        const audio = this.$('quran-audio');
+        if (reciterSelect) reciterSelect.addEventListener('change', () => this.onReciterChange(reciterSelect.value));
+        if (surahSelect) surahSelect.addEventListener('change', () => this.onSurahChange(parseInt(surahSelect.value, 10)));
+        if (audio) {
+            audio.addEventListener('playing', () => this.setStatus('جارٍ تشغيل التلاوة…', 'playing'));
+            audio.addEventListener('waiting', () => this.setStatus('جارٍ تحميل التلاوة…', 'loading'));
+            audio.addEventListener('pause', () => { if (!audio.ended) this.setStatus('', ''); });
+            audio.addEventListener('ended', () => this.setStatus('انتهت التلاوة.', ''));
+            audio.addEventListener('error', () => this.setStatus('تعذّر تشغيل التلاوة. تحقّق من اتصالك أو اختر قارئًا آخر.', 'error'));
+        }
+        this.setTrack(false);
+    },
+
+    trackUrl(option, surah) {
+        return option.server + String(surah).padStart(3, '0') + '.mp3';
+    },
+
+    setTrack(autoplay) {
+        const option = this.current;
+        if (!option) return;
+        const url = this.trackUrl(option, this.surah);
+        const audio = this.$('quran-audio');
+        const title = this.$('quran-now-title');
+        const reciter = this.$('quran-now-reciter');
+        const dl = this.$('quran-download');
+        if (title) title.textContent = this.surahName(this.surah);
+        if (reciter) reciter.textContent = option.reciterName + (option.moshafName ? ` — ${option.moshafName}` : '');
+        if (dl) {
+            dl.href = url;
+            dl.setAttribute('download', `${String(this.surah).padStart(3, '0')}-${option.reciterName}.mp3`);
+        }
+        if (audio) {
+            if (audio.getAttribute('src') !== url) {
+                audio.setAttribute('src', url);
+                audio.load();
+            }
+            this.setStatus('', '');
+            if (autoplay) {
+                const p = audio.play();
+                if (p && typeof p.catch === 'function') p.catch(() => {});
+            }
+        }
+    },
+
+    onReciterChange(key) {
+        const option = this.options.find(o => o.key === key);
+        if (!option) return;
+        this.current = option;
+        if (!option.surahs.includes(this.surah)) this.surah = option.surahs.includes(1) ? 1 : option.surahs[0];
+        const surahSelect = this.$('quran-surah');
+        if (surahSelect) {
+            surahSelect.innerHTML = option.surahs.map(n =>
+                `<option value="${n}"${n === this.surah ? ' selected' : ''}>${n}. ${escapeHtml(this.surahName(n))}</option>`
+            ).join('');
+        }
+        this.savePref();
+        this.setTrack(true);
+    },
+
+    onSurahChange(n) {
+        if (!this.current || !this.current.surahs.includes(n)) return;
+        this.surah = n;
+        this.savePref();
+        this.setTrack(true);
+    },
+
+    setStatus(text, kind) {
+        const el = this.$('quran-status');
+        if (!el) return;
+        el.textContent = text;
+        el.classList.toggle('is-error', kind === 'error');
+        el.classList.toggle('is-ok', kind === 'playing');
+    }
+};
+
 // 3. Content Rendering
 const Renderer = {
     init() {
@@ -404,6 +1135,8 @@ const Renderer = {
         this.renderLibraryPreview();
         this.renderFullLibrary();
         MediaHub.init();
+        PrayerTimes.init();
+        QuranPlayer.init();
     },
 
     renderCategories() {
