@@ -34,23 +34,23 @@
     <header class="main-header">
         <div class="container header-grid">
             <div class="logo-area">
-                <img src="logo.png" alt="شعار منصة حصن السنة" class="logo-placeholder" width="100" height="100">
+                <img src="logo.png" alt="شعار منصة حصن السنة" class="logo-placeholder" width="92" height="92" decoding="async">
                 <div class="site-titles">
                     <h1 class="site-logo">حصن السنة</h1>
                     <p>الردود العلمية على شبهات المستشرقين والحداثيين</p>
                 </div>
             </div>
             <div class="header-action">
-                <div class="search-box">
-                    <input type="text" id="search-input" placeholder="ابحث في الشبهات والردود...">
-                    <button id="search-btn"><i class="fa fa-search"></i></button>
+                <div class="search-box" role="search" aria-label="البحث في الموقع">
+                    <input type="search" id="search-input" placeholder="ابحث في الشبهات والردود..." aria-label="ابحث في الشبهات والردود" autocomplete="off" enterkeyhint="search">
+                    <button id="search-btn" type="button" aria-label="بحث"><i class="fa fa-search" aria-hidden="true"></i></button>
                 </div>
             </div>
         </div>
     </header>
 
     <!-- Navigation -->
-    <nav class="sticky-nav">
+    <nav class="sticky-nav" aria-label="التنقل الرئيسي">
         <div class="container">
             <ul class="nav-links">
                 <li><a href="#hero" onclick="showPage('home'); return false;" class="active">الرئيسية</a></li>
@@ -1055,18 +1055,18 @@
                         <p>تمثل العلاقة بين العقل الحداثي والنص الشرعي، وبخاصة السنة النبوية، واحدة من أكثر القضايا إشكالية في الفكر الإسلامي المعاصر، حيث يتجاوز هذا الاشتباك المعرفي حدود الجدل الأكاديمي التقليدي ليلامس جوهر الصراع بين المرجعية الوحيانية والمرجعية المادية.</p>
                         <p>تبرز في هذا السياق الأطروحة العلمية التي قدمها الباحث الدكتور الحارث فخري عيسى عبد الله تحت عنوان <strong>"الحداثة وموقفها من السنة"</strong>، والصادرة عن دار السلام للطباعة والنشر، كدراسة مرجعية تفكك بنية الخطاب الحداثي العربي.</p>
                         <p class="ssite-quote">إن هذه الدراسة لا تنظر إلى الحداثة بوصفها مجرد حقبة زمنية، بل تعتبرها <strong>"موقفاً"</strong> فكرياً ومنهجياً شاملاً تجاه الوجود والمقدس.</p>
-                        <div class="ssite-card"><strong>بيانات الدراسة الأساسية</strong><ul><li>عنوان الدراسة: الحداثة وموقفها من السنة</li><li>الباحث: د. الحارث فخري عيسى عبد الله</li><li>الدرجة العلمية: رسالة دكتوراه</li><li>الناشر: دار السلام للطباعة والنشر</li></ul></div>
+                        <div class="ssite-card info-card"><h4><i class="fas fa-circle-info" aria-hidden="true"></i> بيانات الدراسة الأساسية</h4><ul><li>عنوان الدراسة: الحداثة وموقفها من السنة</li><li>الباحث: د. الحارث فخري عيسى عبد الله</li><li>الدرجة العلمية: رسالة دكتوراه</li><li>الناشر: دار السلام للطباعة والنشر</li></ul></div>
                     </section>
                     <section id="hd-1">
                         <div class="ssite-section-title"><h3><i class="fas fa-landmark"></i> الفلسفة البنيوية للحداثة بوصفها موقفاً معرفياً</h3></div>
                         <p>ينطلق التحليل المعمق لمفهوم الحداثة من كونه يتجاوز الإطار الزمني ليشكل بنية نقدية شاملة. <strong>العقل البشري</strong> يزعم أنه المحرّك الأساسي للقراءة والإنشاء في مقابل المصادر الأصيلة، مما يجعل التعامل مع النص الشرعي ينتقل من دائرة <strong>"الاستنباط"</strong> إلى دائرة <strong>"المساءلة"</strong> و<strong>"النقد"</strong>.</p>
                         <div class="ssite-card">
                             <h4>جدول المقارنة: المنظور التراثي مقابل المنظور الحداثي</h4>
-                            <div class="table-wrap"><table class="ssite-table">
-                                <thead><tr><th>المكون المعرفي</th><th>المرجعية التراثية</th><th>المرجعية الحداثية</th></tr></thead>
+                            <div class="table-wrap"><table class="ssite-table" aria-label="جدول المقارنة بين المنظور التراثي والمنظور الحداثي">
+                                <thead><tr><th scope="col">المكون المعرفي</th><th scope="col">المرجعية التراثية</th><th scope="col">المرجعية الحداثية</th></tr></thead>
                                 <tbody>
-                                    <tr><td>المرجعية العليا</td><td>الوحي الإلهي (المتعالي)</td><td>العقل البشري (المحايث)</td></tr>
-                                    <tr><td>دور الإنسان</td><td>التلقي، الفهم، والامتثال</td><td>النقد، التفكيك، والأنسنة</td></tr>
+                                    <tr><td>المرجعية العليا</td><td data-label="المرجعية التراثية">الوحي الإلهي (المتعالي)</td><td data-label="المرجعية الحداثية">العقل البشري (المحايث)</td></tr>
+                                    <tr><td>دور الإنسان</td><td data-label="المرجعية التراثية">التلقي، الفهم، والامتثال</td><td data-label="المرجعية الحداثية">النقد، التفكيك، والأنسنة</td></tr>
                                 </tbody>
                             </table></div>
                         </div>
@@ -1112,13 +1112,13 @@
                         </div>
                         <div class="ssite-card">
                             <h4>جدول الآثار المعرفية والنتائج العملية</h4>
-                            <div class="table-wrap"><table class="ssite-table">
-                                <thead><tr><th>الأثر المعرفي</th><th>النتيجة العملية</th></tr></thead>
+                            <div class="table-wrap"><table class="ssite-table" aria-label="جدول الآثار المعرفية والنتائج العملية">
+                                <thead><tr><th scope="col">الأثر المعرفي</th><th scope="col">النتيجة العملية</th></tr></thead>
                                 <tbody>
-                                    <tr><td>أنسنة النص</td><td>تحويل الشريعة إلى قوانين وضعية قابلة للتغيير المطلق</td></tr>
-                                    <tr><td>التشكيك في الرواة</td><td>فقدان الثقة في المرجعية التاريخية للأمة</td></tr>
-                                    <tr><td>هيمنة العقل المادي</td><td>إنكار المعجزات والغيبيات</td></tr>
-                                    <tr><td>القول بالتاريخية</td><td>حصر الإسلام في القرن السابع الميلادي فقط</td></tr>
+                                    <tr><td>أنسنة النص</td><td data-label="النتيجة العملية">تحويل الشريعة إلى قوانين وضعية قابلة للتغيير المطلق</td></tr>
+                                    <tr><td>التشكيك في الرواة</td><td data-label="النتيجة العملية">فقدان الثقة في المرجعية التاريخية للأمة</td></tr>
+                                    <tr><td>هيمنة العقل المادي</td><td data-label="النتيجة العملية">إنكار المعجزات والغيبيات</td></tr>
+                                    <tr><td>القول بالتاريخية</td><td data-label="النتيجة العملية">حصر الإسلام في القرن السابع الميلادي فقط</td></tr>
                                 </tbody>
                             </table></div>
                         </div>
@@ -1132,18 +1132,18 @@
                     <section id="hd-9">
                         <div class="ssite-section-title"><h3><i class="fas fa-circle-check"></i> الخلاصات والنتائج</h3></div>
                         <div class="ssite-card-grid">
-                            <div class="ssite-card"><h4>1) الحداثة العربية: تبعية لا أصالة</h4><p>الحداثة العربية هي نتاج تبعية فكرية للغرب وتفتقر للأصالة في أدواتها النقدية.</p></div>
-                            <div class="ssite-card"><h4>2) السنة: المستهدف الأول</h4><p>هدمها يعني تحويل الإسلام إلى مجرد أفكار نظرية هلامية.</p></div>
-                            <div class="ssite-card"><h4>3) المناهج الحداثية: أسلحة أيديولوجية</h4><p>أدوات تهدف لنزع القداسة عن الوحي.</p></div>
-                            <div class="ssite-card"><h4>4) تفوق علوم الحديث الأصيلة</h4><p>كافية للرد على الشبهات، وتفوقها على المناهج الغربية واضح.</p></div>
-                            <div class="ssite-card"><h4>5) المواجهة العلمية لا الانغلاق</h4><p>السبيل لإثبات زيف الادعاءات الحداثية وتقديم البديل الإسلامي.</p></div>
+                            <div class="ssite-card summary-card"><span class="summary-num" aria-hidden="true">1</span><div class="summary-body"><h4>الحداثة العربية: تبعية لا أصالة</h4><p>الحداثة العربية هي نتاج تبعية فكرية للغرب وتفتقر للأصالة في أدواتها النقدية.</p></div></div>
+                            <div class="ssite-card summary-card"><span class="summary-num" aria-hidden="true">2</span><div class="summary-body"><h4>السنة: المستهدف الأول</h4><p>هدمها يعني تحويل الإسلام إلى مجرد أفكار نظرية هلامية.</p></div></div>
+                            <div class="ssite-card summary-card"><span class="summary-num" aria-hidden="true">3</span><div class="summary-body"><h4>المناهج الحداثية: أسلحة أيديولوجية</h4><p>أدوات تهدف لنزع القداسة عن الوحي.</p></div></div>
+                            <div class="ssite-card summary-card"><span class="summary-num" aria-hidden="true">4</span><div class="summary-body"><h4>تفوق علوم الحديث الأصيلة</h4><p>كافية للرد على الشبهات، وتفوقها على المناهج الغربية واضح.</p></div></div>
+                            <div class="ssite-card summary-card"><span class="summary-num" aria-hidden="true">5</span><div class="summary-body"><h4>المواجهة العلمية لا الانغلاق</h4><p>السبيل لإثبات زيف الادعاءات الحداثية وتقديم البديل الإسلامي.</p></div></div>
                         </div>
                     </section>
                     <section id="hd-refs">
                         <div class="ssite-section-title"><h3><i class="fas fa-book"></i> المصادر والمراجع</h3></div>
                         <div class="ssite-refs-grid">
                             <div class="ssite-refs-cat">
-                                <h4>مصادر رئيسية</h4>
+                                <h4><i class="fas fa-book" aria-hidden="true"></i> مصادر رئيسية</h4>
                                 <ul>
                                     <li><a href="https://www.moswarat.com/books_view_1719.html" target="_blank" rel="noopener">الحداثة وموقفها من السنة (دكتوراه) - د. الحارث فخري عيسى - مصورات عبد الرحمن النجدي</a></li>
                                     <li><a href="https://web.archive.org/web/20200922040956/http://www.msf-online.com/%D8%B4%D8%A8%D9%87%D8%A7%D8%AA-%D8%A7%D9%84%D8%AD%D8%AF%D8%A7%D8%AB%D9%8A%D9%8A%D9%86-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8-%D8%AD%D9%88%D9%84-%D8%AA%D8%AF%D9%88%D9%8A%D9%86-%D8%A7%D9%84%D8%B3%D9%86%D8%A9/" target="_blank" rel="noopener">شبهات الحداثيين العرب حول تدوين السنة النبوية والرد عليها</a></li>
@@ -1154,7 +1154,7 @@
                                 </ul>
                             </div>
                             <div class="ssite-refs-cat">
-                                <h4>أبحاث ومقالات أكاديمية</h4>
+                                <h4><i class="fas fa-graduation-cap" aria-hidden="true"></i> أبحاث ومقالات أكاديمية</h4>
                                 <ul>
                                     <li><a href="https://archive.org/download/20190731_20190731_1719/%D8%A7%D9%84%D8%AA%D9%88%D8%B8%D9%8A%D9%81%20%D8%A7%D9%84%D8%B9%D9%84%D9%85%D8%A7%D9%86%D9%8A%20%D9%84%D8%A7%D9%94%D8%B3%D8%A8%D8%A7%D8%A8%20%D8%A7%D9%84%D9%86%D8%B2%D9%88%D9%84-.pdf" target="_blank" rel="noopener">دراسة نقدية - التوظيف العلماني لأسباب النزول</a></li>
                                     <li><a href="https://archives.ju.edu.jo/index.php/law/article/download/14336/9355/47661" target="_blank" rel="noopener">موقف الحداثيين من نشأة علم أصول الفقه</a></li>
@@ -1164,7 +1164,7 @@
                                 </ul>
                             </div>
                             <div class="ssite-refs-cat">
-                                <h4>قراءات ونقاشات إضافية</h4>
+                                <h4><i class="fas fa-pen-nib" aria-hidden="true"></i> قراءات ونقاشات إضافية</h4>
                                 <ul>
                                     <li><a href="https://www.alsunan.com/wp-content/uploads/2018/02/%D8%A7%D9%84%D8%AD%D8%AF%D8%A7%D8%AB%D8%A9-%D9%88%D8%A3%D8%AB%D8%B1%D9%87%D8%A7-%D9%81%D9%8A-%D8%AA%D8%B9%D8%B7%D9%8A%D9%84-%D9%85%D9%82%D8%A7%D8%B5%D8%AF-%D8%A7%D9%84%D8%B3%D9%86%D8%A9-%D8%A7%D9%84%D9%86%D8%A8%D9%88%D9%8A%D8%A9.pdf" target="_blank" rel="noopener">الحداثة وآثارها في تعطيل مقاصد السنة</a></li>
                                     <li><a href="https://www.univ-msila.dz/site/wp-content/uploads/2024/08/%D8%AF%D8%B1%D8%A7%D8%B3%D8%A7%D8%AA-%D9%88-%D8%A7%D8%A8%D8%AD%D8%A7%D8%AB-%D9%81%D9%8A-%D8%A7%D9%84%D9%81%D9%84%D8%B3%D9%81%D8%A9-%D8%A7%D9%84%D8%BA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%B5%D8%B1%D8%A9.pdf" target="_blank" rel="noopener">دراسات وأبحاث في الفلسفة الغربية الحديثة والمعاصرة - جامعة المسيلة</a></li>

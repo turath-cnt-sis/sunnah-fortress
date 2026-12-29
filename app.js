@@ -73,7 +73,8 @@ window.showPage = function(pageId) {
         const section = document.getElementById(pageId);
         if (section) {
             setTimeout(() => {
-                const offset = 80; // Header height
+                const nav = document.querySelector('.sticky-nav');
+                const offset = (nav ? nav.getBoundingClientRect().height : 60) + 16; // Sticky navigation + breathing room
                 const bodyRect = document.body.getBoundingClientRect().top;
                 const elementRect = section.getBoundingClientRect().top;
                 const elementPosition = elementRect - bodyRect;
@@ -192,12 +193,12 @@ const Renderer = {
         const container = document.getElementById("full-library-container");
         if (!container) return;
         container.innerHTML = appData.library.map(item => `
-            <div class="lib-card" style="border-right: 5px solid ${item.color || '#c5a059'}">
+            <article class="lib-card" style="--lib-accent: ${item.color || '#c5a059'}">
                 <span class="tag">${item.type}</span>
                 <h3>${item.title}</h3>
-                <p>إعداد: ${item.author || 'نخبة من الباحثين'}</p>
-                <a href="${item.link}" target="_blank" rel="noopener" class="read-btn">تحميل / قراءة ←</a>
-            </div>
+                <p class="lib-author">إعداد: ${item.author || 'نخبة من الباحثين'}</p>
+                <a href="${item.link}" target="_blank" rel="noopener" class="read-btn">تحميل / قراءة <i class="fas fa-arrow-left" aria-hidden="true"></i></a>
+            </article>
         `).join('');
     }
 };
@@ -209,7 +210,8 @@ window.filterByCat = function(catId) {
     setTimeout(() => {
         const d = document.getElementById("doubts");
         if(d) {
-            const offset = 100;
+            const nav = document.querySelector('.sticky-nav');
+            const offset = (nav ? nav.getBoundingClientRect().height : 60) + 16;
             const bodyRect = document.body.getBoundingClientRect().top;
             const elementRect = d.getBoundingClientRect().top;
             const offsetPosition = elementRect - bodyRect - offset;
@@ -299,13 +301,15 @@ document.addEventListener("DOMContentLoaded", () => {
 // Accordion Support
 document.addEventListener('click', (e) => {
     if (e.target.classList.contains('accordion')) {
-        e.target.classList.toggle('active');
+        const isOpen = e.target.classList.toggle('active');
+        e.target.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         const panel = e.target.nextElementSibling;
         if (panel) {
             panel.style.display = panel.style.display === "block" ? "none" : "block";
         }
     }
 });
+document.querySelectorAll('.accordion').forEach(btn => btn.setAttribute('aria-expanded', 'false'));
 
 // 6. Unified Study Pages: reading size control, active TOC & mobile TOC
 (function initStudyPages() {
