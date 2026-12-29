@@ -119,11 +119,11 @@ const appData = {
             countLabel: "94 مقطعًا",
             playlistUrl: "https://www.youtube.com/playlist?list=PLBYTZI8KqX1DwQHj9eezEt1UhVYp5wMke",
             featured: {
-                videoId: "-f8owRcfIrg",
-                title: "عصر الرّواية",
-                speaker: "م. محمد الشمراني وم. عبد الله العجيري",
-                channel: "منصت",
-                duration: "1:21:55",
+                videoId: "mSoKMLx9xzU",
+                title: "ينبوع الانحراف الفكري",
+                speaker: "أ. عبد الله العجيري",
+                channel: "dromar1671991",
+                duration: "57:54",
                 thumb: "hqdefault"
             }
         }
