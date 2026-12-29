@@ -21,9 +21,115 @@ const appData = {
         { title: "الشّبهات الثّلاثون المثارة لإنكار السُنة النّبوية عرض. وتفنِيد. ونقض", author: "د. عبد العظيم إبراهيم محمد المطعنى", type: "كتاب PDF", link: "https://aljam3.com/1663/4677/1", color: "#00a5d2" },
         { title: "الرد على مزاعم المستشرقين جولد تسهير ويوسف شاخت ومن أيدهما من المستغربين", author: "عبد الله بن عبد الرحمن الخطيب", type: "كتاب PDF", link: "https://app.turath.io/book/7627", color: "#b5166c" },
         { title: "تأويل مختلف الحديث", author: "ابن قتيبة الدينوري", type: "كتاب PDF", link: "https://app.turath.io/book/7292", color: "#b5166c" },
-        { title: "أبو هريرة راوية الإسلام", author: "د. محمد عجاج الخطيب", type: "كتاب PDF", link: "https://app.turath.io/book/29967", color: "#a82b2b" },
-        { title: "الرد على شبهة تأخر تدوين السنة", author: "د. هيثم طلعت", type: "مادة مرئية", link: "https://www.youtube.com/watch?v=W63uZpoh_Ws", color: "#d1b33b" }
+        { title: "أبو هريرة راوية الإسلام", author: "د. محمد عجاج الخطيب", type: "كتاب PDF", link: "https://app.turath.io/book/29967", color: "#a82b2b" }
     ],
+    // مرئيات مختارة — أرقام المشاهدات والإعجابات بتاريخ 2026-12-29
+    videos: [
+        {
+            id: "m-ydtDQ0bgs",
+            title: "منكرو السنة | 10 أسئلة تثبت بطلان مذهب منكري السنة | الرد على القرآنيين",
+            speaker: "د. هيثم طلعت",
+            channel: "د. هيثم طلعت Dr. Haitham Talaat",
+            topic: "منكرو السنة",
+            duration: "46:48",
+            views: 623103,
+            likes: 26676,
+            url: "https://www.youtube.com/watch?v=m-ydtDQ0bgs"
+        },
+        {
+            id: "W63uZpoh_Ws",
+            title: "هل تأخر تدوين السنة النبوية لـ 200 سنة كاملة حتى جاء البخاري؟",
+            speaker: "د. هيثم طلعت",
+            channel: "د. هيثم طلعت Dr. Haitham Talaat",
+            topic: "منكرو السنة",
+            duration: "27:39",
+            views: 350275,
+            likes: 19771,
+            url: "https://www.youtube.com/watch?v=W63uZpoh_Ws"
+        },
+        {
+            id: "mTVnZUUI5tI",
+            title: "10 أسئلة لمنكري السنة والقرآنيين ومهاجمي كتب التراث",
+            speaker: "د. هيثم طلعت",
+            channel: "د. هيثم طلعت Dr. Haitham Talaat",
+            topic: "منكرو السنة",
+            duration: "17:10",
+            views: 134374,
+            likes: 8485,
+            url: "https://www.youtube.com/watch?v=mTVnZUUI5tI"
+        },
+        {
+            id: "XbLgNUW_62E",
+            title: "حوار مع الدكتور سامي عامري عن مقارنة الأديان",
+            speaker: "د. سامي العامري",
+            channel: "السبيل al-sabeel",
+            topic: "الاستشراق",
+            duration: "23:28",
+            views: 62628,
+            likes: 4609,
+            url: "https://www.youtube.com/watch?v=XbLgNUW_62E"
+        },
+        {
+            id: "R7Ymfjp95Dk",
+            title: "الكتاب الذي غيّر رأيي بالاستشراق والمستشرقين",
+            speaker: "د. سامي العامري",
+            channel: "قناة الهاديات تيوب",
+            topic: "الاستشراق",
+            duration: "3:12",
+            views: 3200,
+            likes: 197,
+            url: "https://www.youtube.com/watch?v=R7Ymfjp95Dk"
+        }
+    ],
+    // قوائم التشغيل — الفيديو الافتتاحي لكل قائمة معروض في الواجهة
+    playlists: [
+        {
+            id: "PLIGrQ79_5mEPxCL5Zlo136VBq2F_r5UMO",
+            title: "فهد بن صالح العجلان",
+            scholar: "د. فهد بن صالح العجلان",
+            countLabel: "15 مقطعًا متاحًا",
+            playlistUrl: "https://www.youtube.com/playlist?list=PLIGrQ79_5mEPxCL5Zlo136VBq2F_r5UMO",
+            featured: {
+                videoId: "vYgQTBWaFhA",
+                title: "التسليم لله ليس حالة معرفيّة ولا معادلات رياضية",
+                speaker: "د. فهد العجلان",
+                channel: "مَرسى",
+                duration: "5:06",
+                thumb: "sddefault"
+            }
+        },
+        {
+            id: "PL7Giwk8NNN6u2Wq8U048V6JFulTrvcHJl",
+            title: "قراءات نقدية",
+            scholar: "أ.د. فهد بن صالح العجلان",
+            countLabel: "7 مقاطع",
+            playlistUrl: "https://www.youtube.com/playlist?list=PL7Giwk8NNN6u2Wq8U048V6JFulTrvcHJl",
+            featured: {
+                videoId: "gTvTZe46CvE",
+                title: "قراءات نقدية | المقدمة",
+                speaker: "د. فهد بن صالح العجلان",
+                channel: "د. فهد بن صالح العجلان",
+                duration: "2:48"
+            }
+        },
+        {
+            id: "PLBYTZI8KqX1DwQHj9eezEt1UhVYp5wMke",
+            title: "مجموع محاضرات ولقاءات الشيخ عبدالله العجيري",
+            scholar: "أ. عبد الله العجيري",
+            countLabel: "94 مقطعًا",
+            playlistUrl: "https://www.youtube.com/playlist?list=PLBYTZI8KqX1DwQHj9eezEt1UhVYp5wMke",
+            featured: {
+                videoId: "-f8owRcfIrg",
+                title: "عصر الرّواية",
+                speaker: "م. محمد الشمراني وم. عبد الله العجيري",
+                channel: "منصت",
+                duration: "1:21:55",
+                thumb: "hqdefault"
+            }
+        }
+    ],
+    // البودكاست والصوتيات — تبقى فارغة الآن فتظهر حالة "قريبًا"؛ تُضاف الروابط لاحقًا هنا
+    podcasts: [],
     doubts: [
         {
             id: 1,

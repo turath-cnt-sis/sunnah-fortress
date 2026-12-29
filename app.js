@@ -101,6 +101,301 @@ window.showPage = function(pageId) {
     });
 };
 
+// 2.b Media Hub (فيديوهات مختارة + قوائم تشغيل + بودكاست)
+function escapeHtml(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+}
+
+function formatCount(num) {
+    const n = Number(num) || 0;
+    if (n >= 1000000) return (Math.round(n / 100000) / 10).toString().replace(/\.0$/, '') + ' مليون';
+    if (n >= 1000) return (Math.round(n / 100) / 10).toString().replace(/\.0$/, '') + ' ألف';
+    return String(n);
+}
+
+const MediaHub = {
+    activeTab: 'videos',
+    activeTopic: 'all',
+    activeVideoId: null,
+    _tabApplied: false,
+
+    init() {
+        const hub = document.getElementById('media-hub');
+        if (!hub) return;
+        const videos = Array.isArray(appData.videos) ? appData.videos : [];
+        const playlists = Array.isArray(appData.playlists) ? appData.playlists : [];
+        const podcasts = Array.isArray(appData.podcasts) ? appData.podcasts : [];
+        this.activeVideoId = videos.length ? videos[0].id : null;
+
+        const videosPanel = document.getElementById('mpanel-videos');
+        const playlistsPanel = document.getElementById('mpanel-playlists');
+        const podcastsPanel = document.getElementById('mpanel-podcasts');
+        if (videosPanel) videosPanel.innerHTML = videos.length ? this.videosShell() : '<p class="media-empty">لا توجد مرئيات مختارة بعد.</p>';
+        if (playlistsPanel) playlistsPanel.innerHTML = this.playlistsMarkup(playlists);
+        if (podcastsPanel) podcastsPanel.innerHTML = this.podcastsMarkup(podcasts);
+
+        this.bind(hub);
+        this.renderVideoGrid();
+        this.updateFeature();
+        this._tabApplied = true;
+        this.applyTab(this.activeTab);
+    },
+
+    videosShell() {
+        return `
+            <div class="video-feature">
+                <div class="video-stage" id="video-stage"></div>
+                <div class="video-now" aria-live="polite">
+                    <span class="video-topic" id="video-now-topic"></span>
+                    <h3 id="video-now-title"></h3>
+                    <p class="video-now-meta" id="video-now-meta"></p>
+                    <a class="video-yt-link" id="video-now-link" href="#" target="_blank" rel="noopener">مشاهدة على يوتيوب <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <div class="video-filters" id="video-filters" role="group" aria-label="تصفية المرئيات حسب المحور"></div>
+            <div class="video-grid" id="video-grid"></div>
+        `;
+    },
+
+    facadeMarkup(videoId, title, duration, attrs, thumbName) {
+        const id = escapeHtml(videoId);
+        const quality = thumbName || 'maxresdefault';
+        const thumbHi = `https://i.ytimg.com/vi/${id}/${quality}.jpg`;
+        const thumbLo = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+        return `
+            <button type="button" class="video-facade" ${attrs || ''} aria-label="تشغيل الفيديو: ${escapeHtml(title)}">
+                <img src="${thumbHi}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${thumbLo}';">
+                <span class="video-facade-shade" aria-hidden="true"></span>
+                <span class="video-big-play" aria-hidden="true"><i class="fas fa-play"></i></span>
+                ${duration ? `<span class="video-duration">${escapeHtml(duration)}</span>` : ''}
+            </button>
+        `;
+    },
+
+    iframeMarkup(videoId, title) {
+        const id = encodeURIComponent(videoId);
+        return `<iframe class="video-iframe" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${escapeHtml(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+    },
+
+    updateFeature() {
+        const videos = Array.isArray(appData.videos) ? appData.videos : [];
+        const video = videos.find(v => v.id === this.activeVideoId) || videos[0];
+        const stage = document.getElementById('video-stage');
+        if (!video || !stage) return;
+        this.activeVideoId = video.id;
+        stage.innerHTML = this.facadeMarkup(video.id, video.title, video.duration, `data-play-video="${escapeHtml(video.id)}"`, video.thumb);
+
+        const topic = document.getElementById('video-now-topic');
+        const title = document.getElementById('video-now-title');
+        const meta = document.getElementById('video-now-meta');
+        const link = document.getElementById('video-now-link');
+        if (topic) topic.textContent = video.topic || '';
+        if (title) title.textContent = video.title;
+        if (meta) meta.textContent = `${video.speaker} · ${formatCount(video.views)} مشاهدة · ${formatCount(video.likes)} إعجاب`;
+        if (link) link.href = video.url || `https://www.youtube.com/watch?v=${video.id}`;
+
+        document.querySelectorAll('#video-grid [data-select-video]').forEach(btn => {
+            const active = btn.getAttribute('data-select-video') === video.id;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+    },
+
+    renderVideoGrid() {
+        const grid = document.getElementById('video-grid');
+        if (!grid) return;
+        const videos = Array.isArray(appData.videos) ? appData.videos : [];
+        const filters = document.getElementById('video-filters');
+        const topics = [...new Set(videos.map(v => v.topic).filter(Boolean))];
+        if (this.activeTopic !== 'all' && !topics.includes(this.activeTopic)) this.activeTopic = 'all';
+
+        if (filters) {
+            filters.innerHTML = ['all', ...topics].map(topic => {
+                const label = topic === 'all' ? 'الكل' : topic;
+                const active = topic === this.activeTopic;
+                return `<button type="button" class="video-filter${active ? ' is-active' : ''}" data-video-topic="${escapeHtml(topic)}" aria-pressed="${active ? 'true' : 'false'}">${escapeHtml(label)}</button>`;
+            }).join('');
+        }
+
+        const shown = this.activeTopic === 'all' ? videos : videos.filter(v => v.topic === this.activeTopic);
+        if (!shown.length) {
+            grid.innerHTML = '<p class="media-empty">لا توجد مرئيات في هذا المحور.</p>';
+            return;
+        }
+        grid.innerHTML = shown.map(video => {
+            const active = video.id === this.activeVideoId;
+            return `
+                <article class="video-card">
+                    <button type="button" class="video-card-btn${active ? ' is-active' : ''}" data-select-video="${escapeHtml(video.id)}" aria-pressed="${active ? 'true' : 'false'}" aria-label="عرض الفيديو في المشغّل: ${escapeHtml(video.title)}">
+                        <span class="video-thumb">
+                            <img src="https://i.ytimg.com/vi/${escapeHtml(video.id)}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+                            <span class="video-duration">${escapeHtml(video.duration)}</span>
+                            <span class="video-thumb-play" aria-hidden="true"><i class="fas fa-play"></i></span>
+                        </span>
+                        <span class="video-card-info">
+                            <span class="video-topic">${escapeHtml(video.topic || '')}</span>
+                            <span class="video-card-title">${escapeHtml(video.title)}</span>
+                            <span class="video-meta">${escapeHtml(video.speaker)} · ${formatCount(video.views)} مشاهدة · ${formatCount(video.likes)} إعجاب</span>
+                        </span>
+                    </button>
+                </article>
+            `;
+        }).join('');
+    },
+
+    playlistsMarkup(playlists) {
+        if (!playlists.length) return '<p class="media-empty">لم تُضف قوائم تشغيل بعد.</p>';
+        return `<div class="playlist-grid">${playlists.map(pl => {
+            const f = pl.featured || {};
+            const metaParts = [f.speaker, f.channel, f.duration].filter(Boolean).map(x => escapeHtml(x)).join(' · ');
+            return `
+                <article class="playlist-card">
+                    <div class="playlist-stage" data-playlist-stage="${escapeHtml(pl.id)}">
+                        ${f.videoId ? this.facadeMarkup(f.videoId, f.title || pl.title, f.duration, `data-playlist-play="${escapeHtml(pl.id)}"`, f.thumb) : ''}
+                    </div>
+                    <div class="playlist-info">
+                        <span class="playlist-kicker"><i class="fas fa-list-ul" aria-hidden="true"></i> قائمة تشغيل</span>
+                        <h3>${escapeHtml(pl.title)}</h3>
+                        <p class="playlist-scholar">${escapeHtml(pl.scholar || '')}${pl.countLabel ? ` · ${escapeHtml(pl.countLabel)}` : ''}</p>
+                        <div class="playlist-featured">
+                            <span class="playlist-featured-label">الفيديو الافتتاحي</span>
+                            <span class="playlist-featured-title">${escapeHtml(f.title || '')}</span>
+                            <span class="video-meta">${metaParts}</span>
+                        </div>
+                        <a class="playlist-link" href="${escapeHtml(pl.playlistUrl)}" target="_blank" rel="noopener">فتح القائمة كاملة على يوتيوب <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+            `;
+        }).join('')}</div>`;
+    },
+
+    podcastsMarkup(podcasts) {
+        if (!podcasts.length) {
+            return `
+                <div class="podcast-soon">
+                    <span class="podcast-soon-icon" aria-hidden="true"><i class="fas fa-microphone-lines"></i></span>
+                    <h3>البودكاست والصوتيات</h3>
+                    <p>مكان مخصّص للمواد الصوتية والبثّ الصوتي المختار حول نقد الاستشراق والحداثة والسنة النبوية، وتُضاف روابطه قريبًا.</p>
+                    <span class="podcast-badge">قريبًا</span>
+                </div>
+            `;
+        }
+        return `<div class="podcast-grid">${podcasts.map(p => `
+            <article class="podcast-card">
+                <h3>${escapeHtml(p.title)}</h3>
+                ${p.desc ? `<p>${escapeHtml(p.desc)}</p>` : ''}
+                <a class="playlist-link" href="${escapeHtml(p.url)}" target="_blank" rel="noopener">استماع <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            </article>
+        `).join('')}</div>`;
+    },
+
+    applyTab(tabId) {
+        const hub = document.getElementById('media-hub');
+        if (!hub) return;
+        hub.querySelectorAll('[role="tab"]').forEach(tab => {
+            const selected = tab.getAttribute('data-media-tab') === tabId;
+            tab.classList.toggle('is-active', selected);
+            tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+            tab.tabIndex = selected ? 0 : -1;
+        });
+        hub.querySelectorAll('[role="tabpanel"]').forEach(panel => {
+            const selected = panel.getAttribute('data-media-panel') === tabId;
+            panel.hidden = !selected;
+            panel.classList.toggle('is-active', selected);
+        });
+    },
+
+    setTab(tabId) {
+        if (this._tabApplied && tabId === this.activeTab) return;
+        if (this._tabApplied) this.resetMedia();
+        this.activeTab = tabId;
+        this._tabApplied = true;
+        this.applyTab(tabId);
+    },
+
+    resetMedia() {
+        const videosPanel = document.getElementById('mpanel-videos');
+        if (videosPanel && videosPanel.querySelector('iframe')) this.updateFeature();
+        document.querySelectorAll('[data-playlist-stage]').forEach(stage => {
+            if (!stage.querySelector('iframe')) return;
+            const pl = (appData.playlists || []).find(p => p.id === stage.getAttribute('data-playlist-stage'));
+            if (pl && pl.featured && pl.featured.videoId) {
+                stage.innerHTML = this.facadeMarkup(pl.featured.videoId, pl.featured.title || pl.title, pl.featured.duration, `data-playlist-play="${escapeHtml(pl.id)}"`, pl.featured.thumb);
+            } else {
+                stage.innerHTML = '';
+            }
+        });
+    },
+
+    selectVideo(videoId) {
+        const videos = Array.isArray(appData.videos) ? appData.videos : [];
+        const video = videos.find(v => v.id === videoId);
+        if (!video) return;
+        this.activeVideoId = video.id;
+        this.updateFeature();
+        const stage = document.getElementById('video-stage');
+        if (stage) {
+            const rect = stage.getBoundingClientRect();
+            if (rect.top < 0 || rect.bottom > window.innerHeight) {
+                const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                stage.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+            }
+        }
+    },
+
+    bind(hub) {
+        hub.addEventListener('click', (e) => {
+            const tab = e.target.closest('[data-media-tab]');
+            if (tab) { this.setTab(tab.getAttribute('data-media-tab')); return; }
+
+            const filter = e.target.closest('[data-video-topic]');
+            if (filter) {
+                const topic = filter.getAttribute('data-video-topic');
+                if (topic !== this.activeTopic) { this.activeTopic = topic; this.renderVideoGrid(); }
+                return;
+            }
+
+            const selectBtn = e.target.closest('[data-select-video]');
+            if (selectBtn) { this.selectVideo(selectBtn.getAttribute('data-select-video')); return; }
+
+            const playBtn = e.target.closest('[data-play-video]');
+            if (playBtn) {
+                const stage = document.getElementById('video-stage');
+                const video = (appData.videos || []).find(v => v.id === this.activeVideoId);
+                if (stage && video) stage.innerHTML = this.iframeMarkup(video.id, video.title);
+                return;
+            }
+
+            const playlistPlay = e.target.closest('[data-playlist-play]');
+            if (playlistPlay) {
+                const stage = playlistPlay.closest('[data-playlist-stage]');
+                const pl = (appData.playlists || []).find(p => p.id === playlistPlay.getAttribute('data-playlist-play'));
+                if (stage && pl && pl.featured) stage.innerHTML = this.iframeMarkup(pl.featured.videoId, pl.featured.title || pl.title);
+            }
+        });
+
+        hub.addEventListener('keydown', (e) => {
+            const tab = e.target.closest('[role="tab"]');
+            if (!tab) return;
+            const tabs = Array.from(hub.querySelectorAll('[role="tab"]'));
+            const idx = tabs.indexOf(tab);
+            if (idx < 0) return;
+            let next = null;
+            if (e.key === 'ArrowLeft') next = (idx + 1) % tabs.length;           // RTL: التالي نحو اليسار
+            else if (e.key === 'ArrowRight') next = (idx - 1 + tabs.length) % tabs.length;
+            else if (e.key === 'Home') next = 0;
+            else if (e.key === 'End') next = tabs.length - 1;
+            if (next === null) return;
+            e.preventDefault();
+            const target = tabs[next];
+            this.setTab(target.getAttribute('data-media-tab'));
+            target.focus();
+        });
+    }
+};
+
 // 3. Content Rendering
 const Renderer = {
     init() {
@@ -108,6 +403,7 @@ const Renderer = {
         this.renderDoubts();
         this.renderLibraryPreview();
         this.renderFullLibrary();
+        MediaHub.init();
     },
 
     renderCategories() {

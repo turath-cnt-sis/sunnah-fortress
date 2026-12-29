@@ -853,6 +853,22 @@
                 <div id="library" class="section-block">
                     <div class="section-header">
                         <h2 class="title-border">المكتبة العلمية والمرئيات</h2>
+                        <p class="section-desc">مختارات مرئية وقوائم تشغيل علمية في نقد الاستشراق والحداثة والدفاع عن السنة النبوية.</p>
+                    </div>
+
+                    <div class="media-hub" id="media-hub" aria-label="المرئيات والصوتيات">
+                        <div class="media-tabs" role="tablist" aria-label="أقسام المرئيات والصوتيات">
+                            <button type="button" class="media-tab is-active" role="tab" id="mtab-videos" aria-selected="true" aria-controls="mpanel-videos" data-media-tab="videos">المرئيات المختارة</button>
+                            <button type="button" class="media-tab" role="tab" id="mtab-playlists" aria-selected="false" aria-controls="mpanel-playlists" data-media-tab="playlists" tabindex="-1">قوائم التشغيل</button>
+                            <button type="button" class="media-tab" role="tab" id="mtab-podcasts" aria-selected="false" aria-controls="mpanel-podcasts" data-media-tab="podcasts" tabindex="-1">البودكاست والصوتيات</button>
+                        </div>
+                        <div class="media-panel" role="tabpanel" id="mpanel-videos" aria-labelledby="mtab-videos" data-media-panel="videos"></div>
+                        <div class="media-panel" role="tabpanel" id="mpanel-playlists" aria-labelledby="mtab-playlists" data-media-panel="playlists" hidden></div>
+                        <div class="media-panel" role="tabpanel" id="mpanel-podcasts" aria-labelledby="mtab-podcasts" data-media-panel="podcasts" hidden></div>
+                    </div>
+
+                    <div class="library-subhead">
+                        <h3 class="title-border">الكتب والدراسات</h3>
                     </div>
                     <div class="lib-grid" id="full-library-container">
                         <!-- Full library items will be injected here -->
