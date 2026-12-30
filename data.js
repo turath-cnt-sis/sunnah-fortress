@@ -65,7 +65,7 @@ const appData = {
             channel: "بسط بودكاست",
             topic: "الاستشراق",
             duration: "2:13:22",
-            views: 69,780,
+            views: 69780,
             likes: 1600,
             url: "https://www.youtube.com/watch?v=SjTsMebs_v8"
         },
@@ -81,7 +81,7 @@ const appData = {
             url: "https://www.youtube.com/watch?v=R7Ymfjp95Dk"
         },
         {
-            id: "gGGD0eL9GFg&t=2s",
+            id: "gGGD0eL9GFg",
             title: "تدوين السنة بين جهود المحدثين وتشكيك المستشرقين",
             speaker: "د. عمر المقبل",
             channel: "ندوة الشيخ عبد الله العقيل رحمه الله",

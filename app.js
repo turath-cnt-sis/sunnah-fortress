@@ -126,7 +126,7 @@ const MediaHub = {
         const raw = (typeof appData !== 'undefined' && Array.isArray(appData.videos)) ? appData.videos : [];
         return raw.map(v => {
             if (!v || typeof v !== 'object') return null;
-            let id = v.id || '';
+            let id = String(v.id || '').split(/[&?]/)[0];
             if (!id && v.url) {
                 const m = String(v.url).match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{6,})/);
                 if (m) id = m[1];
