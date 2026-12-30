@@ -3407,3 +3407,11 @@ html[data-theme="dark"] .branch-claim { color: #f3b8b8; }
 html[data-theme="dark"] .branch-refute { color: #b9e4c6; }
 html[data-theme="dark"] .ssite-table th,
 html[data-theme="dark"] .table-wrap th { background: #1e2a21; color: var(--ink); }
+/* أقسام الدراسة (الاستشراق من «شبهات أبي هريرة» فما بعدها، والحداثة): نصوص داكنة ثابتة فوق خلفيات داكنة */
+html[data-theme="dark"] .accordion { background: #171e19; }
+html[data-theme="dark"] .panel > p:first-child { color: #f3c4c4; }
+html[data-theme="dark"] .branch-note,
+html[data-theme="dark"] .rule-example { color: #ecd9a8; }
+html[data-theme="dark"] .pill-note,
+html[data-theme="dark"] .badge-free,
+html[data-theme="dark"] .source i { color: #e3c98a; }
