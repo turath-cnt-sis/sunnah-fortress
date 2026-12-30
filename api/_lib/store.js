@@ -195,6 +195,24 @@ async function listAllForCsv() {
     return all;
 }
 
+// المشتركون النشطون فقط مع رمز إلغاء الاشتراك — لإرسال النشرات البريدية
+async function listConfirmedForMailing() {
+    const confirmed = [];
+    for (let offset = 0; offset < CSV_MAX_ROWS; offset += CSV_PAGE_SIZE) {
+        const params = new URLSearchParams();
+        params.set('select', 'email,unsubscribe_token');
+        params.set('status', 'eq.confirmed');
+        params.set('order', 'subscribed_at.asc');
+        params.set('limit', String(CSV_PAGE_SIZE));
+        params.set('offset', String(offset));
+        const result = await restRequest('subscribers?' + params.toString(), {});
+        const rows = Array.isArray(result.data) ? result.data : [];
+        confirmed.push(...rows);
+        if (rows.length < CSV_PAGE_SIZE) break;
+    }
+    return confirmed;
+}
+
 function csvCell(value) {
     const text = String(value == null ? '' : value);
     return /[",\r\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
@@ -233,6 +251,7 @@ module.exports = {
     getStats,
     listSubscribers,
     deleteSubscriber,
+    listConfirmedForMailing,
     listAllForCsv,
     buildCsv
 };

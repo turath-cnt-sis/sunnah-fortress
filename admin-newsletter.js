@@ -23,6 +23,7 @@
         statusFilter: $('status-filter'),
         refreshBtn: $('refresh-btn'),
         exportBtn: $('export-btn'),
+        sendAnnouncementBtn: $('send-announcement-btn'),
         body: $('subs-body'),
         rangeInfo: $('range-info'),
         pageInfo: $('page-info'),
@@ -30,7 +31,7 @@
         nextPage: $('next-page')
     };
 
-    const state = { page: 1, pageSize: 20, q: '', status: '', total: 0, loading: false };
+    const state = { page: 1, pageSize: 20, q: '', status: '', total: 0, confirmed: 0, loading: false };
     const SOURCE_LABELS = { footer: 'تذييل الموقع' };
 
     const dateFormatter = (typeof Intl !== 'undefined')
@@ -149,6 +150,7 @@
     }
 
     function renderStats(stats) {
+        state.confirmed = Number(stats.confirmed) || 0;
         els.statTotal.textContent = formatNumber(stats.total);
         els.statConfirmed.textContent = formatNumber(stats.confirmed);
         els.statUnsubscribed.textContent = formatNumber(stats.unsubscribed);
@@ -416,6 +418,32 @@
         } finally {
             els.exportBtn.disabled = false;
             els.exportBtn.innerHTML = original;
+        }
+    });
+
+    els.sendAnnouncementBtn.addEventListener('click', async function () {
+        const count = state.confirmed;
+        const warning = count > 300
+            ? '\n\nتنبيه: عدد المشتركين النشطين أكبر من الحد اليومي المجاني في Brevo (300 رسالة/يوم)، فقد تفشل بعض الرسائل. راجع خطة حسابك قبل المتابعة.'
+            : '';
+        if (!window.confirm('سيتم إرسال إعلان تحديث التطبيق 1.2 عبر Brevo إلى ' + formatNumber(count) + ' مشترك نشط.' + warning + '\nهل أنت متأكد؟')) return;
+        const original = els.sendAnnouncementBtn.innerHTML;
+        els.sendAnnouncementBtn.disabled = true;
+        els.sendAnnouncementBtn.textContent = 'جاري إرسال الإعلان...';
+        try {
+            const data = await apiRequest('/api/admin/send-announcement', {
+                method: 'POST',
+                body: { confirm: true }
+            });
+            let message = 'تم إرسال إعلان التحديث إلى ' + formatNumber(data.sent) + ' من ' + formatNumber(data.total) + ' مشتركاً.';
+            if (data.failedCount > 0) message += ' فشل إرسال ' + formatNumber(data.failedCount) + ' رسالة.';
+            flash(message, data.failedCount > 0 ? 'error' : 'success');
+        } catch (err) {
+            if (err.unauthorized) handleUnauthorized();
+            else flash(err.message || 'تعذّر إرسال الإعلان.', 'error');
+        } finally {
+            els.sendAnnouncementBtn.disabled = false;
+            els.sendAnnouncementBtn.innerHTML = original;
         }
     });
 
