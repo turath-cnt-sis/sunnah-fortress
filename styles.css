@@ -169,6 +169,32 @@ h1, h2, h3, h4 { font-family: 'Tajawal', 'Amiri', serif; font-weight: 700; }
 .nav-links .special-link:hover::after,
 .nav-links .special-link.active::after { background: transparent; }
 
+/* أدوات العرض في شريط التنقل: حجم الخط والمظهر */
+.sticky-nav .container { display: flex; align-items: center; gap: 12px; }
+.sticky-nav .nav-links { flex: 1 1 auto; min-width: 0; }
+.site-tools { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.site-tool-btn {
+    position: relative;
+    width: 40px; height: 40px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--paper-warm, #faf9f5);
+    color: var(--primary-dark);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.site-tool-btn:hover { background: var(--primary-soft); border-color: var(--primary-border); }
+.site-tool-btn:disabled { opacity: .35; cursor: not-allowed; }
+.site-tool-btn .tool-badge {
+    position: absolute;
+    bottom: 1px; left: 3px;
+    font-size: .62rem; font-weight: 800; line-height: 1;
+    font-family: var(--font-ui);
+}
+#theme-toggle[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+
 .dropdown { position: relative; display: inline-block; }
 .dropdown .dropbtn { cursor: pointer; }
 .dropdown-content {
@@ -2239,12 +2265,12 @@ footer :focus-visible { outline-color: var(--focus-ring-light); }
     --measure: 72ch;
 }
 
-html[data-reading-size="sm"] .study-page { --reading-scale: .92; }
-html[data-reading-size="md"] .study-page { --reading-scale: 1; }
-html[data-reading-size="lg"] .study-page { --reading-scale: 1.12; }
+/* حجم خط الموقع كله: تغيير خط الجذر يقرّن كل المقاسات المبنية بـ rem */
+html[data-reading-size="sm"] { font-size: 87.5%; }
+html[data-reading-size="md"] { font-size: 100%; }
+html[data-reading-size="lg"] { font-size: 112.5%; }
 
 .study-page {
-    --reading-scale: 1;
     color: var(--ink);
     background: #f5f7f6;
     padding-bottom: 1rem;
@@ -2482,7 +2508,7 @@ html[data-reading-size="lg"] .study-page { --reading-scale: 1.12; }
     padding: 1.75rem 2rem;
     box-shadow: 0 4px 18px rgba(0, 0, 0, .04);
     font-family: var(--font-reading);
-    font-size: calc(1.12rem * var(--reading-scale));
+    font-size: 1.12rem;
     line-height: 1.95;
     color: var(--ink);
 }
@@ -3191,7 +3217,7 @@ html[data-reading-size="lg"] .study-page { --reading-scale: 1.12; }
 @media (max-width: 760px) {
     .study-hero { padding: 1.4rem 1.2rem 1.2rem; border-radius: 14px; }
     .study-hero h1 { font-size: 1.6rem; }
-    .study-content { padding: 1.2rem 1.05rem; border-radius: 12px; font-size: calc(1.06rem * var(--reading-scale)); }
+    .study-content { padding: 1.2rem 1.05rem; border-radius: 12px; font-size: 1.06rem; }
     .study-content > .section,
     .study-content > section { padding: 1.4rem 0; }
     .ist-h2, .ssite-section-title { padding: .6rem .8rem; font-size: 1.2rem; }
@@ -3290,3 +3316,79 @@ html[data-reading-size="lg"] .study-page { --reading-scale: 1.12; }
     .side-item:hover,
     .back-btn:hover { transform: none !important; }
 }
+
+/* ==========================================================================
+   الوضع الليلي (data-theme="dark" على <html>)
+   ========================================================================== */
+html[data-theme="dark"] {
+    --text: #e9e7de;
+    --text-light: #a9b4ab;
+    --ink: #ece9df;
+    --ink-soft: #aeb9b0;
+    --border: #2e3a32;
+    --line: #2e3a32;
+    --bg-light: #131915;
+    --paper-warm: #161d18;
+    --primary-dark: #5cc47f;
+    --primary-soft: #17291d;
+    --primary-border: #2f4f3a;
+    --gold-light: #221c10;
+    --gold-border: #4a3d22;
+    --highlight: #3a3312;
+    --neutral-soft: #1a222b;
+    --claim-soft: #2a1717;
+    --claim-border: #5a2e2e;
+    --focus-ring: #d8b96a;
+    color-scheme: dark;
+}
+html[data-theme="dark"] body { background-color: #121713; color: var(--text); }
+html[data-theme="dark"] .main-header { background: linear-gradient(180deg, #151b17 0%, #121713 100%); }
+html[data-theme="dark"] .sticky-nav { background: rgba(18, 23, 19, .96); }
+html[data-theme="dark"] .hero-section,
+html[data-theme="dark"] .concepts-section,
+html[data-theme="dark"] .study-page { background: #121713; }
+html[data-theme="dark"] .search-box,
+html[data-theme="dark"] .dropdown-content,
+html[data-theme="dark"] .concept-card,
+html[data-theme="dark"] .btn-secondary,
+html[data-theme="dark"] .axis-card,
+html[data-theme="dark"] .doubt-card,
+html[data-theme="dark"] .lib-card,
+html[data-theme="dark"] .media-hub,
+html[data-theme="dark"] .video-filter,
+html[data-theme="dark"] .video-card-btn,
+html[data-theme="dark"] .playlist-card,
+html[data-theme="dark"] .offer-card,
+html[data-theme="dark"] .worship-card,
+html[data-theme="dark"] .tools-grid .bahith-card,
+html[data-theme="dark"] .modal-content,
+html[data-theme="dark"] .tab-btn,
+html[data-theme="dark"] .tabs-content,
+html[data-theme="dark"] .study-toc-mobile,
+html[data-theme="dark"] .study-sidebar,
+html[data-theme="dark"] .study-content,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .branch,
+html[data-theme="dark"] .pill-claim,
+html[data-theme="dark"] .pill-refute,
+html[data-theme="dark"] .pill-note,
+html[data-theme="dark"] .sub-node,
+html[data-theme="dark"] .rule-card,
+html[data-theme="dark"] .ist-book-card,
+html[data-theme="dark"] .ssite-card,
+html[data-theme="dark"] .table-wrap,
+html[data-theme="dark"] .ssite-refs-cat { background: #171e19; }
+html[data-theme="dark"] .media-tabs { background: #1c251f; }
+html[data-theme="dark"] .concept-section blockquote { background: #1a211c; }
+html[data-theme="dark"] .close-modal { background: #232d26; color: var(--ink); }
+html[data-theme="dark"] .close-modal:hover { background: #2c3830; }
+html[data-theme="dark"] .expand-hint { background: var(--primary-soft); }
+html[data-theme="dark"] .worship-btn-soft { background: #171e19; }
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea { background-color: #171e19; color: var(--ink); }
+html[data-theme="dark"] .search-box input { background: transparent; }
+html[data-theme="dark"] .concept-section ul li,
+html[data-theme="dark"] .concept-card ul li { border-bottom-color: #26312a; }
+html[data-theme="dark"] .concept-section { border-bottom-color: #2e3a32; }
+html[data-theme="dark"] .modal { background: rgba(0, 0, 0, .78); }

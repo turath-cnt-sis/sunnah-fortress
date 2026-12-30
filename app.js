@@ -1413,7 +1413,9 @@ document.querySelectorAll('.accordion').forEach(btn => btn.setAttribute('aria-ex
 (function initStudyPages() {
     const SIZES = ['sm', 'md', 'lg'];
 
-    // --- Reading size preference ---
+    // --- Reading size preference (حجم خط الموقع كله) ---
+    const fontDecBtn = document.getElementById('font-decrease');
+    const fontIncBtn = document.getElementById('font-increase');
     const applyReadingSize = (size) => {
         if (!SIZES.includes(size)) size = 'md';
         document.documentElement.setAttribute('data-reading-size', size);
@@ -1422,6 +1424,9 @@ document.querySelectorAll('.accordion').forEach(btn => btn.setAttribute('aria-ex
             btn.classList.toggle('is-active', active);
             btn.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
+        const idx = SIZES.indexOf(size);
+        if (fontDecBtn) fontDecBtn.disabled = idx <= 0;
+        if (fontIncBtn) fontIncBtn.disabled = idx >= SIZES.length - 1;
     };
     let savedSize = 'md';
     try { savedSize = localStorage.getItem('studyReadingSize') || 'md'; } catch (e) {}
@@ -1434,6 +1439,17 @@ document.querySelectorAll('.accordion').forEach(btn => btn.setAttribute('aria-ex
         try { localStorage.setItem('studyReadingSize', size); } catch (err) {}
         applyReadingSize(size);
     });
+
+    // أزرار التكبير/التصغير في شريط التنقل: خطوة واحدة في SIZES
+    const stepReadingSize = (delta) => {
+        const current = document.documentElement.getAttribute('data-reading-size') || 'md';
+        const idx = Math.min(SIZES.length - 1, Math.max(0, SIZES.indexOf(current) + delta));
+        const size = SIZES[idx];
+        try { localStorage.setItem('studyReadingSize', size); } catch (err) {}
+        applyReadingSize(size);
+    };
+    if (fontDecBtn) fontDecBtn.addEventListener('click', () => stepReadingSize(-1));
+    if (fontIncBtn) fontIncBtn.addEventListener('click', () => stepReadingSize(1));
 
     // --- Active TOC (scrollspy) for study pages ---
     const updateTOC = () => {
@@ -1486,4 +1502,44 @@ document.querySelectorAll('.accordion').forEach(btn => btn.setAttribute('aria-ex
     });
 
     updateTOC();
+})();
+
+// 7. Site theme (الوضع الليلي) — يُطبَّق فعلياً في <head> قبل رسم الصفحة
+(function initTheme() {
+    const btn = document.getElementById('theme-toggle');
+    const root = document.documentElement;
+
+    function applyTheme(theme) {
+        const dark = theme === 'dark';
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+        if (btn) {
+            btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+            btn.setAttribute('aria-label', dark ? 'الوضع النهاري' : 'الوضع الليلي');
+            btn.title = dark ? 'الوضع النهاري' : 'الوضع الليلي';
+            btn.innerHTML = `<i class="fas ${dark ? 'fa-sun' : 'fa-moon'}" aria-hidden="true"></i>`;
+        }
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', dark ? '#121713' : '#08731f');
+    }
+
+    const current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    applyTheme(current);
+
+    if (btn) {
+        btn.addEventListener('click', () => {
+            const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            applyTheme(next);
+            try { localStorage.setItem('siteTheme', next); } catch (e) {}
+        });
+    }
+
+    // اتباع نظام الجهاز ما لم يختر الزائر مظهراً بنفسه
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onSystemChange = (e) => {
+        let saved = null;
+        try { saved = localStorage.getItem('siteTheme'); } catch (err) {}
+        if (saved !== 'dark' && saved !== 'light') applyTheme(e.matches ? 'dark' : 'light');
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onSystemChange);
+    else if (mq.addListener) mq.addListener(onSystemChange);
 })();
