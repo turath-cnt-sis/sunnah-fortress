@@ -1277,9 +1277,42 @@ window.filterByCat = function(catId) {
     }, 150);
 };
 
-window.toggleCard = function(el) {
-    el.classList.toggle('collapsed');
+// فتح تعريف المفهوم في النافذة المنبثقة نفسها المستخدمة لعرض «الرد العلمي الكامل»
+window.openConcept = function(cardEl) {
+    const modal = document.getElementById("doubt-modal");
+    const modalBody = document.getElementById("modal-body");
+    if (!modal || !modalBody || !cardEl) return;
+    const full = cardEl.querySelector('.full-content');
+    const titleEl = cardEl.querySelector('h3');
+    const iconEl = cardEl.querySelector('.concept-icon');
+    const iconStyle = iconEl ? (iconEl.getAttribute('style') || '') : '';
+    const iconHtml = iconEl ? iconEl.innerHTML : '';
+    modalBody.innerHTML = `
+        <div class="article-header concept-modal-header">
+            ${iconEl ? `<span class="concept-modal-icon" style="${iconStyle}" aria-hidden="true">${iconHtml}</span>` : ''}
+            <h2>${titleEl ? titleEl.textContent : ''}</h2>
+        </div>
+        <div class="article-content concept-modal-content">
+            ${full ? full.innerHTML : ''}
+        </div>
+    `;
+    modal.style.display = "flex";
+    document.body.style.overflow = "hidden";
+    const content = modal.querySelector('.modal-content');
+    if (content) content.scrollTop = 0;
+    const closeBtn = modal.querySelector('.close-modal');
+    if (closeBtn) closeBtn.focus();
 };
+
+// فتح بطاقة مفهوم بلوحة المفاتيح (Enter / مسافة)
+document.addEventListener('keydown', (e) => {
+    const card = e.target && e.target.closest ? e.target.closest('.concept-card') : null;
+    if (!card) return;
+    if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        window.openConcept(card);
+    }
+});
 
 window.openDoubt = function(id) {
     const doubt = appData.doubts.find(d => d.id === id);
@@ -1330,14 +1363,22 @@ document.addEventListener("DOMContentLoaded", () => {
         searchInput.onkeypress = (e) => { if (e.key === 'Enter') handleSearch(); };
     }
 
-    // 3. Modal Close
+    // 3. Modal Close (زر الإغلاق × ، النقر خارج النافذة، أو مفتاح Escape)
+    const doubtModal = document.getElementById("doubt-modal");
     const closeModal = document.querySelector(".close-modal");
-    if (closeModal) {
-        closeModal.onclick = () => {
-            document.getElementById("doubt-modal").style.display = "none";
-            document.body.style.overflow = "auto";
-        };
+    const closeAnyModal = () => {
+        if (doubtModal) doubtModal.style.display = "none";
+        document.body.style.overflow = "auto";
+    };
+    if (closeModal) closeModal.onclick = closeAnyModal;
+    if (doubtModal) {
+        doubtModal.addEventListener('click', (e) => {
+            if (e.target === doubtModal) closeAnyModal();
+        });
     }
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && doubtModal && doubtModal.style.display === "flex") closeAnyModal();
+    });
 
     // 4. Check initial hash
     const initialHash = window.location.hash.substring(1);

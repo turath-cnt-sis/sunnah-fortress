@@ -342,19 +342,8 @@ h1, h2, h3, h4 { font-family: 'Tajawal', 'Amiri', serif; font-weight: 700; }
     display: none;
     margin-top: 15px;
 }
-.concept-card.collapsed .preview-text {
-    display: block;
-}
-.concept-card:not(.collapsed) .preview-text {
-    display: none;
-}
-.concept-card:not(.collapsed) .full-content {
-    display: block;
-}
-.concept-card .expand-indicator {
-    color: var(--primary);
-    cursor: pointer;
-    font-weight: 600;
+.concept-card .preview-text {
+    text-align: justify;
 }
 .concept-card .toggle-icon {
     font-size: 0.7rem;
@@ -372,11 +361,8 @@ h1, h2, h3, h4 { font-family: 'Tajawal', 'Amiri', serif; font-weight: 700; }
     margin-top: auto;
     cursor: pointer;
 }
-.concept-card.collapsed .expand-hint {
+.concept-card .expand-hint {
     display: block;
-}
-.concept-card:not(.collapsed) .expand-hint {
-    display: none;
 }
 .refs-list {
     list-style: none;
@@ -1719,6 +1705,19 @@ mark {
     color: var(--ink-soft, var(--text-light));
 }
 
+/* محتوى المفاهيم داخل النافذة المنبثقة: فقرات مضبوطة (justified) */
+.concept-modal-header { display: flex; align-items: center; gap: 12px; }
+.concept-modal-icon {
+    width: 52px; height: 52px; flex: 0 0 52px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 1.3rem;
+}
+.concept-modal-content p,
+.concept-modal-content li,
+.concept-modal-content blockquote { text-align: justify; }
+.concept-modal-content blockquote { font-style: normal; }
+
 /* Footer */
 footer { background: #212b36; color: #fff; padding: 60px 0 0; }
 .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1.5fr; gap: 60px; margin-bottom: 40px; }
@@ -1962,15 +1961,22 @@ footer :focus-visible { outline-color: var(--focus-ring-light); }
     }
     
     /* Modal */
+    .modal { padding: 12px; }
     .modal-content { 
-        margin: 10% auto;
-        padding: 30px;
-        width: 90%;
+        margin: 0;
+        padding: 34px 18px 24px;
+        width: 100%;
+        max-width: none;
+        max-height: calc(100dvh - 24px);
     }
     .close-modal { 
-        left: 10px; 
-        top: 10px;
+        left: 12px; 
+        top: 12px;
+        width: 44px;
+        height: 44px;
     }
+    .article-header { padding-left: 52px; }
+    .concept-modal-content { font-size: 1.02rem; line-height: 1.9; }
     
     /* Tabs */
     .tabs-header { gap: 5px; }
@@ -2161,17 +2167,23 @@ footer :focus-visible { outline-color: var(--focus-ring-light); }
     }
     
     /* Modal */
+    .modal { padding: 8px; }
     .modal-content { 
-        margin: 20% auto;
-        padding: 20px;
-        width: 95%;
+        margin: 0;
+        padding: 30px 14px 18px;
+        width: 100%;
         max-width: none;
+        max-height: calc(100dvh - 16px);
     }
     .close-modal { 
         font-size: 1.5rem;
         left: 8px;
         top: 8px;
+        width: 44px;
+        height: 44px;
     }
+    .concept-modal-content { font-size: .98rem; line-height: 1.85; }
+    .concept-modal-icon { width: 44px; height: 44px; flex-basis: 44px; font-size: 1.1rem; }
     
     /* Tabs */
     .tabs-header { 
