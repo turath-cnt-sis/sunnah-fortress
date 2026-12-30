@@ -53,9 +53,27 @@ h1, h2, h3, h4 { font-family: 'Tajawal', 'Amiri', serif; font-weight: 700; }
 
 /* Header */
 .main-header {
-    background: linear-gradient(180deg, #ffffff 0%, #fbfcfb 100%);
+    background: rgba(255, 255, 255, 0.85);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
     padding: 16px 0;
-    border-bottom: 1px solid var(--line, #e6e3da);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+.header-grid {
+    gap: 24px;
+}
+.logo-area { gap: 12px; min-width: 0; }
+.logo-placeholder { width: 80px; height: 80px; border-radius: 12px; }
+.site-titles h1, .site-logo {
+    font-size: clamp(2rem, 2.8vw, 3rem);
+    color: var(--primary-dark);
+    line-height: 1.15;
+    letter-spacing: 0;
+}
+.site-titles p {
+    font-size: .85rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 4px;
 }
 .header-grid {
     display: grid;
@@ -82,16 +100,18 @@ h1, h2, h3, h4 { font-family: 'Tajawal', 'Amiri', serif; font-weight: 700; }
 .search-box {
     display: flex;
     align-items: stretch;
-    background: #fff;
-    border: 1.5px solid var(--border);
-    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.6);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, .03);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     transition: border-color .2s ease, box-shadow .2s ease;
 }
 .search-box:focus-within {
     border-color: var(--primary);
-    box-shadow: 0 0 0 4px rgba(8, 115, 31, .12);
+    box-shadow: 0 0 0 4px rgba(8, 115, 31, .08);
 }
 .search-box input {
     border: none;
@@ -103,16 +123,16 @@ h1, h2, h3, h4 { font-family: 'Tajawal', 'Amiri', serif; font-weight: 700; }
     outline: none;
     flex-grow: 1;
     background: transparent;
-    color: var(--ink, #1f2a24);
+    color: rgba(255, 255, 255, 0.87);
     font-family: var(--font-ui);
     font-size: .98rem;
 }
-.search-box input::placeholder { color: #6b7770; opacity: 1; }
+.search-box input::placeholder { color: rgba(255, 255, 255, 0.5); opacity: 1; }
 .search-box input:focus-visible, .search-box button:focus-visible { outline: none; }
 .search-box input::-webkit-search-cancel-button { cursor: pointer; }
 .search-box button {
-    background: var(--primary);
-    color: #fff;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.7);
     border: none;
     padding: 0;
     width: 52px;
@@ -121,51 +141,78 @@ h1, h2, h3, h4 { font-family: 'Tajawal', 'Amiri', serif; font-weight: 700; }
     place-items: center;
     font-size: 1.05rem;
     cursor: pointer;
-    transition: background .2s ease;
+    transition: color .2s ease;
 }
-.search-box button:hover { background: var(--primary-dark); }
+.search-box button:hover { color: var(--primary); }
+.search-box button:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
 
 /* Navigation */
 .sticky-nav {
-    background: rgba(255, 255, 255, .96);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-    border-bottom: 3px solid var(--primary);
+    background: rgba(255, 255, 255, 0.85);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
     position: sticky;
     top: 0;
     z-index: 1000;
-    box-shadow: var(--shadow);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 .nav-links { display: flex; list-style: none; }
 .nav-links li a {
     position: relative;
     display: block;
-    padding: 14px 22px;
-    color: var(--text);
+    padding: 12px 18px;
+    color: rgba(255, 255, 255, 0.87);
     text-decoration: none;
     font-weight: 600;
-    transition: background .2s ease, color .2s ease;
+    font-size: 0.92rem;
+    transition: color 0.2s ease, background 0.2s ease;
     white-space: nowrap;
+    border-radius: 14px;
+    margin: 4px 2px;
 }
 .nav-links li a::after {
     content: '';
     position: absolute;
-    right: 18px;
-    left: 18px;
+    right: 10px;
+    left: 10px;
     bottom: 0;
-    height: 3px;
-    border-radius: 3px 3px 0 0;
+    height: 2px;
+    border-radius: 2px 2px 0 0;
     background: transparent;
-    transition: background .2s ease;
+    transition: background 0.2s ease;
 }
-.nav-links li a:hover { color: var(--primary-dark); background: var(--primary-soft); }
+.nav-links li a:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+}
 .nav-links li a:hover::after,
 .nav-links li a.active::after,
 .nav-links li a:focus-visible::after { background: var(--gold); }
-.nav-links li a.active { color: var(--primary-dark); }
-.nav-links li a:focus-visible { outline-offset: -3px; }
-.nav-links .special-link { background: var(--gold); color: var(--gold-ink) !important; font-weight: 700; }
-.nav-links .special-link:hover { background: #d3b271; color: var(--gold-ink) !important; }
+.nav-links li a.active {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+.nav-links li a:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    background: rgba(255, 255, 255, 0.15);
+}
+.nav-links .special-link {
+    background: rgba(255, 215, 0, 0.2);
+    color: #ffd700 !important;
+    font-weight: 700;
+    border: 1px solid rgba(255, 215, 0, 0.4);
+}
+.nav-links .special-link:hover {
+    background: rgba(255, 215, 0, 0.3);
+    color: #fff !important;
+}
 .nav-links .special-link:hover::after,
 .nav-links .special-link.active::after { background: transparent; }
 
@@ -198,66 +245,80 @@ h1, h2, h3, h4 { font-family: 'Tajawal', 'Amiri', serif; font-weight: 700; }
 
 /* Concepts Section */
 .concepts-section {
-    background: #f9fafb;
-    padding: 80px 0;
-    border-top: 1px solid var(--border);
+    padding: 60px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
 }
 .concepts-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
+    gap: 24px;
 }
 .concept-card {
-    background: #fff;
-    border-radius: 12px;
-    padding: 30px;
-    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.6);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
     transition: all 0.3s ease;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 .concept-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
-    border-color: var(--gold);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.7);
+}
+.concept-card:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
 }
 .concept-icon {
-    width: 70px;
-    height: 70px;
+    width: 56px;
+    height: 56px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
+    flex-shrink: 0;
 }
 .concept-icon i {
-    font-size: 1.8rem;
+    font-size: 1.5rem;
     color: #fff;
 }
 .concept-card h3 {
-    font-size: 1.3rem;
+    font-size: 1.15rem;
     color: var(--text);
-    margin-bottom: 15px;
+    margin-bottom: 12px;
+    flex-shrink: 0;
 }
 .concept-card > p {
-    font-size: 0.95rem;
-    color: var(--text-light);
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.55);
     margin-bottom: 20px;
-    line-height: 1.6;
+    line-height: 1.5;
+    flex-shrink: 0;
 }
 .concept-card ul {
     list-style: none;
     padding: 0;
 }
 .concept-card ul li {
-    padding: 10px 0;
-    border-bottom: 1px solid #f0f0f0;
-    font-size: 0.9rem;
-    color: var(--text);
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.45);
 }
 .concept-card ul li:last-child {
     border-bottom: none;
 }
 .concept-card ul li strong {
-    color: var(--primary);
+    color: #ffd700;
 }
 .concept-section {
     margin-bottom: 18px;
