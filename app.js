@@ -121,12 +121,34 @@ const MediaHub = {
     activeVideoId: null,
     _tabApplied: false,
 
+    // تطبيع بيانات المرئيات: استخراج معرّف يوتيوب من الرابط عند غياب الحقل id
+    getVideos() {
+        const raw = (typeof appData !== 'undefined' && Array.isArray(appData.videos)) ? appData.videos : [];
+        return raw.map(v => {
+            if (!v || typeof v !== 'object') return null;
+            let id = v.id || '';
+            if (!id && v.url) {
+                const m = String(v.url).match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{6,})/);
+                if (m) id = m[1];
+            }
+            if (!id) return null;
+            return {
+                ...v,
+                id,
+                title: v.title || 'فيديو',
+                speaker: v.speaker || v.channel || '',
+                topic: v.topic || '',
+                url: v.url || `https://www.youtube.com/watch?v=${id}`
+            };
+        }).filter(Boolean);
+    },
+
     init() {
         const hub = document.getElementById('media-hub');
         if (!hub) return;
-        const videos = Array.isArray(appData.videos) ? appData.videos : [];
-        const playlists = Array.isArray(appData.playlists) ? appData.playlists : [];
-        const podcasts = Array.isArray(appData.podcasts) ? appData.podcasts : [];
+        const videos = this.getVideos();
+        const playlists = (typeof appData !== 'undefined' && Array.isArray(appData.playlists)) ? appData.playlists : [];
+        const podcasts = (typeof appData !== 'undefined' && Array.isArray(appData.podcasts)) ? appData.podcasts : [];
         this.activeVideoId = videos.length ? videos[0].id : null;
 
         const videosPanel = document.getElementById('mpanel-videos');
@@ -180,7 +202,7 @@ const MediaHub = {
     },
 
     updateFeature() {
-        const videos = Array.isArray(appData.videos) ? appData.videos : [];
+        const videos = this.getVideos();
         const video = videos.find(v => v.id === this.activeVideoId) || videos[0];
         const stage = document.getElementById('video-stage');
         if (!video || !stage) return;
@@ -206,7 +228,7 @@ const MediaHub = {
     renderVideoGrid() {
         const grid = document.getElementById('video-grid');
         if (!grid) return;
-        const videos = Array.isArray(appData.videos) ? appData.videos : [];
+        const videos = this.getVideos();
         const filters = document.getElementById('video-filters');
         const topics = [...new Set(videos.map(v => v.topic).filter(Boolean))];
         if (this.activeTopic !== 'all' && !topics.includes(this.activeTopic)) this.activeTopic = 'all';
@@ -330,7 +352,7 @@ const MediaHub = {
     },
 
     selectVideo(videoId) {
-        const videos = Array.isArray(appData.videos) ? appData.videos : [];
+        const videos = this.getVideos();
         const video = videos.find(v => v.id === videoId);
         if (!video) return;
         this.activeVideoId = video.id;
@@ -363,7 +385,7 @@ const MediaHub = {
             const playBtn = e.target.closest('[data-play-video]');
             if (playBtn) {
                 const stage = document.getElementById('video-stage');
-                const video = (appData.videos || []).find(v => v.id === this.activeVideoId);
+                const video = this.getVideos().find(v => v.id === this.activeVideoId);
                 if (stage && video) stage.innerHTML = this.iframeMarkup(video.id, video.title);
                 return;
             }
@@ -1130,13 +1152,19 @@ const QuranPlayer = {
 // 3. Content Rendering
 const Renderer = {
     init() {
-        this.renderCategories();
-        this.renderDoubts();
-        this.renderLibraryPreview();
-        this.renderFullLibrary();
-        MediaHub.init();
-        PrayerTimes.init();
-        QuranPlayer.init();
+        // عزل تهيئة كل قسم: فشل أي قسم لا يمنع ظهور بقية الأقسام (خاصة المرئيات)
+        const steps = [
+            () => this.renderCategories(),
+            () => this.renderDoubts(),
+            () => this.renderLibraryPreview(),
+            () => this.renderFullLibrary(),
+            () => MediaHub.init(),
+            () => PrayerTimes.init(),
+            () => QuranPlayer.init()
+        ];
+        steps.forEach(step => {
+            try { step(); } catch (e) { console.error('[Renderer] init step failed:', e); }
+        });
     },
 
     renderCategories() {
