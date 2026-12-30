@@ -3336,6 +3336,8 @@ html[data-theme="dark"] {
     --gold-border: #4a3d22;
     --highlight: #3a3312;
     --neutral-soft: #1a222b;
+    --neutral: #a7bccb;
+    --claim: #f19494;
     --claim-soft: #2a1717;
     --claim-border: #5a2e2e;
     --focus-ring: #d8b96a;
@@ -3392,3 +3394,16 @@ html[data-theme="dark"] .concept-section ul li,
 html[data-theme="dark"] .concept-card ul li { border-bottom-color: #26312a; }
 html[data-theme="dark"] .concept-section { border-bottom-color: #2e3a32; }
 html[data-theme="dark"] .modal { background: rgba(0, 0, 0, .78); }
+/* معالجات لمواضع باهتة ظهرت في اللقطات: خلفيات مدمجة/صلبة ونصوص داكنة ثابتة */
+html[data-theme="dark"] .scholarly-card { background: #171e19 !important; }
+html[data-theme="dark"] .side-item,
+html[data-theme="dark"] .search-meta,
+html[data-theme="dark"] .prayer-row { background: #171e19; border-color: #2e3a32; }
+html[data-theme="dark"] .prayer-row.is-sunrise { background: #221c10; border-color: #4a3d22; }
+html[data-theme="dark"] .media-tab { color: #b9c6bb; }
+html[data-theme="dark"] .video-filter { color: var(--ink-soft); }
+html[data-theme="dark"] .expand-hint { color: #7fd29b; }
+html[data-theme="dark"] .branch-claim { color: #f3b8b8; }
+html[data-theme="dark"] .branch-refute { color: #b9e4c6; }
+html[data-theme="dark"] .ssite-table th,
+html[data-theme="dark"] .table-wrap th { background: #1e2a21; color: var(--ink); }
