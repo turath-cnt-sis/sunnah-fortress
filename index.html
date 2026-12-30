@@ -22,7 +22,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&family=Scheherazade+New:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="styles.css?v=7">
+    <link rel="stylesheet" href="styles.css?v=8">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     
     <!-- Google Analytics -->
@@ -39,6 +39,17 @@
     <div class="top-bar">
         <div class="container flex-between">
             <span>منصة حصن السنة العلمية - إشراف الأستاذ: رؤوف صاولة</span>
+            <div class="site-tools" role="group" aria-label="أدوات العرض: حجم الخط والمظهر">
+                <button type="button" id="font-decrease" class="site-tool-btn" aria-label="تصغير حجم الخط" title="تصغير حجم الخط">
+                    <i class="fas fa-font" aria-hidden="true"></i><span class="tool-badge" aria-hidden="true">−</span>
+                </button>
+                <button type="button" id="font-increase" class="site-tool-btn" aria-label="تكبير حجم الخط" title="تكبير حجم الخط">
+                    <i class="fas fa-font" aria-hidden="true"></i><span class="tool-badge" aria-hidden="true">+</span>
+                </button>
+                <button type="button" id="theme-toggle" class="site-tool-btn" aria-label="الوضع الليلي" aria-pressed="false" title="الوضع الليلي">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
+                </button>
+            </div>
         </div>
     </div>
 
@@ -72,17 +83,6 @@
                 <li><a href="#bahith" onclick="showPage('bahith'); return false;">أدوات البحث</a></li>
                 <li><a href="#offer" onclick="showPage('offer'); return false;" class="special-link">احصل على الهدية</a></li>
             </ul>
-            <div class="site-tools" role="group" aria-label="أدوات العرض: حجم الخط والمظهر">
-                <button type="button" id="font-decrease" class="site-tool-btn" aria-label="تصغير حجم الخط" title="تصغير حجم الخط">
-                    <i class="fas fa-font" aria-hidden="true"></i><span class="tool-badge" aria-hidden="true">−</span>
-                </button>
-                <button type="button" id="font-increase" class="site-tool-btn" aria-label="تكبير حجم الخط" title="تكبير حجم الخط">
-                    <i class="fas fa-font" aria-hidden="true"></i><span class="tool-badge" aria-hidden="true">+</span>
-                </button>
-                <button type="button" id="theme-toggle" class="site-tool-btn" aria-label="الوضع الليلي" aria-pressed="false" title="الوضع الليلي">
-                    <i class="fas fa-moon" aria-hidden="true"></i>
-                </button>
-            </div>
         </div>
     </nav>
 

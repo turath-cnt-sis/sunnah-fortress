@@ -169,10 +169,14 @@ h1, h2, h3, h4 { font-family: 'Tajawal', 'Amiri', serif; font-weight: 700; }
 .nav-links .special-link:hover::after,
 .nav-links .special-link.active::after { background: transparent; }
 
-/* أدوات العرض في شريط التنقل: حجم الخط والمظهر */
-.sticky-nav .container { display: flex; align-items: center; gap: 12px; }
-.sticky-nav .nav-links { flex: 1 1 auto; min-width: 0; }
+/* أدوات العرض في أعلى الصفحة (الشريط العلوي): حجم الخط والمظهر */
+.top-bar .container { gap: 12px; }
+.top-bar .container > span { min-width: 0; }
 .site-tools { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+@media (max-width: 480px) {
+    .site-tool-btn { width: 36px; height: 36px; }
+    .top-bar .container > span { font-size: .82rem; line-height: 1.5; }
+}
 .site-tool-btn {
     position: relative;
     width: 40px; height: 40px;
