@@ -818,7 +818,30 @@
     </div>
   </section>
 
-  <!-- ============ ABOUT ============ -->
+  <!-- ============ MEDIA LIBRARY ============ -->
+  <section class="section media-hub" id="media-hub">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">المكتبة المرئية</span>
+        <h2>مرئيات وبودكواتس مختارة</h2>
+        <p>فيديوهات ومحاضرات وبودكاست خدمة للحديث النبوي</p>
+      </div>
+
+      <div class="media-tabs">
+        <button type="button" class="media-tab is-active" role="tab" id="mtab-videos" aria-selected="true" aria-controls="mpanel-videos" data-media-panel="videos">المرئيات المختارة</button>
+        <button type="button" class="media-tab" role="tab" id="mtab-playlists" aria-selected="false" aria-controls="mpanel-playlists" data-media-panel="playlists">قوائم التشغيل</button>
+        <button type="button" class="media-tab" role="tab" id="mtab-podcasts" aria-selected="false" aria-controls="mpanel-podcasts" data-media-panel="podcasts">البودكاست والصوتيات</button>
+      </div>
+
+      <div class="media-panels">
+        <div class="media-panel" role="tabpanel" id="mpanel-videos" aria-labelledby="mtab-videos" data-media-panel="videos"></div>
+        <div class="media-panel" role="tabpanel" id="mpanel-playlists" aria-labelledby="mtab-playlists" data-media-panel="playlists" hidden></div>
+        <div class="media-panel" role="tabpanel" id="mpanel-podcasts" aria-labelledby="mtab-podcasts" data-media-panel="podcasts" hidden></div>
+      </div>
+    </div>
+  </section>
+
+<!-- ============ ABOUT ============ -->
   <section class="section about" id="about">
     <div class="wrap about-inner">
       <figure class="quote-card reveal">
@@ -934,6 +957,7 @@
   </div>
 </div>
 
+<script src="../data.js"></script>
 <script src="app.js" defer></script>
 </body>
 </html>

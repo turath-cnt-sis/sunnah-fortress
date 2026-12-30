@@ -322,4 +322,72 @@
       }
     });
   }
+
+  /* ---------- media library initialization ---------- */
+  function initMediaLibrary() {
+    var hub = document.getElementById('media-hub');
+    if (!hub) return;
+
+    var videos = (typeof appData !== 'undefined' && Array.isArray(appData.videos))
+      ? appData.videos : [];
+    var playlists = (typeof appData !== 'undefined' && Array.isArray(appData.playlists))
+      ? appData.playlists : [];
+    var podcasts = (typeof appData !== 'undefined' && Array.isArray(appData.podcasts))
+      ? appData.podcasts : [];
+
+    // Populate videos panel
+    var videosPanel = document.getElementById('mpanel-videos');
+    if (videosPanel) {
+      if (videos.length) {
+        videosPanel.innerHTML = '<h3>مرئيات مختارة</h3>' +
+          videos.map(function (v) {
+            return '<a class="video-item" href="' + (v.url || '#') + '" target="_blank" rel="noopener">' +
+              '<div class="video-title">' + (v.title || 'عنوان') + '</div>' +
+              '<div class="video-meta">' + (v.speaker || '') + ' · ' + (v.duration || '') + '</div>' +
+            '</a>';
+          }).join('');
+      } else {
+        videosPanel.innerHTML = '<p class="media-empty">لا توجد مرئيات مختارة بعد.</p>';
+      }
+    }
+
+    // Populate playlists panel
+    var playlistsPanel = document.getElementById('mpanel-playlists');
+    if (playlistsPanel) {
+      if (playlists.length) {
+        playlistsPanel.innerHTML = '<h3>قوائم تشغيل</h3>' +
+          playlists.map(function (p) {
+            return '<a class="playlist-item" href="' + (p.playlistUrl || '#') + '" target="_blank" rel="noopener">' +
+              '<div class="playlist-title">' + (p.title || 'عنوان') + '</div>' +
+              '<div class="playlist-meta">' + (p.countLabel || '') + '</div>' +
+            '</a>';
+          }).join('');
+      } else {
+        playlistsPanel.innerHTML = '<p class="media-empty">لا توجد قوائم تشغيل.</p>';
+      }
+    }
+
+    // Populate podcasts panel
+    var podcastsPanel = document.getElementById('mpanel-podcasts');
+    if (podcastsPanel) {
+      if (podcasts.length) {
+        podcastsPanel.innerHTML = '<h3>بودكاست وصوتيات</h3>' +
+          podcasts.map(function (p) {
+            return '<a class="podcast-item" href="' + (p.url || '#') + '" target="_blank" rel="noopener">' +
+              '<div class="podcast-title">' + (p.title || 'عنوان') + '</div>' +
+              '<div class="podcast-meta">' + (p.scholar || '') + '</div>' +
+            '</a>';
+          }).join('');
+      } else {
+        podcastsPanel.innerHTML = '<p class="media-empty">القريب إن شاء الله.</p>';
+      }
+    }
+  }
+
+  // Initialize media library when data.js is loaded
+  if (typeof appData !== 'undefined') {
+    initMediaLibrary();
+  } else {
+    window.addEventListener('load', initMediaLibrary);
+  }
 })();
