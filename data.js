@@ -59,15 +59,15 @@ const appData = {
             url: "https://www.youtube.com/watch?v=GK4EfMBzlkI"
         },
         {
-            id: "XbLgNUW_62E",
-            title: "حوار مع الدكتور سامي عامري عن مقارنة الأديان",
-            speaker: "د. سامي العامري",
-            channel: "السبيل al-sabeel",
+            id: "SjTsMebs_v8",
+            title: "تاريخ التشكيك في الأحاديث وكيف نفهم الأحاديث المتعارضة؟",
+            speaker: "د. محمد زريوح",
+            channel: "بسط بودكاست",
             topic: "الاستشراق",
-            duration: "23:28",
-            views: 62628,
-            likes: 4609,
-            url: "https://www.youtube.com/watch?v=XbLgNUW_62E"
+            duration: "2:13:22",
+            views: 69,780,
+            likes: 1600,
+            url: "https://www.youtube.com/watch?v=SjTsMebs_v8"
         },
         {
             id: "R7Ymfjp95Dk",
@@ -79,6 +79,17 @@ const appData = {
             views: 3200,
             likes: 197,
             url: "https://www.youtube.com/watch?v=R7Ymfjp95Dk"
+        },
+        {
+            id: "gGGD0eL9GFg&t=2s",
+            title: "تدوين السنة بين جهود المحدثين وتشكيك المستشرقين",
+            speaker: "د. عمر المقبل",
+            channel: "ندوة الشيخ عبد الله العقيل رحمه الله",
+            topic: "الاستشراق",
+            duration: "55:49",
+            views: 8666,
+            likes: 0,
+            url: "https://www.youtube.com/watch?v=gGGD0eL9GFg&t=2s"
         }
     ],
     // قوائم التشغيل — الفيديو الافتتاحي لكل قائمة معروض في الواجهة
