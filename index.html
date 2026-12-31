@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&family=Scheherazade+New:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="styles.css?v=8">
+    <link rel="stylesheet" href="styles.css?v=9">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     
     <!-- Google Analytics -->
@@ -1300,9 +1300,17 @@
         </div>
     </div>
 
+    <!-- Modal for Whole-Site Search Results -->
+    <div id="search-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+        <div class="modal-content">
+            <span class="close-modal" tabindex="0" role="button" aria-label="إغلاق نتائج البحث">&times;</span>
+            <div id="search-results-body"></div>
+        </div>
+    </div>
+
     <script src="data.js?v=3"></script>
     <script src="newsletter-config.js?v=2"></script>
     <script src="newsletter-handler.js?v=2"></script>
-    <script src="app.js?v=5"></script>
+    <script src="app.js?v=6"></script>
 </body>
 </html>

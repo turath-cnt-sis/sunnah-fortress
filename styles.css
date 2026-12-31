@@ -1748,6 +1748,43 @@ mark {
 .concept-modal-content blockquote { text-align: justify; }
 .concept-modal-content blockquote { font-style: normal; }
 
+/* نتائج بحث الموقع كله */
+.search-count { font-family: var(--font-ui); font-size: .9rem; color: var(--ink-soft, var(--text-light)); margin-bottom: .8rem; }
+.search-empty { text-align: center; color: var(--ink-soft, var(--text-light)); padding: 1.5rem 0; }
+.search-results { display: flex; flex-direction: column; gap: .6rem; }
+.search-result-item {
+    display: flex; flex-direction: column; align-items: flex-start; gap: .3rem;
+    width: 100%; text-align: right; cursor: pointer;
+    background: var(--paper-warm, #faf9f5);
+    border: 1px solid var(--line, var(--border));
+    border-right: 3px solid var(--gold);
+    border-radius: 10px;
+    padding: .7rem .9rem;
+    font-family: var(--font-ui);
+    color: var(--ink, var(--text));
+    transition: border-color .2s ease, background .2s ease;
+}
+.search-result-item:hover { border-color: var(--primary-border, var(--border)); background: var(--primary-soft, #eef6ef); }
+.sr-tag {
+    display: inline-block;
+    font-size: .72rem; font-weight: 700; line-height: 1.6;
+    padding: .05rem .6rem; border-radius: 999px;
+    border: 1px solid var(--line, var(--border));
+    background: var(--surface, #fff);
+    color: var(--ink-soft, var(--text-light));
+}
+.sr-doubt { background: var(--claim-soft, #fdf2f2); color: var(--claim, #a82b2b); border-color: var(--claim-border, #e8c7c7); }
+.sr-book { background: var(--gold-light, #fdf9e9); color: var(--gold-dark, #8a6a2b); border-color: var(--gold-border, #e6d7b5); }
+.sr-video, .sr-playlist, .sr-podcast { background: var(--primary-soft, #eef6ef); color: var(--primary-dark, var(--primary)); border-color: var(--primary-border, #cfe3d3); }
+.sr-concept { background: var(--gold-light, #fdf9e9); color: var(--gold-dark, #8a6a2b); border-color: var(--gold-border, #e6d7b5); }
+.sr-study, .sr-tool { background: var(--neutral-soft, #f1f4f6); color: var(--neutral, #52606b); }
+.sr-title { font-weight: 800; font-size: 1rem; line-height: 1.6; }
+.sr-snippet {
+    font-size: .88rem; line-height: 1.8;
+    color: var(--ink-soft, var(--text-light));
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+
 /* Footer */
 footer { background: #212b36; color: #fff; padding: 60px 0 0; }
 .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1.5fr; gap: 60px; margin-bottom: 40px; }

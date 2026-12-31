@@ -418,6 +418,20 @@ const MediaHub = {
     }
 };
 
+// تنقّل نتائج البحث إلى المرئيات/قوائم التشغيل داخل المكتبة
+window.__goToVideo = function(videoId) {
+    showPage('library');
+    setTimeout(() => { try { MediaHub.selectVideo(videoId); } catch (e) {} }, 200);
+};
+window.__goToPlaylists = function() {
+    showPage('library');
+    setTimeout(() => {
+        try { MediaHub.setTab('playlists'); } catch (e) {}
+        const hub = document.getElementById('media-hub');
+        if (hub) hub.scrollIntoView({ block: 'start' });
+    }, 200);
+};
+
 // 2.c Worship helpers + Prayer Times (مواقيت الصلاة) + Quran Player (الاستماع للقرآن)
 const AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 
@@ -1343,6 +1357,185 @@ window.openDoubt = function(id) {
     }
 };
 
+// 4.b Whole-site search (بحث في الموقع كله: الشبهات، الكتب، المرئيات، المفاهيم، الدراسات، الأدوات)
+function normalizeArabicText(s) {
+    return String(s || '')
+        .toLowerCase()
+        .replace(/[ً-ٰٟـ]/g, '')
+        .replace(/[أإآٱ]/g, 'ا')
+        .replace(/ى/g, 'ي')
+        .replace(/ة/g, 'ه')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
+function searchSnippet(text, rawTerm) {
+    const t = String(text || '').replace(/\s+/g, ' ').trim();
+    const idx = normalizeArabicText(t).indexOf(normalizeArabicText(rawTerm));
+    if (idx < 0) return t.slice(0, 160);
+    const start = Math.max(0, idx - 45);
+    const end = Math.min(t.length, idx + 150);
+    return (start > 0 ? '… ' : '') + t.slice(start, end) + (end < t.length ? ' …' : '');
+}
+
+function collectSearchEntries() {
+    const entries = [];
+    const push = (type, title, text, action) => {
+        title = String(title || '').replace(/\s+/g, ' ').trim();
+        if (title) entries.push({ type, title, text: String(text || ''), action });
+    };
+    const scrollToEl = (el, delay) => setTimeout(() => { if (el) el.scrollIntoView({ block: 'start' }); }, delay || 200);
+
+    // الشبهات والردود
+    ((typeof appData !== 'undefined' && appData.doubts) || []).forEach(d => {
+        const cat = ((appData.categories || []).find(c => c.id === d.categoryId) || {});
+        push('رد على شبهة', d.title,
+            [d.analysis, (d.refutation || []).join(' '), (d.references || []).join(' '), cat.name || ''].join(' '),
+            () => { showPage('axes'); setTimeout(() => window.openDoubt(d.id), 150); });
+    });
+
+    // الكتب والدراسات
+    ((typeof appData !== 'undefined' && appData.library) || []).forEach(item => {
+        push('كتاب أو دراسة', item.title, [item.author || '', item.type || ''].join(' '),
+            () => { showPage('library'); scrollToEl(document.getElementById('library'), 250); });
+    });
+
+    // المرئيات المختارة
+    let videosList = [];
+    try { videosList = MediaHub.getVideos(); } catch (e) { videosList = (appData.videos || []); }
+    videosList.forEach(v => {
+        push('مرئيات', v.title, [v.speaker || '', v.channel || '', v.topic || '', v.duration || ''].join(' '),
+            () => window.__goToVideo(v.id));
+    });
+
+    // قوائم التشغيل
+    ((typeof appData !== 'undefined' && appData.playlists) || []).forEach(pl => {
+        const f = pl.featured || {};
+        push('قائمة تشغيل', pl.title, [pl.scholar || '', f.title || '', f.speaker || '', f.channel || ''].join(' '),
+            () => window.__goToPlaylists());
+    });
+
+    // البودكاست والصوتيات
+    ((typeof appData !== 'undefined' && appData.podcasts) || []).forEach(p => {
+        push('بودكاست', p.title, [p.speaker || p.scholar || '', p.desc || ''].join(' '),
+            () => window.__goToPlaylists());
+    });
+
+    // مفاهيم وتعريفات (من بطاقات الصفحة نفسها)
+    document.querySelectorAll('.concept-card').forEach(card => {
+        const h = card.querySelector('h3');
+        push('مفهوم وتعريف', h ? h.textContent : '', card.innerText || '',
+            () => { showPage('concepts'); setTimeout(() => window.openConcept(card), 180); });
+    });
+
+    // صفحات الدراسة: الأكورديونات وبطاقات القواعد والأقسام
+    document.querySelectorAll('.study-page .accordion').forEach(btn => {
+        const page = btn.closest('.study-page');
+        if (!page) return;
+        const pageId = page.id.replace(/-page$/, '');
+        const panel = btn.nextElementSibling;
+        push('دراسة', btn.textContent, panel ? panel.innerText : '',
+            () => {
+                showPage(pageId);
+                setTimeout(() => {
+                    btn.scrollIntoView({ block: 'start' });
+                    if (!btn.classList.contains('active')) btn.click();
+                }, 200);
+            });
+    });
+    document.querySelectorAll('.study-page .rule-card').forEach(card => {
+        const page = card.closest('.study-page');
+        if (!page) return;
+        const pageId = page.id.replace(/-page$/, '');
+        const t = card.querySelector('.rule-title');
+        push('دراسة', t ? t.textContent : '', card.innerText || '',
+            () => { showPage(pageId); scrollToEl(card, 250); });
+    });
+    document.querySelectorAll('.study-page .section[id]').forEach(sec => {
+        if (sec.querySelector('.accordion, .rule-card')) return; // تغطيها الإدخالات الأدق أعلاه
+        const page = sec.closest('.study-page');
+        if (!page) return;
+        const pageId = page.id.replace(/-page$/, '');
+        const h = sec.querySelector('.ist-h2, .ssite-section-title, h2');
+        push('دراسة', h ? h.textContent : '', sec.innerText || '',
+            () => { showPage(pageId); scrollToEl(sec, 250); });
+    });
+    // أقسام صفحة الحداثة بصيغة <section id="hd-…">
+    document.querySelectorAll('.study-page section[id]').forEach(sec => {
+        if (sec.closest('.section')) return; // داخل قسم استشراقي، يغطيه إدخال القسم الأب
+        const page = sec.closest('.study-page');
+        if (!page) return;
+        const pageId = page.id.replace(/-page$/, '');
+        const h = sec.querySelector('.ssite-section-title, .ist-h2, h2, h3');
+        push('دراسة', h ? h.textContent : '', sec.innerText || '',
+            () => { showPage(pageId); scrollToEl(sec, 250); });
+    });
+
+    // بطاقات أدوات البحث العلمي
+    document.querySelectorAll('.bahith-card').forEach(card => {
+        const h = card.querySelector('h3');
+        push('أداة بحث', h ? h.textContent : '', card.innerText || '',
+            () => { showPage('bahith'); scrollToEl(card, 300); });
+    });
+
+    return entries;
+}
+
+let currentSearchResults = [];
+const SEARCH_TAG_CLASSES = {
+    'رد على شبهة': 'sr-doubt',
+    'كتاب أو دراسة': 'sr-book',
+    'مرئيات': 'sr-video',
+    'قائمة تشغيل': 'sr-playlist',
+    'بودكاست': 'sr-podcast',
+    'مفهوم وتعريف': 'sr-concept',
+    'دراسة': 'sr-study',
+    'أداة بحث': 'sr-tool'
+};
+
+function openSiteSearch(rawTerm) {
+    const term = String(rawTerm || '').trim();
+    const q = normalizeArabicText(term);
+    if (!q) return;
+    const results = collectSearchEntries()
+        .filter(e => normalizeArabicText(e.title + ' ' + e.text).includes(q))
+        .slice(0, 40);
+    currentSearchResults = results;
+
+    const modal = document.getElementById('search-modal');
+    const body = document.getElementById('search-results-body');
+    if (!modal || !body) return;
+
+    const head = `<div class="article-header"><span>نتائج البحث في الموقع كله</span><h2 id="search-modal-title">نتائج البحث عن: «${escapeHtml(term)}»</h2></div>`;
+    if (!results.length) {
+        body.innerHTML = head + `<div class="article-content"><p class="search-empty">لا توجد نتائج مطابقة في الموقع. جرّب كلمة أخرى.</p></div>`;
+    } else {
+        body.innerHTML = head + `<p class="search-count">${results.length} نتيجة</p><div class="search-results">` +
+            results.map((r, i) => `
+                <button type="button" class="search-result-item" data-search-idx="${i}">
+                    <span class="sr-tag ${SEARCH_TAG_CLASSES[r.type] || 'sr-study'}">${escapeHtml(r.type)}</span>
+                    <span class="sr-title">${escapeHtml(r.title)}</span>
+                    <span class="sr-snippet">${escapeHtml(searchSnippet(r.text, term))}</span>
+                </button>`).join('') + `</div>`;
+    }
+    modal.style.display = "flex";
+    document.body.style.overflow = "hidden";
+    const content = modal.querySelector('.modal-content');
+    if (content) content.scrollTop = 0;
+    const closeBtn = modal.querySelector('.close-modal');
+    if (closeBtn) closeBtn.focus();
+}
+
+document.addEventListener('click', (e) => {
+    const btn = e.target.closest ? e.target.closest('[data-search-idx]') : null;
+    if (!btn) return;
+    const result = currentSearchResults[parseInt(btn.getAttribute('data-search-idx'), 10)];
+    const modal = document.getElementById('search-modal');
+    if (modal) modal.style.display = "none";
+    document.body.style.overflow = "auto";
+    if (result && result.action) result.action();
+});
+
 // 5. App Initialization
 document.addEventListener("DOMContentLoaded", () => {
     // 1. Initial Render
@@ -1354,30 +1547,30 @@ document.addEventListener("DOMContentLoaded", () => {
     if (searchBtn && searchInput) {
         const handleSearch = () => {
             const term = searchInput.value.trim();
-            if (term) {
-                Renderer.renderDoubts(term);
-                showPage('axes');
-            }
+            if (term) openSiteSearch(term);
         };
         searchBtn.onclick = handleSearch;
         searchInput.onkeypress = (e) => { if (e.key === 'Enter') handleSearch(); };
     }
 
-    // 3. Modal Close (زر الإغلاق × ، النقر خارج النافذة، أو مفتاح Escape)
-    const doubtModal = document.getElementById("doubt-modal");
-    const closeModal = document.querySelector(".close-modal");
-    const closeAnyModal = () => {
-        if (doubtModal) doubtModal.style.display = "none";
+    // 3. Modal Close (زر الإغلاق × ، النقر خارج النافذة، أو مفتاح Escape) — لكل النوافذ
+    const closeAnyModal = (modalEl) => {
+        if (modalEl) modalEl.style.display = "none";
         document.body.style.overflow = "auto";
     };
-    if (closeModal) closeModal.onclick = closeAnyModal;
-    if (doubtModal) {
-        doubtModal.addEventListener('click', (e) => {
-            if (e.target === doubtModal) closeAnyModal();
+    document.querySelectorAll(".close-modal").forEach(btn => {
+        btn.onclick = () => closeAnyModal(btn.closest('.modal'));
+    });
+    document.querySelectorAll('.modal').forEach(modalEl => {
+        modalEl.addEventListener('click', (e) => {
+            if (e.target === modalEl) closeAnyModal(modalEl);
         });
-    }
+    });
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && doubtModal && doubtModal.style.display === "flex") closeAnyModal();
+        if (e.key !== 'Escape') return;
+        document.querySelectorAll('.modal').forEach(modalEl => {
+            if (modalEl.style.display === "flex") closeAnyModal(modalEl);
+        });
     });
 
     // 4. Check initial hash
