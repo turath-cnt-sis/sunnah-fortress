@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&family=Scheherazade+New:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="styles.css?v=9">
+    <link rel="stylesheet" href="styles.css?v=10">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     
     <!-- Google Analytics -->
@@ -100,7 +100,25 @@
                 <div class="hero-btns">
                     <a href="#axes" onclick="showPage('axes'); return false;" class="btn btn-primary">تصفح الردود الآن</a>
                     <a href="https://drive.google.com/drive/folders/1H5tw5T8epPHhsK_NSjlWtoO83NRZ9V7R?usp=sharing" target="_blank" class="btn btn-secondary">تحميل الحقيبة العلمية</a>
-                    <a href="https://github.com/turath-cnt-sis/sunnah-fortress/releases/download/android-v4/Sunnah-Fortress-1.3.apk" target="_blank" rel="noopener" class="btn btn-gold"><i class="fa fa-download"></i> تحميل التطبيق </a>
+                    <a href="https://github.com/turath-cnt-sis/sunnah-fortress/releases/download/android-v6/Sunnah-Fortress-1.5.apk" target="_blank" rel="noopener" class="btn btn-gold"><i class="fa fa-download"></i> تحميل التطبيق </a>
+                </div>
+                <div class="hero-stats" id="hero-stats" aria-label="أرقام المنصة العلمية">
+                    <div class="hero-stat">
+                        <span class="hero-stat-value" data-hero-stat="doubts" data-value="10">10</span>
+                        <span class="hero-stat-label">شبهات وردود موثقة</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-value" data-hero-stat="library" data-value="9">9</span>
+                        <span class="hero-stat-label">كتب ودراسات</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-value" data-hero-stat="videos" data-value="6">6</span>
+                        <span class="hero-stat-label">مواد مرئية</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-value" data-hero-stat="playlists" data-value="3">3</span>
+                        <span class="hero-stat-label">قوائم تشغيل</span>
+                    </div>
                 </div>
             </div>
             <div class="hero-image">
@@ -1311,6 +1329,9 @@
     <script src="data.js?v=3"></script>
     <script src="newsletter-config.js?v=2"></script>
     <script src="newsletter-handler.js?v=2"></script>
-    <script src="app.js?v=6"></script>
+    <script src="vendor/bezier-easing.min.js"></script>
+    <script src="vendor/number-flow.js"></script>
+    <script src="app.js?v=7"></script>
+    <script src="ui-motion.js?v=1"></script>
 </body>
 </html>

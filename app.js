@@ -22,6 +22,36 @@ const PAGE_ELEMENTS = {
     'hadatha': 'hadatha-page'
 };
 
+// 2.a Motion layer bridges (ui-motion.js) — with safe fallbacks if unavailable
+function motionScrollTo(top) {
+    if (window.HisnMotion && window.HisnMotion.scrollTo) {
+        window.HisnMotion.scrollTo(top);
+        return;
+    }
+    window.scrollTo({ top: top, behavior: 'smooth' });
+}
+
+function openModalEl(modal) {
+    if (!modal) return;
+    document.body.style.overflow = "hidden";
+    if (window.HisnMotion && window.HisnMotion.openModal) {
+        window.HisnMotion.openModal(modal);
+        return;
+    }
+    modal.style.display = "flex";
+}
+
+function closeModalEl(modal, opts) {
+    if (!modal) return;
+    opts = opts || {};
+    if (window.HisnMotion && window.HisnMotion.closeModal) {
+        window.HisnMotion.closeModal(modal, opts);
+    } else {
+        modal.style.display = "none";
+    }
+    if (opts.restoreScroll !== false) document.body.style.overflow = "auto";
+}
+
 // 2. Navigation Core
 window.showPage = function(pageId) {
     console.log("[Navigation] Target:", pageId);
@@ -80,14 +110,11 @@ window.showPage = function(pageId) {
                 const elementPosition = elementRect - bodyRect;
                 const offsetPosition = elementPosition - offset;
 
-                window.scrollTo({
-                    top: offsetPosition,
-                    behavior: 'smooth'
-                });
+                motionScrollTo(offsetPosition);
             }, 100);
         } else {
             console.warn("[Navigation] Section not found:", pageId);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            motionScrollTo(0);
         }
     }
 
@@ -99,6 +126,11 @@ window.showPage = function(pageId) {
             link.classList.add('active');
         }
     });
+
+    // Motion layer: nav indicator, reading progress, reveals, content transitions
+    if (window.HisnMotion && window.HisnMotion.onPageChange) {
+        try { window.HisnMotion.onPageChange(pageId); } catch (e) {}
+    }
 };
 
 // 2.b Media Hub (فيديوهات مختارة + قوائم تشغيل + بودكاست)
@@ -324,9 +356,16 @@ const MediaHub = {
         });
         hub.querySelectorAll('[role="tabpanel"]').forEach(panel => {
             const selected = panel.getAttribute('data-media-panel') === tabId;
+            const wasHidden = panel.hidden;
             panel.hidden = !selected;
             panel.classList.toggle('is-active', selected);
+            if (selected && wasHidden && window.HisnMotion && window.HisnMotion.animateTabPanel) {
+                window.HisnMotion.animateTabPanel(panel);
+            }
         });
+        if (window.HisnMotion && window.HisnMotion.syncTabs) {
+            window.HisnMotion.syncTabs(hub);
+        }
     },
 
     setTab(tabId) {
@@ -1310,8 +1349,7 @@ window.openConcept = function(cardEl) {
             ${full ? full.innerHTML : ''}
         </div>
     `;
-    modal.style.display = "flex";
-    document.body.style.overflow = "hidden";
+    openModalEl(modal);
     const content = modal.querySelector('.modal-content');
     if (content) content.scrollTop = 0;
     const closeBtn = modal.querySelector('.close-modal');
@@ -1352,8 +1390,7 @@ window.openDoubt = function(id) {
                 ` : ''}
             </div>
         `;
-        modal.style.display = "flex";
-        document.body.style.overflow = "hidden";
+        openModalEl(modal);
     }
 };
 
@@ -1518,8 +1555,7 @@ function openSiteSearch(rawTerm) {
                     <span class="sr-snippet">${escapeHtml(searchSnippet(r.text, term))}</span>
                 </button>`).join('') + `</div>`;
     }
-    modal.style.display = "flex";
-    document.body.style.overflow = "hidden";
+    openModalEl(modal);
     const content = modal.querySelector('.modal-content');
     if (content) content.scrollTop = 0;
     const closeBtn = modal.querySelector('.close-modal');
@@ -1531,8 +1567,7 @@ document.addEventListener('click', (e) => {
     if (!btn) return;
     const result = currentSearchResults[parseInt(btn.getAttribute('data-search-idx'), 10)];
     const modal = document.getElementById('search-modal');
-    if (modal) modal.style.display = "none";
-    document.body.style.overflow = "auto";
+    if (modal) closeModalEl(modal, { instant: true });
     if (result && result.action) result.action();
 });
 
@@ -1555,11 +1590,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 3. Modal Close (زر الإغلاق × ، النقر خارج النافذة، أو مفتاح Escape) — لكل النوافذ
     const closeAnyModal = (modalEl) => {
-        if (modalEl) modalEl.style.display = "none";
+        if (modalEl) closeModalEl(modalEl);
         document.body.style.overflow = "auto";
     };
     document.querySelectorAll(".close-modal").forEach(btn => {
         btn.onclick = () => closeAnyModal(btn.closest('.modal'));
+        btn.onkeydown = (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                closeAnyModal(btn.closest('.modal'));
+            }
+        };
     });
     document.querySelectorAll('.modal').forEach(modalEl => {
         modalEl.addEventListener('click', (e) => {
@@ -1591,13 +1632,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // Accordion Support
 document.addEventListener('click', (e) => {
-    if (e.target.classList.contains('accordion')) {
-        const isOpen = e.target.classList.toggle('active');
-        e.target.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        const panel = e.target.nextElementSibling;
-        if (panel) {
-            panel.style.display = panel.style.display === "block" ? "none" : "block";
-        }
+    if (!e.target || !e.target.classList || !e.target.classList.contains('accordion')) return;
+    const btn = e.target;
+    if (window.HisnMotion && window.HisnMotion.toggleAccordion) {
+        window.HisnMotion.toggleAccordion(btn);
+        return;
+    }
+    const isOpen = btn.classList.toggle('active');
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    const panel = btn.nextElementSibling;
+    if (panel) {
+        panel.style.display = panel.style.display === "block" ? "none" : "block";
     }
 });
 document.querySelectorAll('.accordion').forEach(btn => btn.setAttribute('aria-expanded', 'false'));

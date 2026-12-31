@@ -3456,3 +3456,468 @@ html[data-theme="dark"] .rule-example { color: #ecd9a8; }
 html[data-theme="dark"] .pill-note,
 html[data-theme="dark"] .badge-free,
 html[data-theme="dark"] .source i { color: #e3c98a; }
+
+/* ==========================================================================
+   MOTION, GLASS & MICRO-INTERACTION LAYER (ui-motion.js)
+   طبقة الحركة والزجاج والتفاعلات الدقيقة، مستوحاة من:
+   Magic UI (blur-fade / number-ticker / border-beam / glare-hover)،
+   React Bits (BlurText / ScrollReveal / SpotlightCard / ShinyText)،
+   Animate UI (accordion / dialog / tabs)، Liquid Glass (الأسطح الزجاجية)،
+   NumberFlow (تدحرج الأرقام) و Bezier Easing (تنعيم التمرير).
+   ========================================================================== */
+
+@property --m-beam-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+:root {
+    --m-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --m-ease-in: cubic-bezier(0.55, 0, 0.9, 0.45);
+    --m-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --m-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --m-glass: rgba(255, 255, 255, .82);
+    --m-spot: rgba(197, 160, 89, .16);
+}
+
+html[data-theme="dark"] {
+    --m-glass: rgba(18, 23, 19, .8);
+    --m-spot: rgba(226, 192, 120, .13);
+}
+
+/* ---------- 1) الكشف عند التمرير (Scroll reveal / blur-fade) ---------- */
+.m-js .m-reveal {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    will-change: transform, opacity, filter;
+}
+.m-js .m-reveal.m-reveal--blur { filter: blur(6px); }
+
+/* ---------- 2) تقسيم الكلمات في العناوين (SplitText / BlurText) ---------- */
+.m-word {
+    display: inline-block;
+    padding-bottom: .09em;
+    margin-bottom: -.09em;
+    will-change: transform, filter, opacity;
+}
+.m-word-in { display: inline-block; }
+
+/* ---------- 3) عنوان الواجهة + شرائح الأرقام (NumberFlow ticker) ---------- */
+.hero-section {
+    background:
+        radial-gradient(1100px 480px at 88% -12%, rgba(8, 115, 31, .075), transparent 62%),
+        radial-gradient(820px 420px at 6% 112%, rgba(197, 160, 89, .12), transparent 66%),
+        #f9fafb;
+}
+html[data-theme="dark"] .hero-section {
+    background:
+        radial-gradient(1100px 480px at 88% -12%, rgba(92, 196, 127, .10), transparent 62%),
+        radial-gradient(820px 420px at 6% 112%, rgba(197, 160, 89, .10), transparent 66%),
+        #121713;
+}
+.hero-btns { flex-wrap: wrap; }
+
+.hero-image .image-box {
+    position: relative;
+    border-radius: 14px;
+    border-color: rgba(197, 160, 89, .38);
+    box-shadow:
+        0 22px 55px -24px rgba(5, 80, 21, .45),
+        0 0 0 1px rgba(197, 160, 89, .16);
+    animation: mFloat 7.5s var(--m-ease-in-out) infinite;
+}
+.hero-image .image-box::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(155deg, rgba(255, 255, 255, .18) 0%, rgba(255, 255, 255, .04) 26%, transparent 48%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14);
+    pointer-events: none;
+}
+@keyframes mFloat {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -9px, 0); }
+}
+
+.hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 6px 0;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--line, var(--border));
+    font-family: var(--font-ui);
+    direction: rtl;
+}
+.hero-stat {
+    flex: 1 1 0;
+    min-width: 116px;
+    padding: 0 16px;
+    border-left: 1px solid var(--line, var(--border));
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.hero-stat:last-child { border-left: 0; }
+.hero-stat-value {
+    display: inline-flex;
+    align-items: baseline;
+    min-height: 1.25em;
+    font-family: 'Tajawal', system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 1.65rem;
+    line-height: 1.15;
+    color: var(--primary-dark);
+    font-variant-numeric: tabular-nums;
+}
+.hero-stat-label {
+    font-size: .8rem;
+    line-height: 1.5;
+    color: var(--ink-soft, var(--text-light));
+}
+html[data-theme="dark"] .hero-stat { border-left-color: #2e3a32; }
+html[data-theme="dark"] .hero-stat-value { color: #e6cd96; }
+
+/* الأرقام المتحركة داخل بطاقات الدراسة ونتائج البحث */
+.m-count {
+    display: inline-flex;
+    align-items: baseline;
+    line-height: inherit;
+    vertical-align: baseline;
+}
+.m-count number-flow { vertical-align: baseline; }
+.study-meta .m-count { color: #fff; font-weight: 800; }
+
+@media (max-width: 480px) {
+    .hero-stat { flex: 1 1 44%; min-width: 0; padding: 4px 12px; }
+    .hero-stat:nth-child(2n) { border-left: 0; }
+    .hero-stat-value { font-size: 1.35rem; }
+}
+
+/* ---------- 4) الأزرار: ضغط نابض + لمعة (Shiny / press) ---------- */
+.btn {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    -webkit-tap-highlight-color: transparent;
+}
+.btn-primary, .btn-gold {
+    transition:
+        background .25s ease,
+        color .25s ease,
+        border-color .25s ease,
+        transform .32s var(--m-spring),
+        box-shadow .32s var(--m-ease-out);
+}
+.btn:hover { transform: translateY(-2px) scale(1.02); }
+.btn:active { transform: translateY(0) scale(.965); transition-duration: 70ms; }
+.btn-primary::after, .btn-gold::after {
+    content: '';
+    position: absolute;
+    top: -10%;
+    bottom: -10%;
+    left: 0;
+    width: 42%;
+    background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, .42) 50%, transparent 100%);
+    transform: translate3d(-280%, 0, 0) skewX(-18deg);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+.btn-primary:hover::after, .btn-gold:hover::after {
+    animation: mSheen .9s var(--m-ease-out);
+}
+@keyframes mSheen {
+    0% { transform: translate3d(-280%, 0, 0) skewX(-18deg); opacity: 0; }
+    22% { opacity: 1; }
+    100% { transform: translate3d(360%, 0, 0) skewX(-18deg); opacity: 0; }
+}
+html[data-theme="dark"] .btn-primary:hover { background: #0a8a26; }
+
+/* ---------- 5) البطاقات: رفع ناعم + إضاءة تتبع المؤشر (Spotlight / Glare) ---------- */
+.m-spotlight {
+    position: relative;
+    isolation: isolate;
+}
+.m-spotlight::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(280px circle at var(--m-x, 50%) var(--m-y, 0%), var(--m-spot), transparent 68%);
+    opacity: 0;
+    transition: opacity .4s var(--m-ease-out);
+}
+.m-spotlight:hover::before,
+.m-spotlight:focus-within::before { opacity: 1; }
+
+.axis-card, .concept-card, .lib-card, .doubt-card, .tools-grid .bahith-card, .worship-card {
+    transition:
+        transform .42s var(--m-ease-out),
+        box-shadow .42s var(--m-ease-out),
+        border-color .3s ease,
+        background-color .3s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+.axis-card:hover { transform: translateY(-6px) scale(1.012); box-shadow: 0 20px 40px -20px rgba(5, 80, 21, .32), 0 0 0 1px rgba(197, 160, 89, .22); }
+.concept-card:hover { transform: translateY(-6px) scale(1.006); box-shadow: 0 22px 48px -22px rgba(5, 80, 21, .32), 0 0 0 1px rgba(197, 160, 89, .24); }
+.lib-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px -22px rgba(5, 80, 21, .32); }
+.doubt-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -22px rgba(5, 80, 21, .28); }
+.tools-grid .bahith-card:hover { transform: translateY(-6px) scale(1.015); box-shadow: 0 20px 40px -20px rgba(5, 80, 21, .32), 0 0 0 1px rgba(197, 160, 89, .22); }
+.axis-card:active, .concept-card:active, .lib-card:active, .doubt-card:active, .tools-grid .bahith-card:active {
+    transform: translateY(-1px) scale(.985);
+    transition-duration: 90ms;
+}
+.axis-card, .concept-card, .lib-card, .doubt-card, .tools-grid .bahith-card { -webkit-tap-highlight-color: transparent; }
+
+html[data-theme="dark"] .axis-card:hover,
+html[data-theme="dark"] .concept-card:hover,
+html[data-theme="dark"] .lib-card:hover,
+html[data-theme="dark"] .doubt-card:hover,
+html[data-theme="dark"] .tools-grid .bahith-card:hover {
+    box-shadow: 0 22px 46px -22px rgba(0, 0, 0, .75), 0 0 0 1px rgba(197, 160, 89, .28);
+}
+
+.lib-card .read-btn i { transition: transform .3s var(--m-ease-out); }
+.lib-card .read-btn:hover i { transform: translateX(-4px); }
+.doubt-card .read-more { display: inline-block; transition: transform .32s var(--m-ease-out), color .2s ease; }
+.doubt-card:hover .read-more { transform: translateX(-5px); }
+
+/* توهّج أعلى بطاقة الهدية + شعاع حدودي (Border Beam) */
+.offer-card { position: relative; isolation: isolate; }
+.offer-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    padding: 1.5px;
+    pointer-events: none;
+    background: conic-gradient(
+        from var(--m-beam-angle),
+        transparent 0deg,
+        transparent 235deg,
+        rgba(197, 160, 89, .55) 290deg,
+        rgba(255, 246, 219, .95) 332deg,
+        rgba(197, 160, 89, .5) 350deg,
+        transparent 360deg
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: mBeam 7s linear infinite;
+}
+@keyframes mBeam { to { --m-beam-angle: 360deg; } }
+
+/* ---------- 6) الهيدر والتنقل: زجاج + مؤشر انتقالي (Liquid Glass / Tabs) ---------- */
+.main-header { position: relative; z-index: 2; }
+.search-box {
+    transition: border-color .25s ease, box-shadow .3s var(--m-ease-out), background-color .25s ease;
+}
+.search-box:focus-within {
+    box-shadow: 0 0 0 4px rgba(8, 115, 31, .13), 0 10px 26px -16px rgba(5, 80, 21, .45);
+}
+.search-box button { transition: background .2s ease, transform .2s var(--m-spring); }
+.search-box button:active { transform: scale(.92); }
+
+.sticky-nav {
+    background: var(--m-glass);
+    -webkit-backdrop-filter: blur(14px) saturate(1.6);
+    backdrop-filter: blur(14px) saturate(1.6);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 10px 30px -20px rgba(5, 80, 21, .35);
+    transition: background-color .3s ease, box-shadow .3s ease;
+}
+.sticky-nav.is-scrolled {
+    background: rgba(255, 255, 255, .92);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 14px 34px -18px rgba(5, 80, 21, .4);
+}
+html[data-theme="dark"] .sticky-nav {
+    background: rgba(18, 23, 19, .8);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 14px 34px -18px rgba(0, 0, 0, .65);
+}
+html[data-theme="dark"] .sticky-nav.is-scrolled {
+    background: rgba(18, 23, 19, .93);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 16px 36px -16px rgba(0, 0, 0, .75);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .sticky-nav, .sticky-nav.is-scrolled { background: #ffffff; }
+    html[data-theme="dark"] .sticky-nav, html[data-theme="dark"] .sticky-nav.is-scrolled { background: #121713; }
+}
+
+.nav-links { position: relative; }
+.nav-links.has-indicator li a.active::after,
+.nav-links.has-indicator li a.special-link:hover::after { background: transparent; }
+.m-nav-indicator {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: 0;
+    border-radius: 3px 3px 0 0;
+    background: linear-gradient(90deg, var(--gold), #f0d9a6 50%, var(--gold));
+    box-shadow: 0 0 12px rgba(197, 160, 89, .55);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(0, 0, 0);
+    transition: transform .48s var(--m-ease-out), width .48s var(--m-ease-out), opacity .25s ease;
+}
+
+/* شريط تقدم القراءة في صفحات الدراسة */
+.m-reading-progress {
+    position: absolute;
+    right: 0;
+    left: 0;
+    bottom: -3px;
+    height: 3px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .3s ease;
+    z-index: 4;
+}
+.m-reading-progress > span {
+    display: block;
+    height: 100%;
+    width: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #e9d19c 0%, var(--gold) 45%, #8a6a2b 100%);
+    box-shadow: 0 0 10px rgba(197, 160, 89, .55);
+    transform-origin: right center;
+    transform: scaleX(0);
+}
+.sticky-nav.is-study .m-reading-progress { opacity: 1; }
+
+/* أزرار الأدوات في الشريط العلوي (Liquid glass + micro-interactions) */
+.site-tool-btn {
+    transition: background .2s ease, color .2s ease, border-color .2s ease, transform .28s var(--m-spring), box-shadow .28s var(--m-ease-out);
+}
+.site-tool-btn:not(:disabled):hover { transform: translateY(-1px); box-shadow: 0 5px 12px -4px rgba(0, 0, 0, .22); }
+.site-tool-btn:not(:disabled):active { transform: scale(.92); }
+#theme-toggle.is-toggling i { animation: mThemeSpin .55s var(--m-ease-out); }
+@keyframes mThemeSpin {
+    0% { transform: rotate(0deg) scale(.55); opacity: .25; }
+    62% { transform: rotate(210deg) scale(1.14); opacity: 1; }
+    100% { transform: rotate(360deg) scale(1); opacity: 1; }
+}
+
+/* ---------- 7) تبويبات الوسائط: مؤشر منزلق (Animate UI tabs / Magic UI) ---------- */
+.media-tabs { position: relative; }
+.media-tab {
+    position: relative;
+    z-index: 1;
+    -webkit-tap-highlight-color: transparent;
+    transition: color .25s ease, background .25s ease, transform .22s var(--m-spring);
+}
+.media-tab:active { transform: scale(.95); }
+.m-tab-thumb {
+    position: absolute;
+    top: 5px;
+    bottom: 5px;
+    left: 0;
+    width: 0;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #0b8727 0%, #077121 48%, #055015 100%);
+    box-shadow: 0 6px 16px -6px rgba(5, 80, 21, .6), inset 0 1px 0 rgba(255, 255, 255, .28);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+    transform: translate3d(0, 0, 0);
+    transition: transform .46s var(--m-ease-out), width .46s var(--m-ease-out), opacity .2s ease;
+}
+.media-tabs.has-thumb .m-tab-thumb { opacity: 1; }
+.media-tabs.has-thumb .media-tab.is-active {
+    background: transparent;
+    box-shadow: none;
+    color: #fff;
+}
+.media-tabs.has-thumb .media-tab:hover:not(.is-active) { background: rgba(8, 115, 31, .08); }
+html[data-theme="dark"] .media-tabs.has-thumb .media-tab:hover:not(.is-active) { background: rgba(255, 255, 255, .07); }
+.media-tab:focus-visible { outline-offset: 1px; }
+
+/* ---------- 8) الأكورديون: تمرير ارتفاع سلس (Animate UI accordion) ---------- */
+.m-js .panel { animation: none; }
+.accordion {
+    transition: background .25s ease, border-color .25s ease, color .25s ease, transform .25s var(--m-ease-out), box-shadow .3s var(--m-ease-out);
+}
+.accordion:hover { transform: translateX(-2px); }
+.accordion:active { transform: translateX(-2px) scale(.992); }
+.accordion.active { box-shadow: 0 12px 26px -16px rgba(5, 80, 21, .5); }
+.accordion::after { transition: transform .34s var(--m-ease-out), color .25s ease; }
+
+/* ---------- 9) النوافذ المنبثقة: دخول وخروج سلسان (Animate UI dialog + Liquid Glass) ---------- */
+.modal {
+    padding: 16px;
+    background: rgba(7, 16, 11, .56);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+.modal.is-open { display: flex !important; animation: mBackdropIn .34s ease both; }
+.modal.is-closing { display: flex !important; animation: mBackdropOut .18s ease both; pointer-events: none; }
+.modal.is-open .modal-content { animation: mModalIn .46s var(--m-ease-out) both; }
+.modal.is-closing .modal-content { animation: mModalOut .17s ease-in both; }
+.modal-content {
+    border: 1px solid rgba(197, 160, 89, .28);
+    box-shadow: 0 32px 80px -24px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .04);
+}
+html[data-theme="dark"] .modal-content { border-color: rgba(197, 160, 89, .22); }
+.close-modal { transition: background .2s ease, color .2s ease, transform .28s var(--m-spring); }
+.close-modal:hover { transform: rotate(90deg) scale(1.06); }
+.close-modal:active { transform: rotate(90deg) scale(.92); }
+@keyframes mBackdropIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mBackdropOut { to { opacity: 0; } }
+@keyframes mModalIn {
+    from { opacity: 0; transform: translate3d(0, 16px, 0) scale(.965); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes mModalOut {
+    to { opacity: 0; transform: translate3d(0, 9px, 0) scale(.975); }
+}
+
+/* ---------- 10) صفحات الدراسة: تفاصيل القراءة وفهرس المحتويات ---------- */
+.study-hero { box-shadow: 0 14px 34px -18px rgba(5, 80, 21, .38), inset 0 1px 0 rgba(255, 255, 255, .08); }
+.study-sidebar {
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, .96), rgba(250, 249, 245, .96));
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    transition: box-shadow .3s ease, border-color .3s ease;
+}
+html[data-theme="dark"] .study-sidebar { background: linear-gradient(180deg, #18211b, #171e19); }
+.study-toc a { transition: background .22s ease, color .22s ease, border-color .22s ease, transform .22s var(--m-ease-out); }
+.study-toc a:hover { transform: translateX(-2px); }
+.study-toc a:active { transform: translateX(-2px) scale(.985); }
+.study-toc a.is-active { box-shadow: inset -3px 0 0 var(--gold); border-right-color: transparent; }
+.rc-btn { transition: background .2s ease, color .2s ease, transform .25s var(--m-spring); }
+.rc-btn:active { transform: scale(.86); }
+.back-btn { transition: background .2s ease, color .2s ease, transform .25s var(--m-spring), box-shadow .25s ease; }
+.back-btn:active { transform: scale(.95); }
+.study-toc-mobile { border-radius: 12px; box-shadow: 0 2px 10px rgba(0, 0, 0, .04); }
+.study-toc-mobile summary { cursor: pointer; }
+.study-toc-mobile a { display: block; padding: .55rem .7rem; color: var(--ink-soft); text-decoration: none; border-radius: 8px; font-family: var(--font-ui); font-size: .9rem; transition: background .2s ease, color .2s ease; }
+.study-toc-mobile a:hover { background: var(--primary-soft); color: var(--primary-dark); }
+
+/* حوارات/عناصر الصفحة الرئيسية الصغيرة */
+.side-item { transition: background .22s ease, transform .28s var(--m-ease-out), border-color .22s ease; }
+.side-item:hover { transform: translateX(-3px); }
+
+/* احترام تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+    .m-js .m-reveal,
+    .m-js .m-reveal.m-reveal--blur { opacity: 1 !important; transform: none !important; filter: none !important; }
+    .hero-image .image-box,
+    .offer-card::after,
+    .site-tool-btn.is-toggling i,
+    #theme-toggle.is-toggling i { animation: none !important; }
+    .btn-primary::after, .btn-gold::after { display: none !important; }
+    .modal.is-open, .modal.is-open .modal-content,
+    .modal.is-closing, .modal.is-closing .modal-content { animation: none !important; }
+    .m-nav-indicator, .m-tab-thumb, .m-reading-progress > span { transition: none !important; }
+    .axis-card:hover, .concept-card:hover, .lib-card:hover, .doubt-card:hover,
+    .tools-grid .bahith-card:hover, .btn:hover, .side-item:hover, .accordion:hover,
+    .study-toc a:hover, .study-sidebar:hover { transform: none !important; }
+}
