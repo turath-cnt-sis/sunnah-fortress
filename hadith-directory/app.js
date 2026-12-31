@@ -125,6 +125,18 @@
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
     reveals.forEach(function (el) { revealObserver.observe(el); });
+
+    // شبكة أمان: أي عنصر داخل الشاشة ولم يُفعَّل بالمراقب يُظهَر عند التحميل/التمرير
+    var revealFallback = function () {
+      reveals.forEach(function (el) {
+        if (el.classList.contains('in')) return;
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight + 160 && r.bottom > -40) el.classList.add('in');
+      });
+    };
+    window.addEventListener('load', revealFallback);
+    window.addEventListener('scroll', revealFallback, { passive: true });
+    window.setTimeout(revealFallback, 1200);
   }
 
   /* ---------- animated counters ---------- */
@@ -382,6 +394,24 @@
         podcastsPanel.innerHTML = '<p class="media-empty">القريب إن شاء الله.</p>';
       }
     }
+
+    // التبديل بين تبويبات المكتبة المرئية
+    var tabs = Array.prototype.slice.call(hub.querySelectorAll('.media-tab'));
+    function selectTab(tab) {
+      var selected = tab.getAttribute('data-media-panel');
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      ['videos', 'playlists', 'podcasts'].forEach(function (key) {
+        var panel = document.getElementById('mpanel-' + key);
+        if (panel) panel.hidden = key !== selected;
+      });
+    }
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () { selectTab(tab); });
+    });
   }
 
   // Initialize media library when data.js is loaded
